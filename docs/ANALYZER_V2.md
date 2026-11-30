@@ -183,3 +183,20 @@ Kontrolné prípady:
 - Ak obrázok chýba alebo sa nenačíta (`onError`): dlaždica s 2 písmenami značky (napr. „RC“), kobaltové pozadie, text `--g-mlieko`, rovnaká veľkosť.
 - Ak je nastavená Content-Security-Policy, `img-src` musí povoliť `https:`.
 - 9 položiek, ktoré nie sú granule (pochúťky, mlieko, sušené ovocie), dáta skryjú (`is_active = false`).
+
+## 12. Zvýraznenie personalizácie v odporúčaní Granula (27.–30. 11. 2026)
+
+Blok z bodu 9 má stavať na tom, že receptúra je vybraná **pre konkrétneho psa**:
+- Nadpis: „Vyskladané pre {meno}“ a pod ním **2–3 dôvody priamo z odpovedí**, každý jedným riadkom s ikonou ✓, napr.
+  „✓ Jeden druh mäsa – pre citlivé trávenie“, „✓ 14 % tuku – vhodné pri nadváhe“, „✓ Bez kuracieho – {meno} naň reaguje“,
+  „✓ Glukozamín a chondroitín – pre kĺby veľkého plemena“. Dôvody ber z `rule.why` engine.js a z kontrol bodu 5, ktoré receptúra splnila.
+- Pod tým: „Denná dávka pre {meno}: 210 g · cca 1,61 € na deň“ (z engine.js).
+- Vedľa obrázka receptúry štítok **„Na mieru pre {meno}“** (limetkový, pootočený, ako „Vytvorené s veterinármi“ na granula.sk).
+- Žiadne tvrdenia o iných značkách; porovnanie ostáva len vecná tabuľka z bodu 9.
+
+## 13. Pokrytie receptúr Granula (úloha na analýzu, nie do aplikácie)
+
+Prejdi všetky kombinácie odpovedí (veľkosť × fáza × aktivita × postava × zameranie × alergie – rozumne zredukované, napr. alergie po jednej a po dvoch)
+a pre každú zisti, či niektorá receptúra Granula dosiahne „hodí sa“ 100/100. Výstup: `docs/pokrytie_granula.md` –
+podiel kombinácií so 100/100 a zoznam najčastejších dôvodov, prečo žiadna receptúra nemá 100 (napr. „alergia na hovädzie + jahňacie“,
+„šteňa malého plemena s citlivým trávením“). Slúži majiteľke pri vývoji ďalších receptúr.
