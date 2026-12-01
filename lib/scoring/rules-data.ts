@@ -4,7 +4,7 @@ export interface RulesData { D: RawRule[]; EXTRA: RawRule[]; ANIMALS: { rx: stri
 export const RULES: RulesData = {
  "D": [
   {
-   "rx": "vedlajsie produkty|vedlajsich produkt|vedlejsi produkt|by-product|by product|derivat|odvodene|odvozene",
+   "rx": "vedlajsie vyrobky zivocisn|masokostna drt|kostna drt|vedlajsie produkty|vedlajsich produkt|vedlejsi produkt|by-product|by product|derivat|odvodene|odvozene",
    "key": "zivocisne-vedlajsie-produkty",
    "name": "Živočíšne vedľajšie produkty / deriváty",
    "category": "zivocisny_vedlajsi_produkt",
@@ -24,7 +24,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "^hydrolyzovan[aá] bielkovin|^hydrolyzovane bielkoviny|^hydrolyzovany protein|^zdroje bielkovin|^lahko stravitelne bielkoviny|hydrolyz.*zivocis|zivocis.*hydrolyz|^hydrolyzovane bielkoviny$|^bielkovinovy hydrolyzat|^proteinovy hydrolyzat|^hydrolyzat bielkovin",
+   "rx": "hydrolys\\w* animal protein|traviace zvysky|^hydrolyzovan[aá] bielkovin|^hydrolyzovane bielkoviny|^hydrolyzovany protein|^zdroje bielkovin|^lahko stravitelne bielkoviny|hydrolyz.*zivocis|zivocis.*hydrolyz|^hydrolyzovane bielkoviny$|^bielkovinovy hydrolyzat|^proteinovy hydrolyzat|^hydrolyzat bielkovin",
    "key": "hydrolyzat-nespecifikovany",
    "name": "Hydrolyzované bielkoviny (bez uvedenia zdroja)",
    "category": "zivocisny_vedlajsi_produkt",
@@ -34,7 +34,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "^zivocisn[ey] tuky?$|^zivocisne tuky|^tuky? zivocis|^zivocisny tuk",
+   "rx": "cisten\\w* zivocisn\\w* tuk|^animal fats?$|^zivocisn[ey] tuky?$|^zivocisne tuky|^tuky? zivocis|^zivocisny tuk",
    "key": "zivocisny-tuk-nespecifikovany",
    "name": "Živočíšny tuk (bez uvedenia zvieraťa)",
    "category": "tuk_olej",
@@ -344,7 +344,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "^(?!.*cerven).*(repn|repne|repy\\b|repa\\b|cukrov[a]? rep|beet)",
+   "rx": "cukrovk|^(?!.*cerven).*(repn|repne|repy\\b|repa\\b|cukrov[a]? rep|beet)",
    "key": "repna-duzina",
    "name": "Repná dužina / repné rezky",
    "category": "vlaknina",
@@ -404,7 +404,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "deaktivovane bakter|probiot|enterococc|lactobac|bacillus|bifido|postbiot",
+   "rx": "inaktivovan\\w* bakter|deaktivovane bakter|probiot|enterococc|enterokok|faecium|pediococc|streptococc|boulardii|lactobac|bacillus|bifido|postbiot",
    "key": "probiotika",
    "name": "Probiotiká / postbiotiká",
    "category": "prisada",
@@ -434,7 +434,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "vajc|vajec|vejc|egg",
+   "rx": "zltk|vajc|vajec|vejc|egg",
    "key": "vajcia",
    "name": "Vajcia",
    "category": "maso",
@@ -544,7 +544,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower|konopn|hemp|kokos|coconut|olivov|olive|pupalk|borak|ostropest[rř]|chia|tekvicov[eé] semi|semienk",
+   "rx": "\\bkonope\\b|bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower|konopn|hemp|kokos|coconut|olivov|olive|pupalk|borak|ostropest[rř]|chia|tekvicov[eé] semi|semienk",
    "key": "rastlinne-oleje-semena",
    "name": "Rastlinné oleje a semená (slnečnica, repka, konope…)",
    "category": "tuk_olej",
@@ -564,7 +564,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "klick|klicky|sprout|pastyniak|pastynak|pastrnak|pastinak|parsnip|okurk|uhork|cucumber|cerven[a]? rep|mrkv|tekvic|dyne|dýn|pumpkin|carrot|spenat|spinach|brokol|kapust|kel\\b|cuket|zucchin|petrzl|parsley|zeler|celer|cvikl|repa cerven|paradajk|rajc|tomat|hrasok zelen|zelenin|vegetab|pastrnak|pastinak|cibul|fenikel|fenykl|artici|spargl|pazitk|redkev|salat|pazit|batat",
+   "rx": "articok|artycok|karotk|\\bdyn[aey]|maslova dyna|okruhlic|listy cervenej repy|klick|klicky|sprout|pastyniak|pastynak|pastrnak|pastinak|parsnip|okurk|uhork|cucumber|cerven[a]? rep|mrkv|tekvic|dyne|dýn|pumpkin|carrot|spenat|spinach|brokol|kapust|kel\\b|cuket|zucchin|petrzl|parsley|zeler|celer|cvikl|repa cerven|paradajk|rajc|tomat|hrasok zelen|zelenin|vegetab|pastrnak|pastinak|cibul|fenikel|fenykl|artici|spargl|pazitk|redkev|salat|pazit|batat",
    "key": "zelenina",
    "name": "Zelenina",
    "category": "zelenina_ovocie",
@@ -574,7 +574,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "sipek|sipk|kiwi|papaj|muchovnik|serviceberr|svestk|merun|jablk|jablc|jablec|apple|hrus|pear|brusnic|cranberr|cucoried|boruvk|blueberr|malin|raspberr|jahod|strawb|rakytn|sea ?buckthorn|sipk|rose ?hip|baz|elderb|aron|ostruzin|cerni|banan|ovoc|fruit|citrus|pomaran|grep|granat|goji|acerol|ribezl|ribez|visn|ceresn|slivk|marhul|mango|papay|ananas|datl",
+   "rx": "rohovnik|carob|sipek|sipk|kiwi|papaj|muchovnik|serviceberr|svestk|merun|jablk|jablc|jablec|apple|hrus|pear|brusnic|cranberr|cucoried|boruvk|blueberr|malin|raspberr|jahod|strawb|rakytn|sea ?buckthorn|sipk|rose ?hip|baz|elderb|aron|ostruzin|cerni|banan|ovoc|fruit|citrus|pomaran|grep|granat|goji|acerol|ribezl|ribez|visn|ceresn|slivk|marhul|mango|papay|ananas|datl",
    "key": "ovocie",
    "name": "Ovocie a bobuľoviny",
    "category": "zelenina_ovocie",
@@ -584,7 +584,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "rumanc|gastan|repik|materin|dobromysel|srdcovnik|leonurus|motherwort|ligurcek|lovage|patrzel|kopr\\b|kopor|dill|piskavic|senovk|fenugreek|fenikl|fenykl|pampelisk|boswell|lespedez|list brez|brezov|birch|indick[aa] ruz|ruzov[eaý] kvet|konope siate|gastanov|kastan|rozmaryn|korian|grifola|tanin|rozmarin|tymian|kurkum|turmeric|zazvor|ginger|petrzlen|bazalk|oregan|harmanc|camomil|chamomil|medovk|mata|mint|zihlav|nettle|pestrec|silymar|milk thistle|lopuch|burdock|pupava|dandelion|levand|lavend|ibis|marshmallow|alfalfa|lucern|bylin|herb|koren|root|klincek|clove|skorica|cinnamon|cesnak|garlic|kmin|anyz|horc|imel|rebrick|cernic|zemezl|echinac|ginkgo|ginseng|sedmokr|nechtik|marigold|ostruzin|zihlav|reishi|shiitake|hliv|huby|mushroom",
+   "rx": "pupav|grecke seno|majoran|tagetes|petrzel\\b|rumanc|gastan|repik|materin|dobromysel|srdcovnik|leonurus|motherwort|ligurcek|lovage|patrzel|kopr\\b|kopor|dill|piskavic|senovk|fenugreek|fenikl|fenykl|pampelisk|boswell|lespedez|list brez|brezov|birch|indick[aa] ruz|ruzov[eaý] kvet|konope siate|gastanov|kastan|rozmaryn|korian|grifola|tanin|rozmarin|tymian|kurkum|turmeric|zazvor|ginger|petrzlen|bazalk|oregan|harmanc|camomil|chamomil|medovk|mata|mint|zihlav|nettle|pestrec|silymar|milk thistle|lopuch|burdock|pupava|dandelion|levand|lavend|ibis|marshmallow|alfalfa|lucern|bylin|herb|koren|root|klincek|clove|skorica|cinnamon|cesnak|garlic|kmin|anyz|horc|imel|rebrick|cernic|zemezl|echinac|ginkgo|ginseng|sedmokr|nechtik|marigold|ostruzin|zihlav|reishi|shiitake|hliv|huby|mushroom",
    "key": "bylinky",
    "name": "Bylinky a koreniny",
    "category": "prisada",
@@ -606,7 +606,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "rostlinn\\w* bilkovin|rastlinn\\w* bielkovin|extrakt\\w* rastlinn|bielkovinov[yý] (izolat|extrakt)|rastlinny protein|rastlinne proteiny",
+   "rx": "rastlinn\\w* protein|rostlinn\\w* bilkovin|rastlinn\\w* bielkovin|extrakt\\w* rastlinn|bielkovinov[yý] (izolat|extrakt)|rastlinny protein|rastlinne proteiny",
    "key": "rastlinna-bielkovina-nespec",
    "name": "Rastlinná bielkovina (bez uvedenia zdroja)",
    "category": "ine",
@@ -758,7 +758,7 @@ export const RULES: RulesData = {
    "allergen": null
   },
   {
-   "rx": "bravc|vepr|pork|diviak|diviac|divocak|divocac|kanec|iberic",
+   "rx": "bravc|vepr|pork|sunk|diviak|diviac|divocak|divocac|kanec|iberic",
    "name": "bravčové",
    "allergen": null
   },
@@ -849,7 +849,7 @@ export const RULES: RulesData = {
   }
  ],
  "FISH_GENERIC": "\\bryb|\\bryby|fish|menhaden",
- "POULTRY_GENERIC": "hydin|drub|poultry",
+ "POULTRY_GENERIC": "hydin|drub|drobez|poultry",
  "MEAT_GENERIC": "\\bmas[oa]\\b|\\bmaso\\b|meat|\\bmase\\b|masov",
  "JUNK": "^(\\d+([.,]\\d+)? ?kg\\b|\\)|zlozky$|prirodne prisady|zlozenie|slozeni|= ?prirodn|prirodne zlozky|vlhkost|popol|hrub[ya] (popol|vlaknina|tuk|protein)|dostupne balenia|kompletne krmivo|dopln?kove krmivo|susene$|cerstve$|pridavne|technologick|nutricne|analyticke|obsah|metabolizovatel|energia|semena$|semienka$)",
  "MUSSEL": "musl|slavk|perna|zelenoust|green.?lipped",

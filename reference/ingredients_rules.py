@@ -21,7 +21,7 @@ ANIMALS = [  # (regex bez diakritiky, slovenský názov, alergén?)
     (r'husac|husi\b|hus\b|goose', 'husacie', None),
     (r'jahn|jehne|lamb|ovci|ovc', 'jahňacie', None),
     (r'hovad|hovez|beef|telac|telec|byvol|buvol|angus', 'hovädzie', None),
-    (r'bravc|vepr|pork|diviak|diviac|divocak|divocac|kanec|iberic', 'bravčové', None),
+    (r'bravc|vepr|pork|sunk|diviak|diviac|divocak|divocac|kanec|iberic', 'bravčové', None),
     (r'kral|rabbit', 'králičie', None),
     (r'jelen|srn|dan[ie]e?l|zverin|venison|divina|zajac|zajic|zajec|\bhare\b', 'zverina', None),
     (r'koz[ie]|kozi\b|goat', 'kozie', None),
@@ -41,7 +41,7 @@ ANIMALS = [  # (regex bez diakritiky, slovenský názov, alergén?)
     (r'biela ryba|bila ryba|white fish|whitefish|morske ryby|morskych ryb', 'biela morská ryba', None),
 ]
 FISH_GENERIC = r'\bryb|\bryby|fish|menhaden'
-POULTRY_GENERIC = r'hydin|drub|poultry'
+POULTRY_GENERIC = r'hydin|drub|drobez|poultry'
 MEAT_GENERIC = r'\bmas[oa]\b|\bmaso\b|meat|\bmase\b|masov'
 
 def animal_of(t):
@@ -53,13 +53,13 @@ def animal_of(t):
 # (regex na text bez diakritiky, kľúč, názov, kategória, klasifikácia, skóre, vysvetlenie, citlivosť)
 D = [
  # --- nešpecifikované živočíšne zdroje (červené) ---
- (r'vedlajsie produkty|vedlajsich produkt|vedlejsi produkt|by-product|by product|derivat|odvodene|odvozene', 'zivocisne-vedlajsie-produkty', 'Živočíšne vedľajšie produkty / deriváty', 'zivocisny_vedlajsi_produkt', 'nespecifikovana', 15,
+ (r'vedlajsie vyrobky zivocisn|masokostna drt|kostna drt|vedlajsie produkty|vedlajsich produkt|vedlejsi produkt|by-product|by product|derivat|odvodene|odvozene', 'zivocisne-vedlajsie-produkty', 'Živočíšne vedľajšie produkty / deriváty', 'zivocisny_vedlajsi_produkt', 'nespecifikovana', 15,
   'Súhrnné označenie pre časti zvierat, ktoré nie sú svalovinou (môžu to byť vnútornosti, ale aj menej hodnotné časti). Etiketa neuvádza, z akého zvieraťa ani z akých častí – nedá sa overiť, čo pes naozaj je.', None),
  (r'^masa?( a| &)? ?zivocis|^maso a|^masove? mucky|^mas[ao]vá? mucka|^masova mucka|^zivocisne bielkoviny$|^zivocisna bielkovina|^zivocisne proteiny|^zivocisne mucky|^mucka zo zivocis', 'maso-nespecifikovane', 'Mäso / mäsová múčka bez uvedenia zvieraťa', 'zivocisny_vedlajsi_produkt', 'nespecifikovana', 20,
   'Mäso alebo múčka bez uvedenia, z akého zvieraťa pochádza. Pri alergii sa nedá overiť a nie je jasná ani kvalita surovín.', None),
- (r'^hydrolyzovan[aá] bielkovin|^hydrolyzovane bielkoviny|^hydrolyzovany protein|^zdroje bielkovin|^lahko stravitelne bielkoviny|hydrolyz.*zivocis|zivocis.*hydrolyz|^hydrolyzovane bielkoviny$|^bielkovinovy hydrolyzat|^proteinovy hydrolyzat|^hydrolyzat bielkovin', 'hydrolyzat-nespecifikovany', 'Hydrolyzované bielkoviny (bez uvedenia zdroja)', 'zivocisny_vedlajsi_produkt', 'nespecifikovana', 40,
+ (r'hydrolys\w* animal protein|traviace zvysky|^hydrolyzovan[aá] bielkovin|^hydrolyzovane bielkoviny|^hydrolyzovany protein|^zdroje bielkovin|^lahko stravitelne bielkoviny|hydrolyz.*zivocis|zivocis.*hydrolyz|^hydrolyzovane bielkoviny$|^bielkovinovy hydrolyzat|^proteinovy hydrolyzat|^hydrolyzat bielkovin', 'hydrolyzat-nespecifikovany', 'Hydrolyzované bielkoviny (bez uvedenia zdroja)', 'zivocisny_vedlajsi_produkt', 'nespecifikovana', 40,
   'Bielkoviny rozložené na menšie časti – zlepšujú chuť a sú ľahšie stráviteľné. Nie je však uvedené, z čoho pochádzajú, takže sa nedá overiť pôvod ani vhodnosť pri alergii.', None),
- (r'^zivocisn[ey] tuky?$|^zivocisne tuky|^tuky? zivocis|^zivocisny tuk', 'zivocisny-tuk-nespecifikovany', 'Živočíšny tuk (bez uvedenia zvieraťa)', 'tuk_olej', 'nespecifikovana', 30,
+ (r'cisten\w* zivocisn\w* tuk|^animal fats?$|^zivocisn[ey] tuky?$|^zivocisne tuky|^tuky? zivocis|^zivocisny tuk', 'zivocisny-tuk-nespecifikovany', 'Živočíšny tuk (bez uvedenia zvieraťa)', 'tuk_olej', 'nespecifikovana', 30,
   'Tuk zo zvierat bez uvedenia druhu. Dodáva energiu a chuť, ale nevieme, odkiaľ pochádza.', None),
  (r'^oleje a tuky|^tuky a oleje|^oleje$|^tuky$', 'oleje-a-tuky', 'Oleje a tuky (bez uvedenia zdroja)', 'tuk_olej', 'nespecifikovana', 20,
   'Zmes tukov a olejov bez uvedenia, či sú živočíšne alebo rastlinné a z čoho. Výrobca tak môže meniť suroviny bez zmeny etikety.', None),
@@ -126,7 +126,7 @@ D = [
  # --- vláknina ---
  (r'lignocel|celuloz|cellulos|drevit', 'celuloza', 'Celulóza / lignocelulóza', 'vlaknina', 'spracovana', 50,
   'Nerozpustná vláknina (často z dreva). Pomáha pri sýtosti a tvorbe stolice, ale nemá výživovú hodnotu – vo väčšom množstve je to plnivo.', None),
- (r'^(?!.*cerven).*(repn|repne|repy\b|repa\b|cukrov[a]? rep|beet)', 'repna-duzina', 'Repná dužina / repné rezky', 'vlaknina', 'spracovana', 75,
+ (r'cukrovk|^(?!.*cerven).*(repn|repne|repy\b|repa\b|cukrov[a]? rep|beet)', 'repna-duzina', 'Repná dužina / repné rezky', 'vlaknina', 'spracovana', 75,
   'Vláknina z cukrovej repy (cukor je odstránený). Podporuje trávenie a pevnú stolicu.', None),
  (r'psyllium|plantago|skorocel', 'psyllium', 'Psyllium (skorocel)', 'vlaknina', 'pomenovana', 85,
   'Rozpustná vláknina, ktorá reguluje trávenie a stolicu.', None),
@@ -139,13 +139,13 @@ D = [
   'Látky prirodzene sa vyskytujúce v chrupavkách. Pridávajú sa na podporu kĺbov.', None),
  (r'pivovar|brewer|kvasn|drozdi|kvasinky|yeast|saccharomyc', 'kvasnice', 'Kvasnice / pivovarské kvasnice', 'prisada', 'pomenovana', 85,
   'Zdroj vitamínov skupiny B, bielkovín a látok podporujúcich imunitu. Zlepšujú aj chuť.', None),
- (r'deaktivovane bakter|probiot|enterococc|lactobac|bacillus|bifido|postbiot', 'probiotika', 'Probiotiká / postbiotiká', 'prisada', 'pomenovana', 92,
+ (r'inaktivovan\w* bakter|deaktivovane bakter|probiot|enterococc|enterokok|faecium|pediococc|streptococc|boulardii|lactobac|bacillus|bifido|postbiot', 'probiotika', 'Probiotiká / postbiotiká', 'prisada', 'pomenovana', 92,
   'Prospešné baktérie (alebo ich produkty) na podporu črevnej mikroflóry.', None),
  (r'palma mohave|yuka|juka|yuc+a|juk[aoy]|juky', 'yucca', 'Yucca schidigera', 'prisada', 'pomenovana', 88,
   'Výťažok z rastliny yucca – znižuje zápach stolice a podporuje trávenie.', None),
  (r'rias|ras[ay]\b|riasy|riasa|kelp|chaluh|spirulin|chlorel|alga|schizochytr|morsk[aá] trav|seaweed', 'riasy', 'Morské riasy / spirulina', 'prisada', 'pomenovana', 88,
   'Prírodný zdroj minerálov, jódu a pri niektorých riasach aj omega-3 mastných kyselín.', None),
- (r'vajc|vajec|vejc|egg', 'vajcia', 'Vajcia', 'maso', 'pomenovana', 92,
+ (r'zltk|vajc|vajec|vejc|egg', 'vajcia', 'Vajcia', 'maso', 'pomenovana', 92,
   'Vysoko stráviteľná živočíšna bielkovina s výbornou biologickou hodnotou.', None),
  (r'mliecn\w* protein|kazein|kolostr|colostr|mliek|mlec|syr\b|syrov|srvatk|whey|milk|cheese|jogurt|tvaroh', 'mliecne', 'Mlieko a mliečne výrobky', 'ine', 'pomenovana', 55,
   'Mliečne zložky zlepšujú chuť. Dospelé psy však laktózu často zle trávia.', None),
@@ -169,16 +169,16 @@ D = [
   'Lacný rastlinný tuk s nízkym obsahom esenciálnych mastných kyselín. Pre psa výživovo málo prínosný.', None),
  (r'sojov[yý] olej|soy(bean)? oil', 'sojovy-olej', 'Sójový olej', 'tuk_olej', 'pomenovana', 60,
   'Rastlinný olej, zdroj omega-6 mastných kyselín. Lacnejšia alternatíva k rybím olejom.', None),
- (r'bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower|konopn|hemp|kokos|coconut|olivov|olive|pupalk|borak|ostropest[rř]|chia|tekvicov[eé] semi|semienk', 'rastlinne-oleje-semena', 'Rastlinné oleje a semená (slnečnica, repka, konope…)', 'tuk_olej', 'pomenovana', 70,
+ (r'\bkonope\b|bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower|konopn|hemp|kokos|coconut|olivov|olive|pupalk|borak|ostropest[rř]|chia|tekvicov[eé] semi|semienk', 'rastlinne-oleje-semena', 'Rastlinné oleje a semená (slnečnica, repka, konope…)', 'tuk_olej', 'pomenovana', 70,
   'Konkrétne pomenovaný rastlinný olej alebo semeno – zdroj energie a mastných kyselín.', None),
  (r'rastlinn[yý] olej|rastlinne oleje|rastlinny tuk|rastlinne tuky|vegetable oil', 'rastlinny-olej-nespec', 'Rastlinný olej (bez uvedenia zdroja)', 'tuk_olej', 'nespecifikovana', 40,
   'Rastlinný olej bez uvedenia, z akej rastliny je. Nevieme posúdiť jeho kvalitu ani pomer mastných kyselín.', None),
  # --- zelenina, ovocie, bylinky ---
- (r'klick|klicky|sprout|pastyniak|pastynak|pastrnak|pastinak|parsnip|okurk|uhork|cucumber|cerven[a]? rep|mrkv|tekvic|dyne|dýn|pumpkin|carrot|spenat|spinach|brokol|kapust|kel\b|cuket|zucchin|petrzl|parsley|zeler|celer|cvikl|repa cerven|paradajk|rajc|tomat|hrasok zelen|zelenin|vegetab|pastrnak|pastinak|cibul|fenikel|fenykl|artici|spargl|pazitk|redkev|salat|pazit|batat', 'zelenina', 'Zelenina', 'zelenina_ovocie', 'pomenovana', 90,
+ (r'articok|artycok|karotk|\bdyn[aey]|maslova dyna|okruhlic|listy cervenej repy|klick|klicky|sprout|pastyniak|pastynak|pastrnak|pastinak|parsnip|okurk|uhork|cucumber|cerven[a]? rep|mrkv|tekvic|dyne|dýn|pumpkin|carrot|spenat|spinach|brokol|kapust|kel\b|cuket|zucchin|petrzl|parsley|zeler|celer|cvikl|repa cerven|paradajk|rajc|tomat|hrasok zelen|zelenin|vegetab|pastrnak|pastinak|cibul|fenikel|fenykl|artici|spargl|pazitk|redkev|salat|pazit|batat', 'zelenina', 'Zelenina', 'zelenina_ovocie', 'pomenovana', 90,
   'Zelenina dodáva vlákninu, vitamíny a antioxidanty. Zvyčajne je jej v granulách malé množstvo.', None),
- (r'sipek|sipk|kiwi|papaj|muchovnik|serviceberr|svestk|merun|jablk|jablc|jablec|apple|hrus|pear|brusnic|cranberr|cucoried|boruvk|blueberr|malin|raspberr|jahod|strawb|rakytn|sea ?buckthorn|sipk|rose ?hip|baz|elderb|aron|ostruzin|cerni|banan|ovoc|fruit|citrus|pomaran|grep|granat|goji|acerol|ribezl|ribez|visn|ceresn|slivk|marhul|mango|papay|ananas|datl', 'ovocie', 'Ovocie a bobuľoviny', 'zelenina_ovocie', 'pomenovana', 90,
+ (r'rohovnik|carob|sipek|sipk|kiwi|papaj|muchovnik|serviceberr|svestk|merun|jablk|jablc|jablec|apple|hrus|pear|brusnic|cranberr|cucoried|boruvk|blueberr|malin|raspberr|jahod|strawb|rakytn|sea ?buckthorn|sipk|rose ?hip|baz|elderb|aron|ostruzin|cerni|banan|ovoc|fruit|citrus|pomaran|grep|granat|goji|acerol|ribezl|ribez|visn|ceresn|slivk|marhul|mango|papay|ananas|datl', 'ovocie', 'Ovocie a bobuľoviny', 'zelenina_ovocie', 'pomenovana', 90,
   'Ovocie a bobuľoviny sú zdrojom vitamínov a antioxidantov. V granulách býva v malom množstve.', None),
- (r'rumanc|gastan|repik|materin|dobromysel|srdcovnik|leonurus|motherwort|ligurcek|lovage|patrzel|kopr\b|kopor|dill|piskavic|senovk|fenugreek|fenikl|fenykl|pampelisk|boswell|lespedez|list brez|brezov|birch|indick[aa] ruz|ruzov[eaý] kvet|konope siate|gastanov|kastan|rozmaryn|korian|grifola|tanin|rozmarin|tymian|kurkum|turmeric|zazvor|ginger|petrzlen|bazalk|oregan|harmanc|camomil|chamomil|medovk|mata|mint|zihlav|nettle|pestrec|silymar|milk thistle|lopuch|burdock|pupava|dandelion|levand|lavend|ibis|marshmallow|alfalfa|lucern|bylin|herb|koren|root|klincek|clove|skorica|cinnamon|cesnak|garlic|kmin|anyz|horc|imel|rebrick|cernic|zemezl|echinac|ginkgo|ginseng|sedmokr|nechtik|marigold|ostruzin|zihlav|reishi|shiitake|hliv|huby|mushroom', 'bylinky', 'Bylinky a koreniny', 'prisada', 'pomenovana', 88,
+ (r'pupav|grecke seno|majoran|tagetes|petrzel\b|rumanc|gastan|repik|materin|dobromysel|srdcovnik|leonurus|motherwort|ligurcek|lovage|patrzel|kopr\b|kopor|dill|piskavic|senovk|fenugreek|fenikl|fenykl|pampelisk|boswell|lespedez|list brez|brezov|birch|indick[aa] ruz|ruzov[eaý] kvet|konope siate|gastanov|kastan|rozmaryn|korian|grifola|tanin|rozmarin|tymian|kurkum|turmeric|zazvor|ginger|petrzlen|bazalk|oregan|harmanc|camomil|chamomil|medovk|mata|mint|zihlav|nettle|pestrec|silymar|milk thistle|lopuch|burdock|pupava|dandelion|levand|lavend|ibis|marshmallow|alfalfa|lucern|bylin|herb|koren|root|klincek|clove|skorica|cinnamon|cesnak|garlic|kmin|anyz|horc|imel|rebrick|cernic|zemezl|echinac|ginkgo|ginseng|sedmokr|nechtik|marigold|ostruzin|zihlav|reishi|shiitake|hliv|huby|mushroom', 'bylinky', 'Bylinky a koreniny', 'prisada', 'pomenovana', 88,
   'Bylinky a koreniny pridané v malom množstve pre chuť alebo podporu trávenia. Na celkovú výživu majú malý vplyv.', None),
 ]
 
@@ -186,7 +186,7 @@ JUNK = re.compile(r'^(\d+([.,]\d+)? ?kg\b|\)|zlozky$|prirodne prisady|zlozenie|s
 EXTRA = [
  (r'hydrolyz.*pecen|^pecen|^pecene|hydrolyzovane pecene', 'pecen-nespecifikovana', 'Pečeň (bez uvedenia zvieraťa)', 'zivocisny_vedlajsi_produkt', 'spracovana', 65,
   'Pečeň bez uvedenia zvieraťa – výživovo hodnotná a chutná, ale nevieme, z akého zvieraťa pochádza.', None),
- (r'rostlinn\w* bilkovin|rastlinn\w* bielkovin|extrakt\w* rastlinn|bielkovinov[yý] (izolat|extrakt)|rastlinny protein|rastlinne proteiny', 'rastlinna-bielkovina-nespec', 'Rastlinná bielkovina (bez uvedenia zdroja)', 'ine', 'nespecifikovana', 45,
+ (r'rastlinn\w* protein|rostlinn\w* bilkovin|rastlinn\w* bielkovin|extrakt\w* rastlinn|bielkovinov[yý] (izolat|extrakt)|rastlinny protein|rastlinne proteiny', 'rastlinna-bielkovina-nespec', 'Rastlinná bielkovina (bez uvedenia zdroja)', 'ine', 'nespecifikovana', 45,
   'Bielkovina z rastlín bez uvedenia, z akých. Lacne zvyšuje obsah bielkovín na etikete; pre psa je menej hodnotná ako živočíšna.', None),
  (r'autolyzat', 'autolyzat', 'Autolyzát (bez uvedenia zdroja)', 'prisada', 'nespecifikovana', 45,
   'Produkt samovoľného rozkladu bielkovín (napr. kvasníc alebo mäsa), slúži na zlepšenie chuti. Zdroj nie je uvedený.', None),
