@@ -133,6 +133,7 @@ export function classify(raw: string): Classified | null {
 }
 
 function classifyOnce(raw: string): Classified | null {
+  raw = raw.replace(/\bm[eě]ď/gi, 'medcu'); // meď (Cu) nie je med (cukor)
   const t = ruleText(raw);
   if (t === null) return null;
   // 1) nešpecifikované / umelé majú prednosť
