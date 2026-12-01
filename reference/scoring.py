@@ -79,7 +79,8 @@ def processed_share(scored, w):
 def transparency(scored):
     top = scored[:10]
     named = sum(1 for it in top if it.get('classification') == 'pomenovana') / len(top)
-    top3 = sum(1 for it in top[:3] if it.get('percent') is not None) / min(3, len(top))
+    t3 = [it for it in top[:3] if it.get('category') != 'tuk_olej']   # tuky a oleje sa dolaďujú podľa šarže – percento sa nevyžaduje
+    top3 = sum(1 for it in t3 if it.get('percent') is not None) / len(t3) if t3 else 0
     return round(100 * (0.6 * named + 0.4 * top3))
 
 

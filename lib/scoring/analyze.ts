@@ -226,7 +226,9 @@ function processedShare(scored: AnalyzedItem[], w: number[]): number {
 function transparency(scored: AnalyzedItem[]): number {
   const top = scored.slice(0, 10);
   const named = top.filter((it) => it.classification === 'pomenovana').length / top.length;
-  const top3 = top.slice(0, 3).filter((it) => it.percent !== null).length / Math.min(3, top.length);
+  // tuky a oleje sa dolaďujú podľa šarže – percento sa pri nich nevyžaduje
+  const t3 = top.slice(0, 3).filter((it) => it.category !== 'tuk_olej');
+  const top3 = t3.length ? t3.filter((it) => it.percent !== null).length / t3.length : 0;
   return pyRound(100 * (0.6 * named + 0.4 * top3));
 }
 

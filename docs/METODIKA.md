@@ -34,7 +34,7 @@ Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data
 | **Kvalita surovín** | 55 % | Vážený priemer skóre zložiek podľa poradia na etikete: 1. zložka 30 %, 2. 20 %, 3. 15 %, 4. 10 %, 5. 8 %, zvyšných 17 % rovnomerne. |
 | **Mäso v hotových granulách** | 20 % | Odhad z deklarovaných percent a formy: čerstvé mäso má ~75 % vody (do sušiny sa ráta 25 %), sušené a ostatné suroviny ~10 %. Ráta sa len pomenované mäso a vnútornosti – nie múčka, sušené ani hydrolyzované bielkoviny. 50 % mäsa a viac = 100 bodov; 25 % = 50 bodov. Ak výrobca percentá neuvádza = 30 bodov. |
 | **Spracovanosť** | 10 % | Váhový podiel vysoko spracovaných surovín (múčky, sušené a hydrolyzované bielkoviny, rastlinné proteíny a frakcie, lepok, škroby, celulóza, nešpecifikované vedľajšie produkty, cukor, glycerín). 0 % = 100 bodov, každé percento −2 body, 50 % a viac = 0. |
-| **Transparentnosť** | 15 % | Podiel konkrétne pomenovaných zložiek medzi prvými desiatimi (60 %) a či majú prvé tri zložky uvedené percento (40 %). |
+| **Transparentnosť** | 15 % | Podiel konkrétne pomenovaných zložiek medzi prvými desiatimi (60 %) a či majú prvé tri zložky uvedené percento (40 %). Tuky a oleje sa pri kontrole percent nerátajú – výrobcovia ich dávkujú podľa šarže tak, aby sedel celkový obsah tuku, takže pevné percento nemôžu uviesť. |
 
 **Stropy** (platia po výpočte):
 - červená zložka medzi prvými piatimi → najviac **49**,
@@ -67,6 +67,7 @@ Výsledok sa porovná so skóre 1 784 granúl na slovenskom trhu (zber 2026-11):
 Každá zmena = nová verzia v tabuľke `methodology_versions` s popisom, čo sa zmenilo.
 Každá analýza ukladá, podľa ktorej verzie bola vypočítaná.
 
+- **2.0, úprava 1. 12. 2026** – pri kontrole percent prvých troch zložiek sa nerátajú tuky a oleje.
 - **2.0 (26. 11. 2026)** – štyri ukazovatele namiesto jedného; sušené bielkoviny = múčka; hydrolyzáty, rastlinné proteíny a strukoviny nižšie; pomenované rastlinné oleje 70.
 - **1.0** – hodnotenie zložiek a vážený priemer podľa poradia.
 
