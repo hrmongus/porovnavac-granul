@@ -56,6 +56,7 @@ const POULTRY_GENERIC = rx(RULES.POULTRY_GENERIC);
 const MEAT_GENERIC = rx(RULES.MEAT_GENERIC);
 const MUSSEL = rx(RULES.MUSSEL);
 const MILK = rx(RULES.MILK);
+const BONES = rx(RULES.BONES);
 const JUNK = rx(RULES.JUNK);
 const MEAT_SCORES: Record<string, number> = RULES.MEAT_SCORES;
 const FAT_FISH: Record<string, number> = RULES.FAT_FISH;
@@ -104,6 +105,12 @@ export function ruleText(raw: string): string | null {
   let t = stripChars(deacc(raw.replace(/\([^)]*\)|\[[^\]]*\]/g, '')), ' .,:;*');
   t = t.replace(/\d+([.,]\d+)?\s*(%|mg\/kg|g\/kg|mg|iu|ie|m\.j\.)/g, '').trim();
   t = t.split(/\s*(?:\.\.\.|…)\s*/)[0].trim(); // orezaný text z e-shopu („… celý popis“)
+  // „JUKA - znižuje zápach…“: reklamný dovetok za pomlčkou
+  const dash = t.indexOf(' - ');
+  if (dash >= 0) {
+    const tail = t.slice(dash + 3).trim();
+    if (tail.includes(' ') && JUNK.test(tail)) t = t.slice(0, dash).trim();
+  }
   if (!t || JUNK.test(t) || t.length < 3) return null;
   return t;
 }
@@ -115,6 +122,17 @@ export const UNKNOWN: Classified = {
 
 /** Prepis classify() z Pythonu. null = položka sa ignoruje (nadpis, hmotnosť…). */
 export function classify(raw: string): Classified | null {
+  const r = classifyOnce(raw);
+  // neznáma zložka so zátvorkou: skús ešte raz aj s obsahom zátvorky,
+  // napr. „olej a tuky (slnečnicový olej, bravčový tuk)“, „mrazom sušená pečeň (jahňacia)“
+  if (r !== null && r.key === null && /[(\[]/.test(raw)) {
+    const r2 = classifyOnce(raw.replace(/[()\[\]]/g, ' '));
+    if (r2 !== null && r2.key !== null) return r2;
+  }
+  return r;
+}
+
+function classifyOnce(raw: string): Classified | null {
   const t = ruleText(raw);
   if (t === null) return null;
   // 1) nešpecifikované / umelé majú prednosť
@@ -123,6 +141,8 @@ export function classify(raw: string): Classified | null {
   if (MILK.test(t) && !/mas[oa]|maso/.test(t)) { const k = D.find((r) => r.key === 'mliecne'); if (k) return fromRule(k); }
   // 1b) zelenoústa mušľa = doplnok na kĺby, nie mäso
   if (MUSSEL.test(t)) { const k = D.find((r) => r.key === 'klby'); if (k) return fromRule(k); }
+  // 1c) mleté kosti (aj „kosti z diviny“) nie sú mäso
+  if (BONES.test(t)) { const k = EXTRA.find((r) => r.key === 'kosti'); if (k) return fromRule(k); }
   // 2) pomenované zviera
   const found = ANIMALS.find((a) => a.rx.test(t));
   const animal = found?.name ?? null;
