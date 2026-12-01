@@ -55,6 +55,7 @@ const FISH_GENERIC = rx(RULES.FISH_GENERIC);
 const POULTRY_GENERIC = rx(RULES.POULTRY_GENERIC);
 const MEAT_GENERIC = rx(RULES.MEAT_GENERIC);
 const MUSSEL = rx(RULES.MUSSEL);
+const MILK = rx(RULES.MILK);
 const JUNK = rx(RULES.JUNK);
 const MEAT_SCORES: Record<string, number> = RULES.MEAT_SCORES;
 const FAT_FISH: Record<string, number> = RULES.FAT_FISH;
@@ -80,7 +81,7 @@ function explainMeat(animal: string, form: Form): string {
 }
 
 function formOf(t: string): Form {
-  if (/tuk|olej|oil|fat|loj\b|sadl|mast\b|masti\b|lard/.test(t)) return 'tuk';
+  if (/\btuk|olej|oil|\bfat|loj\b|sadl|mast\b|masti\b|lard/.test(t)) return 'tuk';
   if (/hydrolyz/.test(t)) return 'hydrolyz';
   if (/muck|moucka|meal/.test(t) && !/susen/.test(t)) return 'muck';
   if (/bielkovin|protein|proteín|bilkovin/.test(t)) return 'bielkov';
@@ -102,6 +103,7 @@ function fromRule(r: DictRule): Classified {
 export function ruleText(raw: string): string | null {
   let t = stripChars(deacc(raw.replace(/\([^)]*\)|\[[^\]]*\]/g, '')), ' .,:;*');
   t = t.replace(/\d+([.,]\d+)?\s*(%|mg\/kg|g\/kg|mg|iu|ie|m\.j\.)/g, '').trim();
+  t = t.split(/\s*(?:\.\.\.|…)\s*/)[0].trim(); // orezaný text z e-shopu („… celý popis“)
   if (!t || JUNK.test(t) || t.length < 3) return null;
   return t;
 }
@@ -117,6 +119,8 @@ export function classify(raw: string): Classified | null {
   if (t === null) return null;
   // 1) nešpecifikované / umelé majú prednosť
   for (const r of D.slice(0, 12)) if (r.rx.test(t)) return fromRule(r);
+  // 1a) mliečne výrobky (aj kozie/ovčie mlieko) nie sú mäso
+  if (MILK.test(t) && !/mas[oa]|maso/.test(t)) { const k = D.find((r) => r.key === 'mliecne'); if (k) return fromRule(k); }
   // 1b) zelenoústa mušľa = doplnok na kĺby, nie mäso
   if (MUSSEL.test(t)) { const k = D.find((r) => r.key === 'klby'); if (k) return fromRule(k); }
   // 2) pomenované zviera
