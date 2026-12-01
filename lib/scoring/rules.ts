@@ -86,7 +86,7 @@ function formOf(t: string): Form {
   if (/hydrolyz/.test(t)) return 'hydrolyz';
   if (/muck|moucka|meal/.test(t) && !/susen/.test(t)) return 'muck';
   if (/bielkovin|protein|proteín|bilkovin/.test(t)) return 'bielkov';
-  if (/pecen|jater|srdc|zaludk|ladvin|oblick|kidney|droby|vnutor|liver|heart|gizzard|tripe|bachor|pluc|slezin|krk[yu]|chrupav/.test(t)) return 'vnutor';
+  if (/pecen|jater|srdc|zaludk|zaludok|ladvin|oblick|kidney|droby|vnutor|liver|heart|gizzard|tripe|bachor|pluc|slezin|krk[yu]|chrupav/.test(t)) return 'vnutor';
   if (/vyvar|omack|broth|stock|gravy|bujon/.test(t)) return 'vyvar';
   if (/cerstv|fresh|surov|mrazen|chlazen|vykost|deboned|raw/.test(t)) return 'cerstve';
   if (/susen|dehydr|dried|vysus/.test(t)) return 'susene';
