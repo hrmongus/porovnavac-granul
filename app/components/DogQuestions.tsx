@@ -37,10 +37,14 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
   const set = (p: Partial<DogAnswers>) => onChange({ ...value, ...p });
   const dog = value.dogname.trim() || 'tvoj pes';
 
+  // Rovnaký zoznam plemien ako dotazník na granula.sk (BREEDS z engine.js, v rovnakom poradí).
+  // Po kliknutí do poľa sa rozbalí celý zoznam, písaním sa filtruje.
+  const [breedOpen, setBreedOpen] = useState(false);
   const breedHits = useMemo(() => {
     const q = fold(breedQ.trim());
-    if (q.length < 2 || BREEDS.find((b) => b.id === value.breed)?.name === breedQ) return [];
-    return BREEDS.filter((b) => fold(b.name).includes(q)).slice(0, 8);
+    const chosen = BREEDS.find((b) => b.id === value.breed);
+    if (!q || (chosen && chosen.name === breedQ)) return BREEDS;
+    return BREEDS.filter((b) => fold(b.name).includes(q));
   }, [breedQ, value.breed]);
 
   function next() {
@@ -80,13 +84,23 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
           <div>
             <label htmlFor="breed">Plemeno</label>
             <input id="breed" type="text" autoComplete="off" value={breedQ} autoFocus
-              onChange={(e) => { setBreedQ(e.target.value); set({ breed: '', breedSet: false }); }} placeholder="Napr. labrador, kríženec…" />
+              role="combobox" aria-expanded={breedOpen} aria-controls="breed-list" aria-autocomplete="list"
+              onFocus={() => setBreedOpen(true)} onClick={() => setBreedOpen(true)}
+              onKeyDown={(e) => { if (e.key === 'Escape') setBreedOpen(false); }}
+              onBlur={() => setTimeout(() => setBreedOpen(false), 150)}
+              onChange={(e) => { setBreedQ(e.target.value); setBreedOpen(true); set({ breed: '', breedSet: false }); }} placeholder="Napr. labrador, kríženec…" />
           </div>
-          {breedHits.length > 0 && (
-            <ul className="hits" aria-label="Plemená">
+          {breedOpen && (
+            <ul id="breed-list" className="hits breed-list" role="listbox" aria-label="Plemená">
               {breedHits.map((b) => (
-                <li key={b.id}><button type="button" onClick={() => { set({ breed: b.id, breedSet: true, kg: value.kg || String(b.avg) }); setBreedQ(b.name); }}>{b.name} <span className="hint">({b.range} kg)</span></button></li>
+                <li key={b.id} role="option" aria-selected={b.id === value.breed}>
+                  <button type="button" onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => { set({ breed: b.id, breedSet: true, kg: value.kg || String(b.avg) }); setBreedQ(b.name); setBreedOpen(false); }}>
+                    {b.name} <span className="hint">({b.range} kg)</span>
+                  </button>
+                </li>
               ))}
+              {breedHits.length === 0 && <li className="hint" style={{ padding: 12 }}>Plemeno sme nenašli – pokračuj, veľkosť určíme podľa hmotnosti.</li>}
             </ul>
           )}
           <p className="hint">Kríženec? Vyber „Kríženec – malý / stredný / veľký“. Ak plemeno nenájdeš, pokračuj – veľkosť určíme podľa hmotnosti.</p>

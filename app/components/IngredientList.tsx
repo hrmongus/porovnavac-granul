@@ -35,6 +35,7 @@ export default function IngredientList({ items }: { items: AnalyzedItem[] }) {
                 <span className="ing-main">
                   <span className="raw"><span className="pos">{it.position}.</span>{it.raw}</span>
                   {showName && <span className="name">{it.name}</span>}
+                  {it.trace && it.color !== 'cervena' && <span className="ing-trace">stopové množstvo – na skóre nemá vplyv</span>}
                   <span className="ing-more" aria-hidden="true">{isOpen ? 'Skryť ▴' : 'Čo to je? ▾'}</span>
                 </span>
                 <span className="ing-side">

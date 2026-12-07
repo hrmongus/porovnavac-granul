@@ -1,8 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import ProductImage from './ProductImage';
 import { displayName, nameWithoutBrand } from '@/lib/product-name';
+import { normalizeSearch, searchCatalog } from '@/lib/search';
 
 export type Source =
   | { kind: 'produkt'; productId: number; label: string }
@@ -10,7 +10,7 @@ export type Source =
 
 type Mode = 'hladat' | 'foto' | 'text';
 interface Hit { id: number; brand: string; name: string; image_url: string | null }
-interface Detail extends Hit { composition_date: string | null; source: string | null }
+interface CatalogHit extends Hit { search: string }
 
 /** Zmenší fotku v prehliadači (rýchlejšie odoslanie, menej dát). */
 async function downscale(file: File, maxSide = 2000): Promise<Blob> {
@@ -23,8 +23,6 @@ async function downscale(file: File, maxSide = 2000): Promise<Blob> {
   return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('toBlob'))), 'image/jpeg', 0.85));
 }
 
-const fmtDate = (d: string | null) => (d ? new Date(d).toLocaleDateString('sk-SK', { month: 'long', year: 'numeric' }) : 'neuvedený');
-
 export default function SourcePicker({ onReady, token, consumeToken }: {
   onReady: (s: Source) => void;
   token: string | null;
@@ -32,23 +30,24 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
 }) {
   const [mode, setMode] = useState<Mode>('hladat');
   const [q, setQ] = useState('');
-  const [hits, setHits] = useState<Hit[] | null>(null);
-  const [picked, setPicked] = useState<Detail | null>(null);
+  const [catalog, setCatalog] = useState<CatalogHit[] | null>(null);
+  const [picked, setPicked] = useState<Hit | null>(null);
   const [text, setText] = useState('');
   const [fromPhoto, setFromPhoto] = useState(false);
   const [hint, setHint] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Zoznam krmív sa načíta raz pri otvorení stránky; vyhľadáva sa v prehliadači bez požiadavky na server pri každom písmene.
   useEffect(() => {
-    if (q.trim().length < 2) return;
-    const ctrl = new AbortController();
-    const t = setTimeout(() => {
-      fetch(`/api/produkty?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
-        .then((r) => r.json()).then((j) => setHits(j.items ?? [])).catch(() => {});
-    }, 200);
-    return () => { clearTimeout(t); ctrl.abort(); };
-  }, [q]);
+    let alive = true;
+    fetch('/api/produkty').then((r) => r.json())
+      .then((j: { items: Hit[] }) => { if (alive) setCatalog(j.items.map((h) => ({ ...h, search: normalizeSearch(`${h.brand} ${h.name}`) }))); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const hits: Hit[] | null = useMemo(
+    () => (catalog && q.trim().length >= 2 ? searchCatalog(catalog, q) : null), [catalog, q]);
 
   // Neúspešné hľadanie (≥ 3 znaky, nič sa nenašlo, 1,5 s bez písania) sa anonymne uloží do fronty na doplnenie.
   useEffect(() => {
@@ -60,12 +59,9 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
     return () => clearTimeout(t);
   }, [q, hits]);
 
-  async function pick(h: Hit) {
+  function pick(h: Hit) {
     setError(null);
-    const r = await fetch(`/api/produkty?id=${h.id}`);
-    const j = await r.json();
-    if (!r.ok) return setError(j.error ?? 'Produkt sa nepodarilo načítať.');
-    setPicked(j);
+    setPicked(h);
   }
 
   function notFound(target: Mode) {
@@ -123,6 +119,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
             </ul>
           )}
           {shownHits && shownHits.length === 0 && <p className="hint">Nič sme nenašli.</p>}
+          {catalog === null && q.trim().length >= 2 && <p className="hint" role="status">Načítavam zoznam krmív…</p>}
           <p className="hint">
             Nenašli ste? <button type="button" className="linklike" onClick={() => notFound('foto')}>Odfoťte zloženie</button> alebo{' '}
             <button type="button" className="linklike" onClick={() => notFound('text')}>ho vložte</button>.
@@ -133,10 +130,6 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
       {mode === 'hladat' && picked && (
         <div className="stack">
           <div className="picked-row"><ProductImage url={picked.image_url} brand={picked.brand} size={48} /><p className="picked"><strong>{picked.brand}</strong> {nameWithoutBrand(picked.brand, picked.name)}</p></div>
-          <p className="hint">
-            Zloženie podľa etikety, stav k {fmtDate(picked.composition_date)}. Zdroj: {picked.source ?? 'neuvedený'}. Výrobca mohol recept zmeniť.{' '}
-            <Link href="/nahlasit-chybu">Nahlásiť chybu</Link>
-          </p>
           <div className="row">
             <button type="button" className="btn" onClick={() => onReady({ kind: 'produkt', productId: picked.id, label: displayName(picked.brand, picked.name) })}>Pokračovať</button>
             <button type="button" className="linklike" onClick={() => setPicked(null)}>Vybrať iné</button>

@@ -56,7 +56,7 @@ export interface AnalysisResult {
   verdict: string | null;
   caps: string[];
   unknown_items: string[];
-  /** Ukazovatele metodiky 2.0 (null, ak sa nedá nič vyhodnotiť). */
+  /** Ukazovatele metodiky 2.1 (null, ak sa nedá nič vyhodnotiť). */
   parts: ScoreParts | null;
 }
 

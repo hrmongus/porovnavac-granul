@@ -188,7 +188,7 @@ export function findings(r: AnalysisResult, marketMeatMedian: number | null): { 
   if (first && first.category === 'maso' && first.classification === 'pomenovana' && (first.score ?? 0) >= 90) {
     good.push(`Na 1. mieste je ${lower(first.name ?? first.raw)} – konkrétne pomenovaný zdroj bielkovín.`);
   }
-  if (p && p.transparency >= 90) good.push('Výrobca pomenúva suroviny a uvádza percentá hlavných zložiek.');
+  if (p && p.transparency >= 90) good.push('Výrobca uvádza pôvod a percentá zložiek.');
   if (scored.length && !scored.some((it) => it.color === 'cervena')) good.push('V zložení nie je žiadna zložka s červeným hodnotením.');
 
   const weak = scored.slice(0, 3).find((it) => it.color === 'cervena' || it.color === 'oranzova');

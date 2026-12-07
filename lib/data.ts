@@ -1,6 +1,7 @@
 // Načítanie verejných dát zo Supabase (zložky, aliasy, skóre trhu). Čítanie cez publishable key (RLS).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AliasMap, DbIngredient } from './scoring/analyze';
+import { normalizeSearch } from './search';
 
 export function publicClient(): SupabaseClient {
   const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -67,7 +68,4 @@ export function percentileBelow(score: number, marketScores: number[]): number {
   return Math.round((lower / marketScores.length) * 100);
 }
 
-/** Text na vyhľadávanie: malé písmená, bez diakritiky a interpunkcie. */
-export function normalizeSearch(s: string): string {
-  return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
+export { normalizeSearch } from './search';

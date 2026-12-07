@@ -257,3 +257,6 @@ textarea { min-height: 180px; resize: vertical; }
 .picked-row { display: flex; align-items: center; gap: 12px; }
 .product-line { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
 .product-line p { margin: 0; }
+.ing-trace { font-size: 12px; color: #6b6b6b; }
+.breed-list { max-height: 320px; overflow-y: auto; }
+.breed-list li[aria-selected="true"] button { background: var(--g-mlieko); font-weight: 700; }
