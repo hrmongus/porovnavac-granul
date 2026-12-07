@@ -1,40 +1,48 @@
-# Metodika hodnotenia zloženia granúl – verzia 2.0
+# Metodika hodnotenia zloženia granúl – verzia 2.1
 
-Platí od 26. 11. 2026. Analyzér prevádzkuje Granula (Spark Link, s. r. o.). Hodnotí **iba to, čo je napísané v zložení na obale** – nie značku, cenu ani tvrdenia výrobcu na webe.
+Platí od 7. 12. 2026. Analyzér prevádzkuje Granula (Spark Link, s. r. o.). Hodnotí **iba to, čo je napísané v zložení na obale** – nie značku, cenu ani tvrdenia výrobcu na webe.
 Rovnaké pravidlá platia pre všetky krmivá vrátane Granuly.
 
 ## 1. Hodnotenie jednej zložky (0–100)
 
 | Farba | Skóre | Význam |
 |---|---|---|
-| 🟢 zelená | 90–100 | Čistá, konkrétne pomenovaná a výživovo hodnotná zložka |
-| 🟡 žltá | 70–89 | Stále kvalitná zložka |
-| 🟠 oranžová | 50–69 | Pri tejto zložke je dobré spozornieť (lacné plnivo, rastlinná bielkovina, frakcia, škrob…) |
-| 🔴 červená | 0–49 | Nejasný pôvod, umelá prísada alebo zložka, ktorá v kvalitnom krmive nemá čo hľadať |
+| 🟢 zelená | 90–100 | Kvalitná surovina so známym pôvodom |
+| 🟡 žltá | 70–89 | Dobrá surovina s výhradou |
+| 🟠 oranžová | 50–69 | Slabšia surovina alebo chýba pôvod |
+| 🔴 červená | 0–49 | Nekvalitná alebo neoveriteľná surovina, umelá prísada |
 | ⚪ šedá | – | Zložku zatiaľ nepoznáme; nehodnotí sa a doplníme ju |
 
+**Farba hodnotí len kvalitu a pôvod suroviny** (z akého zvieraťa, rastliny či druhu hmyzu pochádza). Množstvo sa započíta až v celkovom skóre krmiva (kapitola 2).
+
 Hlavné princípy:
-- **Pomenovaný zdroj > nepomenovaný.** „Kuracie mäso“ je lepšie ako „mäso“; „lososový olej“ lepší ako „oleje a tuky“.
-- **Mäso a vnútornosti:** pomenované mäso (čerstvé aj sušené) 100, pomenované vnútornosti 97.
-- **Mäsová múčka 🔴** (s druhom zvieraťa 40, bez druhu 30). Sú to pomleté vedľajšie produkty z bitúnkov; z obalu sa nedá zistiť, z ktorých častí zvieraťa sú, a bielkoviny sú horšie stráviteľné ako z mäsa (Johnson a kol. 1998; Cramer a kol. 2007).
-- **Sušené bielkoviny / proteín zo zvierat 🔴** (napr. „sušené hydinové bielkoviny“, „morčací proteín“) – hodnotia sa **rovnako ako múčka** (40 / 30). Podľa katalógu krmív EÚ (nariadenie 68/2013, položka 9.4.1 „spracované živočíšne bielkoviny“) ide o rovnakú kategóriu suroviny – zahriatu, vysušenú a pomletú. Výrobcovia ju sami označujú za ekvivalent múčky (Royal Canin: „dehydrated poultry protein = chicken meal“).
-- **Hydrolyzované bielkoviny zo zvierat 🟠 55** (bez druhu zvieraťa 🔴 40) – vyrábajú sa z vedľajších živočíšnych produktov (položka 9.6.1); používajú sa najmä na chuť.
-- **Rastlinné bielkoviny** – hrachový, zemiakový, ryžový proteín a frakcie 🟠 50; sója a lepok 🔴 35–40; bez uvedenia zdroja 🔴 45. Lacne zvyšujú číslo bielkovín na etikete.
-- **Strukoviny** – hrach, šošovica, cícer 🟠 60; múka zo strukovín 🟠 55.
-- **Oleje** – ľanový 🟢 90, rybie oleje 🟢/🟡, ostatné pomenované rastlinné oleje 🟡 70, „rastlinné oleje“ bez druhu 🔴 40.
-- **Citlivosť nie je chyba.** Kuracie mäso je kvalitné (🟢) – zobrazí sa len poznámka, že patrí medzi častejšie alergény.
+- **Pôvod musí byť uvedený.** „Hovädzí tuk“ je lepší ako „živočíšny tuk“, „lososový olej“ lepší ako „oleje a tuky“. Pri živočíšnych zložkách chýbajúci pôvod znižuje hodnotenie viac ako pri rastlinných.
+- **Mäso a vnútornosti:** pomenované mäso (čerstvé aj sušené) 🟢 100, pomenované vnútornosti 🟢 97.
+- **Kuracie o stupeň nižšie** – mäso a vnútornosti 🟡 78, kurací tuk a vývar 🟠 58. Kuracie patrí medzi najčastejšie potravinové alergény u psov a väčšinou pochádza z intenzívneho chovu. Hydina bez uvedenia druhu je ešte o kúsok nižšie (mäso 70, tuk 50).
+- **Mäsová múčka 🔴 30** (bez druhu zvieraťa 25, kuracia 25). Sú to pomleté vedľajšie produkty z bitúnkov; z obalu sa nedá zistiť, z ktorých častí zvieraťa sú, a bielkoviny sú horšie stráviteľné ako z mäsa (Johnson a kol. 1998; Cramer a kol. 2007).
+- **Sušené bielkoviny / proteín zo zvierat 🔴 30** (napr. „sušené hydinové bielkoviny“, „morčací proteín“) – hodnotia sa **rovnako ako múčka**. Podľa katalógu krmív EÚ (nariadenie 68/2013, položka 9.4.1 „spracované živočíšne bielkoviny“) ide o rovnakú kategóriu suroviny – zahriatu, vysušenú a pomletú. Výrobcovia ju sami označujú za ekvivalent múčky (Royal Canin: „dehydrated poultry protein = chicken meal“).
+- **Hydrolyzované bielkoviny 🔴 30** (bez druhu zvieraťa 20) – vysoko spracované, vyrábajú sa z vedľajších živočíšnych produktov (položka 9.6.1) a používajú sa najmä na chuť.
+- **Hmyz** – s uvedeným druhom (napr. larvy čiernej vojakovej muchy) 🟢 100, bez uvedenia druhu 🟠 58.
+- **Strukoviny a rastlinné bielkoviny 🔴 30** – hrach, šošovica, cícer, fazuľa, sója, múka zo strukovín, hrachový, zemiakový či ryžový proteín. Lacný zdroj rastlinnej bielkoviny, ktorý často nahrádza časť mäsa; bez uvedenia zdroja 🔴 25.
+- **Tuky a oleje** – pomenované živočíšne tuky a rybie oleje 🟢 92 (okrem kuracieho), ľan a konope 🟢 92, ostatné rastlinné oleje (olivový, kokosový…) 🟡 78, slnečnicový a repkový olej 🟠 58, „rastlinné oleje“ bez druhu 🔴 40.
+- **Kvalitné doplnkové suroviny 🟢 92** – batáty, vláknina (repná dužina, psyllium, karob), íly a humínové látky, konkrétne minerály, bylinky, yucca, riasy, kvasnice, lecitín, vývary z pomenovaného zvieraťa.
+- **Prírodné arómy 🔴 30** – nie je uvedené, z čoho sú.
 - **Nešpecifikované zdroje** („živočíšne vedľajšie produkty“, „oleje a tuky“, „obilniny“) a **umelé prísady** (farbivá, BHA/BHT, cukor) sú 🔴.
 
 Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data/zlozky_hodnotenie_v1.csv`).
+
+**Stopové množstvo.** Zložka uvedená pod 0,5 %, alebo bez percenta až za prvým minerálom či vitamínom, je v krmive len v stopovom množstve. Ak je dobrá, do skóre sa nezapočíta (pri zložke sa zobrazí „stopové množstvo – na skóre nemá vplyv“). Červená zložka sa započíta vždy – zlá surovina do krmiva nepatrí ani v malom množstve.
 
 ## 2. Skóre produktu (0–100) – štyri ukazovatele
 
 | Ukazovateľ | Váha | Čo meria |
 |---|---|---|
-| **Kvalita surovín** | 55 % | Vážený priemer skóre zložiek podľa poradia na etikete: 1. zložka 30 %, 2. 20 %, 3. 15 %, 4. 10 %, 5. 8 %, zvyšných 17 % rovnomerne. |
+| **Kvalita surovín** | 55 % | Vážený priemer skóre započítaných zložiek podľa poradia na etikete (čím vyššie, tým viac váži): 1. zložka 30 %, 2. 20 %, 3. 15 %, 4. 10 %, 5. 8 %, zvyšných 17 % rovnomerne. Dobré zložky v stopovom množstve sa nezapočítajú. |
 | **Mäso v hotových granulách** | 20 % | Odhad z deklarovaných percent a formy: čerstvé mäso má ~75 % vody (do sušiny sa ráta 25 %), sušené a ostatné suroviny ~10 %. Ráta sa len pomenované mäso a vnútornosti – nie múčka, sušené ani hydrolyzované bielkoviny. 50 % mäsa a viac = 100 bodov; 25 % = 50 bodov. Ak výrobca percentá neuvádza = 30 bodov. |
 | **Spracovanosť** | 10 % | Váhový podiel vysoko spracovaných surovín (múčky, sušené a hydrolyzované bielkoviny, rastlinné proteíny a frakcie, lepok, škroby, celulóza, nešpecifikované vedľajšie produkty, cukor, glycerín). 0 % = 100 bodov, každé percento −2 body, 50 % a viac = 0. |
-| **Transparentnosť** | 15 % | Podiel konkrétne pomenovaných zložiek medzi prvými desiatimi (60 %) a či majú prvé tri zložky uvedené percento (40 %). Tuky a oleje sa pri kontrole percent nerátajú – výrobcovia ich dávkujú podľa šarže tak, aby sedel celkový obsah tuku, takže pevné percento nemôžu uviesť. |
+| **Transparentnosť** | 15 % | Pri všetkých započítaných zložkách: podiel zložiek s uvedeným pôvodom (50 %) a podiel zložiek s uvedeným percentom (50 %). Tuky a oleje sa pri kontrole percent nerátajú – výrobcovia ich dávkujú podľa šarže tak, aby sedel celkový obsah tuku, takže pevné percento nemôžu uviesť. |
+
+**Zrážka:** každá červená zložka mimo prvých piatich −3 body (spolu najviac −15).
 
 **Stropy** (platia po výpočte):
 - červená zložka medzi prvými piatimi → najviac **49**,
@@ -59,7 +67,7 @@ Samostatné skóre podľa odpovedí o psovi. Začína sa na 100 a odpočítava s
 
 ## 4. Porovnanie s trhom
 
-Výsledok sa porovná so skóre 1 784 granúl na slovenskom trhu (zber 2026-11): „lepšie ako X % granúl“.
+Výsledok sa porovná so skóre 1 792 granúl na slovenskom trhu (zber 2026-11): „lepšie ako X % granúl“.
 Žiadna značka sa pri tom nezobrazuje. Pri krmivách zo zoznamu uvádzame dátum a zdroj zloženia.
 
 ## 5. Zmeny metodiky
@@ -67,6 +75,7 @@ Výsledok sa porovná so skóre 1 784 granúl na slovenskom trhu (zber 2026-11):
 Každá zmena = nová verzia v tabuľke `methodology_versions` s popisom, čo sa zmenilo.
 Každá analýza ukladá, podľa ktorej verzie bola vypočítaná.
 
+- **2.1 (7. 12. 2026)** – farba hodnotí len kvalitu a pôvod, množstvo sa ráta v celkovom skóre; stopové množstvo dobrých zložiek sa nezapočíta; zrážka za červené zložky mimo prvých piatich; transparentnosť pri všetkých zložkách; múčky, sušené a hydrolyzované bielkoviny 30; kuracie o stupeň nižšie; hmyz bez druhu 58; strukoviny a rastlinné proteíny 30; prírodné arómy 30; slnečnicový a repkový olej 58, ľan a konope 92, ostatné rastlinné oleje 78; pomenované živočíšne tuky, vývary, batáty, vláknina, íly, minerály, bylinky, yucca, riasy, kvasnice a lecitín 92. Opravy rozpoznávania (karob nie je pečivo, kamilka nie je mliečny výrobok, meď nie je cukor, jelení loj) a doplnené chýbajúce čiarky v zložení 93 krmív.
 - **2.0, úprava 1. 12. 2026** – pri kontrole percent prvých troch zložiek sa nerátajú tuky a oleje.
 - **2.0 (26. 11. 2026)** – štyri ukazovatele namiesto jedného; sušené bielkoviny = múčka; hydrolyzáty, rastlinné proteíny a strukoviny nižšie; pomenované rastlinné oleje 70.
 - **1.0** – hodnotenie zložiek a vážený priemer podľa poradia.

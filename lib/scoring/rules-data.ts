@@ -1,10 +1,10 @@
 // VYGENEROVANÉ zo reference/ingredients_rules.py skriptom scripts/gen_rules_data.py – needitovať ručne.
 export interface RawRule { rx: string; key: string; name: string; category: string; classification: string; score: number; explanation: string; sensitivity: string | null }
-export interface RulesData { D: RawRule[]; EXTRA: RawRule[]; ANIMALS: { rx: string; name: string; allergen: string | null }[]; FISH_GENERIC: string; POULTRY_GENERIC: string; MEAT_GENERIC: string; JUNK: string; MILK: string; MUSSEL: string; BONES: string; MEAT_SCORES: Record<string, number>; FAT_FISH: Record<string, number> }
+export interface RulesData { D: RawRule[]; EXTRA: RawRule[]; PRE: RawRule[]; ANIMALS: { rx: string; name: string; allergen: string | null }[]; FISH_GENERIC: string; POULTRY_GENERIC: string; MEAT_GENERIC: string; JUNK: string; MILK: string; MUSSEL: string; BONES: string; MEAT_SCORES: Record<string, number>; FAT_FISH: Record<string, number>; ANIMAL_SCORES: Record<string, Record<string, number>>; ANIMAL_NOTES: Record<string, string>; INSECT_SPECIES: string; POULTRY_SCORES: Record<string, number>; FISH_SCORES: Record<string, number>; ANIMAL_FORMS: Record<string, string[]>; INSECT_EXPL: Record<string, string>; INSECT_FORMS: Record<string, string>; NOUN_FORMS: Record<string, string>; ADJ_FORMS: Record<string, string>; MEAT_EXPL: Record<string, string>; FISH_OIL_EXPL: string; GENERIC_FORMS: Record<string, string[]>; GEN_FORMS: Record<string, string> }
 export const RULES: RulesData = {
  "D": [
   {
-   "rx": "^(?!.*hydrol).*zivocisn\\w* (bielkovin|protein)|protein\\w* zivocisn|produkty zivocisn|zivocisne produkty|vyrob\\w* zivocisn|vedlajsie zivocisne|fermentovane bielkoviny|vedlajsie vyrobky zivocisn|masokostna drt|kostna drt|vedlajsie produkty|vedlajsich produkt|vedlejsi produkt|by-product|by product|derivat|odvodene|odvozene",
+   "rx": "^(?!.*(rastlin|\\bbez\\b))(?=.*(^(?!.*hydrol).*zivocisn\\w* (bielkovin|protein)|protein\\w* zivocisn|produkty zivocisn|zivocisne produkty|vyrob\\w* zivocisn|vedlajsie zivocisne|fermentovane bielkoviny|vedlajsie vyrobky zivocisn|masokostna drt|kostna drt|vedlajsie produkty|vedlajsich produkt|vedlejsi produkt|by-product|by product|derivat|odvodene|odvozene))",
    "key": "zivocisne-vedlajsie-produkty",
    "name": "Živočíšne vedľajšie produkty / deriváty",
    "category": "zivocisny_vedlajsi_produkt",
@@ -29,7 +29,7 @@ export const RULES: RulesData = {
    "name": "Hydrolyzované bielkoviny (bez uvedenia zdroja)",
    "category": "zivocisny_vedlajsi_produkt",
    "classification": "nespecifikovana",
-   "score": 40,
+   "score": 20,
    "explanation": "Bielkoviny rozložené na menšie časti – zlepšujú chuť a sú ľahšie stráviteľné. Nie je však uvedené, z čoho pochádzajú, takže sa nedá overiť pôvod ani vhodnosť pri alergii.",
    "sensitivity": null
   },
@@ -44,7 +44,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "^oleje a tuky|^tuky a oleje|^oleje$|^tuky$",
+   "rx": "^oleje? a tuky|^tuky a oleje|^oleje$|^tuky$",
    "key": "oleje-a-tuky",
    "name": "Oleje a tuky (bez uvedenia zdroja)",
    "category": "tuk_olej",
@@ -64,7 +64,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "rezance|tycinka zo susien|susienk|pekarensk|pecivo|chlieb",
+   "rx": "^(?!.*svatojansk)(?=.*(rezance|tycinka zo susien|susienk|pekarensk|pecivo|chlieb))",
    "key": "pekarenske-vyrobky",
    "name": "Pekárenské výrobky",
    "category": "ine",
@@ -104,7 +104,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "glukoz(a|y|ou)\\b|cukor|cukry|sacharoz|glukozov[yý] sirup|karamel|melasa|melas|med\\b|dextroz|fruktoz(?!o)",
+   "rx": "glukoz(a|y|ou)\\b|cukor|cukry|sacharoz|glukozov[yý] sirup|karamel|melasa|melas|med\\b|dextroz|(?<!oligo)fruktoz(?!o)",
    "key": "cukor",
    "name": "Cukor / sladidlá",
    "category": "prisada",
@@ -119,7 +119,7 @@ export const RULES: RulesData = {
    "name": "Arómy (bez uvedenia zdroja)",
    "category": "prisada",
    "classification": "nespecifikovana",
-   "score": 30,
+   "score": 20,
    "explanation": "Látky na zlepšenie chuti a vône. Ak nie je uvedené, z čoho sú, nevieme posúdiť ich pôvod.",
    "sensitivity": null
   },
@@ -129,8 +129,8 @@ export const RULES: RulesData = {
    "name": "Prírodné arómy / digest",
    "category": "prisada",
    "classification": "spracovana",
-   "score": 60,
-   "explanation": "Prírodné chuťové látky (často z hydrolyzovaných živočíšnych tkanív). Zlepšujú chuť, ale často sa neuvádza zdroj.",
+   "score": 30,
+   "explanation": "Chuťové látky bez uvedenia, z čoho sú (často z hydrolyzovaných živočíšnych tkanív). Nevieme, čo pes naozaj je.",
    "sensitivity": null
   },
   {
@@ -184,12 +184,12 @@ export const RULES: RulesData = {
    "sensitivity": "obilniny"
   },
   {
-   "rx": "soj|soya|soy\\b|soybean",
+   "rx": "^(?!.*olej)(?=.*(soj|soya|soy\\b|soybean))",
    "key": "soja",
    "name": "Sója / sójová múka",
    "category": "strukovina",
    "classification": "pomenovana",
-   "score": 40,
+   "score": 30,
    "explanation": "Lacný rastlinný zdroj bielkovín. Zvyšuje číslo bielkovín na etikete, je častým alergénom a môže spôsobovať plynatosť.",
    "sensitivity": "strukoviny"
   },
@@ -199,7 +199,7 @@ export const RULES: RulesData = {
    "name": "Rastlinný proteín (ryžový, zemiakový, z okrehku…)",
    "category": "ine",
    "classification": "spracovana",
-   "score": 50,
+   "score": 30,
    "explanation": "Bielkovina oddelená z rastliny. Lacne zvyšuje obsah bielkovín na etikete, takže krmivo vyzerá „mäsitejšie“, než je.",
    "sensitivity": null
   },
@@ -269,7 +269,7 @@ export const RULES: RulesData = {
    "name": "Múka zo strukovín (hrachová, šošovicová…)",
    "category": "strukovina",
    "classification": "spracovana",
-   "score": 55,
+   "score": 30,
    "explanation": "Pomletá strukovina. Zvyšuje obsah rastlinných bielkovín a škrobu; v krmivách bez obilnín často nahrádza časť mäsa.",
    "sensitivity": "strukoviny"
   },
@@ -279,7 +279,7 @@ export const RULES: RulesData = {
    "name": "Hrachová bielkovina / škrob / vláknina",
    "category": "strukovina",
    "classification": "spracovana",
-   "score": 50,
+   "score": 30,
    "explanation": "Časť hrachu oddelená pri spracovaní. Hrachová bielkovina lacne zvyšuje obsah bielkovín na etikete, škrob slúži ako pojivo. Ak je ich v zložení viac, môžu „rozdeliť“ hrach, aby nebol na prvom mieste.",
    "sensitivity": "strukoviny"
   },
@@ -289,8 +289,8 @@ export const RULES: RulesData = {
    "name": "Hrach / hrášok",
    "category": "strukovina",
    "classification": "pomenovana",
-   "score": 60,
-   "explanation": "Strukovina – zdroj energie, vlákniny a rastlinnej bielkoviny. Bežná náhrada obilia v krmivách „bez obilnín“.",
+   "score": 30,
+   "explanation": "Strukovina – lacný zdroj rastlinnej bielkoviny a škrobu. Bežná náhrada obilia aj časti mäsa v krmivách „bez obilnín“; rastlinná bielkovina je pre psa menej hodnotná ako živočíšna.",
    "sensitivity": "strukoviny"
   },
   {
@@ -299,18 +299,18 @@ export const RULES: RulesData = {
    "name": "Šošovica / cícer / fazuľa",
    "category": "strukovina",
    "classification": "pomenovana",
-   "score": 60,
-   "explanation": "Strukovina – zdroj energie, vlákniny a rastlinnej bielkoviny.",
+   "score": 30,
+   "explanation": "Strukovina – lacný zdroj rastlinnej bielkoviny a škrobu, často náhrada časti mäsa. Rastlinná bielkovina je pre psa menej hodnotná ako živočíšna.",
    "sensitivity": "strukoviny"
   },
   {
-   "rx": "sladk[eé] zemiak|sladke zemiank|batat|sweet potato|kukurydz",
+   "rx": "sladk\\w* zemiak|sladke zemiank|batat|sweet potato|kukurydz",
    "key": "batat",
    "name": "Batáty (sladké zemiaky)",
    "category": "zelenina_ovocie",
    "classification": "pomenovana",
-   "score": 85,
-   "explanation": "Zdroj energie a vlákniny s pomalším uvoľňovaním cukrov, dobre stráviteľný.",
+   "score": 92,
+   "explanation": "Kvalitný zdroj sacharidov a vlákniny s pomalším uvoľňovaním cukrov, dobre stráviteľný.",
    "sensitivity": null
   },
   {
@@ -348,8 +348,8 @@ export const RULES: RulesData = {
    "key": "repna-duzina",
    "name": "Repná dužina / repné rezky",
    "category": "vlaknina",
-   "classification": "spracovana",
-   "score": 75,
+   "classification": "pomenovana",
+   "score": 92,
    "explanation": "Vláknina z cukrovej repy (cukor je odstránený). Podporuje trávenie a pevnú stolicu.",
    "sensitivity": null
   },
@@ -359,7 +359,7 @@ export const RULES: RulesData = {
    "name": "Psyllium (skorocel)",
    "category": "vlaknina",
    "classification": "pomenovana",
-   "score": 85,
+   "score": 92,
    "explanation": "Rozpustná vláknina, ktorá reguluje trávenie a stolicu.",
    "sensitivity": null
   },
@@ -374,7 +374,7 @@ export const RULES: RulesData = {
    "sensitivity": "obilniny"
   },
   {
-   "rx": "macrogard|topinambur|maslov|soli mastnych kyselin|fructo|fruktosach|fruktool|fermentacne produkty|chitosan|\\bxos\\b|xylo.?oligo|\\bgos\\b|galakto.?oligo|f\\.o\\.s|butyrat|cakank|cekank|inulin|chicor|frukto.?oligo|fos\\b|manan|mannan|mos\\b|glukan|oligosachar|prebiot|bunkove steny kvas",
+   "rx": "macrogard|oligofrukt|topinambur|maslov|soli mastnych kyselin|sol\\w* mastn\\w* kyselin|fructo|fruktosach|fruktool|fermentacne produkty|chitosan|\\bxos\\b|xylo.?oligo|\\bgos\\b|galakto.?oligo|f\\.o\\.s|butyrat|cakank|cekank|inulin|chicor|frukto.?oligo|fos\\b|manan|mannan|mos\\b|glukan|oligosachar|prebiot|bunkove steny kvas",
    "key": "prebiotika",
    "name": "Prebiotiká (čakanka, inulín, FOS, MOS)",
    "category": "vlaknina",
@@ -399,7 +399,7 @@ export const RULES: RulesData = {
    "name": "Kvasnice / pivovarské kvasnice",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 85,
+   "score": 92,
    "explanation": "Zdroj vitamínov skupiny B, bielkovín a látok podporujúcich imunitu. Zlepšujú aj chuť.",
    "sensitivity": null
   },
@@ -414,12 +414,12 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "yuc|yuk|jucc|mohave|palma mohave|yuka|juka|yuc+a|juk[aoy]|juky",
+   "rx": "yuc|yuk|jucc|mohav|palma mohave|yuka|juka|yuc+a|juk[aoy]|juky",
    "key": "yucca",
    "name": "Yucca schidigera",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 88,
+   "score": 92,
    "explanation": "Výťažok z rastliny yucca – znižuje zápach stolice a podporuje trávenie.",
    "sensitivity": null
   },
@@ -429,7 +429,7 @@ export const RULES: RulesData = {
    "name": "Morské riasy / spirulina",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 88,
+   "score": 92,
    "explanation": "Prírodný zdroj minerálov, jódu a pri niektorých riasach aj omega-3 mastných kyselín.",
    "sensitivity": null
   },
@@ -444,7 +444,7 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "mlie[cč]n|mledziv|mliecn\\w* protein|kazein|kolostr|colostr|mliek|mlec|syr\\b|syrov|srvatk|whey|milk|cheese|jogurt|tvaroh",
+   "rx": "mlie[cč]n|mledziv|mliecn\\w* protein|kazein|kolostr|colostr|mliek|mlec|syr\\b|syrov|srvatk|whey|\\bmilk(?! thistle)|cheese|jogurt|tvaroh",
    "key": "mliecne",
    "name": "Mlieko a mliečne výrobky",
    "category": "ine",
@@ -479,7 +479,7 @@ export const RULES: RulesData = {
    "name": "Konkrétne minerály (vápnik, draslík, fosfor…)",
    "category": "vitaminy_mineraly",
    "classification": "pomenovana",
-   "score": 85,
+   "score": 92,
    "explanation": "Konkrétne uvedený minerál potrebný na vyváženie výživy.",
    "sensitivity": null
   },
@@ -514,13 +514,13 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "^lan$|lanov|lnen|lnene|linseed|flax",
+   "rx": "^lan$|lanov|lnen|lnene|linseed|flax|\\bkonope\\b|konopn|hemp|cannabis|konope siate",
    "key": "lan",
-   "name": "Ľanové semienko / ľanový olej",
+   "name": "Ľan a konope (semienko, olej, múka)",
    "category": "tuk_olej",
    "classification": "pomenovana",
-   "score": 90,
-   "explanation": "Zdroj omega-3 mastných kyselín (ALA) a vlákniny – podporuje kožu a srsť.",
+   "score": 92,
+   "explanation": "Ľan a konope sú zdrojom omega-3 mastných kyselín (ALA) a vlákniny – podporujú kožu a srsť. Najhodnotnejšie z rastlinných olejov a semien.",
    "sensitivity": null
   },
   {
@@ -539,22 +539,32 @@ export const RULES: RulesData = {
    "name": "Sójový olej",
    "category": "tuk_olej",
    "classification": "pomenovana",
-   "score": 60,
-   "explanation": "Rastlinný olej, zdroj omega-6 mastných kyselín. Lacnejšia alternatíva k rybím olejom.",
+   "score": 58,
+   "explanation": "Lacný rastlinný olej s prevahou omega-6 mastných kyselín. Lacnejšia a menej hodnotná náhrada živočíšnych a rybích tukov.",
    "sensitivity": null
   },
   {
-   "rx": "brutnak|borage|kameli|koprovy olej|hubovy olej|zmes\\w* (rastlinn\\w* )?olej|studenolisovana zmes|triglycerid|\\bmct\\b|frakcie rastlinn|izolat z rastlinnych tukov|\\bkonope\\b|bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower|konopn|hemp|kokos|coconut|olivov|olive|pupalk|borak|ostropest[rř]|chia|tekvicov[eé] semi|semienk",
-   "key": "rastlinne-oleje-semena",
-   "name": "Rastlinné oleje a semená (slnečnica, repka, konope…)",
+   "rx": "bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower",
+   "key": "rastlinne-oleje-lacne",
+   "name": "Slnečnicový a repkový olej",
    "category": "tuk_olej",
    "classification": "pomenovana",
-   "score": 70,
-   "explanation": "Konkrétne pomenovaný rastlinný olej alebo semeno – zdroj energie a mastných kyselín.",
+   "score": 58,
+   "explanation": "Najlacnejšie rastlinné oleje s prevahou omega-6 mastných kyselín. Pre psa výrazne menej hodnotné ako živočíšne tuky alebo ľanový a konopný olej.",
    "sensitivity": null
   },
   {
-   "rx": "rastlinn[yý] olej|rastlinne oleje|rastlinny tuk|rastlinne tuky|vegetable oil",
+   "rx": "brutnak|borage|kameli|koprovy olej|hubovy olej|triglycerid|\\bmct\\b|kokos|coconut|olivov|olive|pupalk|borak|chia|tekvicov[eé] semi|semienk",
+   "key": "rastlinne-oleje-semena",
+   "name": "Ostatné rastlinné oleje a semená (olivový, kokosový, chia…)",
+   "category": "tuk_olej",
+   "classification": "pomenovana",
+   "score": 78,
+   "explanation": "Konkrétne pomenovaný rastlinný olej alebo semeno – zdroj energie a mastných kyselín. Hodnotnejší ako slnečnicový či repkový, menej ako ľan a konope.",
+   "sensitivity": null
+  },
+  {
+   "rx": "zmes\\w* (rastlinn\\w* )?olej|studenolisovana zmes|frakcie rastlinn|izolat z rastlinnych tukov|rastlinn[yý] olej|rastlinne oleje|rastlinny tuk|rastlinne tuky|vegetable oil",
    "key": "rastlinny-olej-nespec",
    "name": "Rastlinný olej (bez uvedenia zdroja)",
    "category": "tuk_olej",
@@ -584,13 +594,13 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "lubovnik|prhlav|diabolsk|harpagoph|\\bbriz|kopriv|hermanek|^plody$|pieporn|\\bmaty\\b|cannabis|phyllant|kevanell|semenovk|piskavic|polyfenol|axamiet|imunoglobulin|zensen|slez|vres|chmel|urtica|carlina|mesacnik|mesick|kukrkum|aksamit|indick\\w* ruz|opuntia|garcinia|aronia|rastlinne extrakty|susene mlete rastliny|produkty spracovania rastlin|produkty ziskane spracovanim rastlin|plody \\[|rumancek|eugenia|syzygium|pupav|grecke seno|majoran|tagetes|petrzel\\b|rumanc|gastan|repik|materin|dobromysel|srdcovnik|leonurus|motherwort|ligurcek|lovage|patrzel|kopr\\b|kopor|dill|piskavic|senovk|fenugreek|fenikl|fenykl|pampelisk|boswell|lespedez|list brez|brezov|birch|indick[aa] ruz|ruzov[eaý] kvet|konope siate|gastanov|kastan|rozmaryn|korian|grifola|tanin|rozmarin|tymian|kurkum|turmeric|zazvor|ginger|petrzlen|bazalk|oregan|harmanc|camomil|chamomil|medovk|mata|mint|zihlav|nettle|pestrec|silymar|milk thistle|lopuch|burdock|pupava|dandelion|levand|lavend|ibis|marshmallow|alfalfa|lucern|bylin|herb|koren|root|klincek|clove|skorica|cinnamon|cesnak|garlic|kmin|anyz|horc|imel|rebrick|cernic|zemezl|echinac|ginkgo|ginseng|sedmokr|nechtik|marigold|ostruzin|zihlav|reishi|shiitake|hliv|huby|mushroom",
+   "rx": "lubovnik|prhlav|jalov|borievk|diabolsk|harpagoph|\\bbriz|kopriv|hermanek|^plody$|pieporn|\\bmaty\\b|cannabis|phyllant|kevanell|semenovk|piskavic|polyfenol|axamiet|imunoglobulin|zensen|slez|vres|chmel|urtica|carlina|mesacnik|mesick|kukrkum|aksamit|indick\\w* ruz|opuntia|garcinia|aronia|rastlinne extrakty|susene mlete rastliny|produkty spracovania rastlin|produkty ziskane spracovanim rastlin|plody \\[|rumancek|eugenia|syzygium|pupav|grecke seno|majoran|tagetes|petrzel\\b|rumanc|gastan|repik|materin|dobromysel|srdcovnik|leonurus|motherwort|ligurcek|lovage|patrzel|kopr\\b|kopor|dill|piskavic|senovk|fenugreek|fenikl|fenykl|pampelisk|boswell|lespedez|list brez|brezov|birch|indick[aa] ruz|ruzov[eaý] kvet|konope siate|gastanov|kastan|rozmaryn|korian|grifola|tanin|rozmarin|tymian|kurkum|turmeric|zazvor|ginger|petrzlen|bazalk|oregan|harmanc|kamil|camomil|chamomil|medovk|mata|mint|zihlav|nettle|pestrec|silymar|milk thistle|lopuch|burdock|pupava|dandelion|levand|lavend|ibis|marshmallow|alfalfa|lucern|bylin|herb|koren|root|klincek|clove|skorica|cinnamon|cesnak|garlic|kmin|anyz|horc|imel|rebrick|cernic|zemezl|echinac|ginkgo|ginseng|sedmokr|nechtik|marigold|ostruzin|zihlav|reishi|shiitake|hliv|huby|mushroom",
    "key": "bylinky",
    "name": "Bylinky a koreniny",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 88,
-   "explanation": "Bylinky a koreniny pridané v malom množstve pre chuť alebo podporu trávenia. Na celkovú výživu majú malý vplyv.",
+   "score": 92,
+   "explanation": "Kvalitné prírodné suroviny pridávané v malom množstve na podporu trávenia, imunity alebo chuti.",
    "sensitivity": null
   }
  ],
@@ -671,7 +681,7 @@ export const RULES: RulesData = {
    "name": "Rastlinná bielkovina (bez uvedenia zdroja)",
    "category": "ine",
    "classification": "nespecifikovana",
-   "score": 45,
+   "score": 25,
    "explanation": "Bielkovina z rastlín bez uvedenia, z akých. Lacne zvyšuje obsah bielkovín na etikete; pre psa je menej hodnotná ako živočíšna.",
    "sensitivity": null
   },
@@ -711,17 +721,17 @@ export const RULES: RulesData = {
    "name": "Lecitín",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 80,
+   "score": 92,
    "explanation": "Prírodný emulgátor (zvyčajne zo sóje alebo slnečnice), zdroj fosfolipidov.",
    "sensitivity": null
   },
   {
-   "rx": "fulvo|fulvov|klinoptilol|zeolit|bentonit|rasel|humin|humac|montmorillon|kremelin|diatom",
+   "rx": "fulvo|fulvov|klinoptilol|zeolit|bentonit|\\brasel|humin|humac|montmorillon|kremelin|diatom",
    "key": "ilove-mineraly",
    "name": "Íly a ílové minerály (zeolit, rašelina, humínové látky)",
    "category": "vitaminy_mineraly",
    "classification": "pomenovana",
-   "score": 70,
+   "score": 92,
    "explanation": "Prírodné látky, ktoré viažu toxíny a pomáhajú pri trávení a pevnej stolici.",
    "sensitivity": null
   },
@@ -731,8 +741,8 @@ export const RULES: RulesData = {
    "name": "Rastlinná vláknina",
    "category": "vlaknina",
    "classification": "nespecifikovana",
-   "score": 70,
-   "explanation": "Vláknina z rastlín bez bližšieho určenia – podporuje trávenie a pocit sýtosti.",
+   "score": 90,
+   "explanation": "Vláknina je pre trávenie dôležitá – podporuje črevá a pocit sýtosti. Nie je však uvedené, z akej rastliny je.",
    "sensitivity": null
   },
   {
@@ -741,7 +751,7 @@ export const RULES: RulesData = {
    "name": "Bylinky, čaj a rastlinné extrakty",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 88,
+   "score": 92,
    "explanation": "Bylinky a rastlinné extrakty pridané v malom množstve pre chuť alebo podporu trávenia a imunity.",
    "sensitivity": null
   },
@@ -761,7 +771,7 @@ export const RULES: RulesData = {
    "name": "Konkrétne minerály (vápnik, draslík, fosfor…)",
    "category": "vitaminy_mineraly",
    "classification": "pomenovana",
-   "score": 85,
+   "score": 92,
    "explanation": "Konkrétne uvedený minerál potrebný na vyváženie výživy.",
    "sensitivity": null
   },
@@ -781,8 +791,80 @@ export const RULES: RulesData = {
    "name": "Kvasnice / pivovarské kvasnice",
    "category": "prisada",
    "classification": "pomenovana",
-   "score": 85,
+   "score": 92,
    "explanation": "Zdroj vitamínov skupiny B, bielkovín a látok podporujúcich imunitu. Zlepšujú aj chuť.",
+   "sensitivity": null
+  }
+ ],
+ "PRE": [
+  {
+   "rx": "vaj\\w* skrup|egg ?shell",
+   "key": "mineraly-konkretne",
+   "name": "Konkrétne minerály (vápnik, draslík, fosfor…)",
+   "category": "vitaminy_mineraly",
+   "classification": "pomenovana",
+   "score": 92,
+   "explanation": "Konkrétne uvedený minerál potrebný na vyváženie výživy.",
+   "sensitivity": null
+  },
+  {
+   "rx": "gastan|pagast|kastan",
+   "key": "bylinky",
+   "name": "Bylinky a koreniny",
+   "category": "prisada",
+   "classification": "pomenovana",
+   "score": 92,
+   "explanation": "Kvalitné prírodné suroviny pridávané v malom množstve na podporu trávenia, imunity alebo chuti.",
+   "sensitivity": null
+  },
+  {
+   "rx": "kolagen|collagen",
+   "key": "klby",
+   "name": "Glukozamín / chondroitín / kolagén",
+   "category": "prisada",
+   "classification": "pomenovana",
+   "score": 92,
+   "explanation": "Látky prirodzene sa vyskytujúce v chrupavkách. Pridávajú sa na podporu kĺbov.",
+   "sensitivity": null
+  },
+  {
+   "rx": "skvark",
+   "key": "tuk-zvysky",
+   "name": "Kostný tuk / škvarky",
+   "category": "tuk_olej",
+   "classification": "nespecifikovana",
+   "score": 35,
+   "explanation": "Tuk a zvyšky získané vyškvarením (kosti, škvarky). Lacný vedľajší produkt nízkej kvality.",
+   "sensitivity": null
+  },
+  {
+   "rx": "(kurac\\w*|slepac\\w*|prepelic\\w*|kacac\\w*) vaj",
+   "key": "vajcia",
+   "name": "Vajcia",
+   "category": "maso",
+   "classification": "pomenovana",
+   "score": 92,
+   "explanation": "Vysoko stráviteľná živočíšna bielkovina s výbornou biologickou hodnotou.",
+   "sensitivity": null
+  },
+  {
+   "rx": "svatojansk|karob|carob|rohovnik",
+   "key": "karob",
+   "name": "Svätojánsky chlieb (karob)",
+   "category": "vlaknina",
+   "classification": "pomenovana",
+   "score": 92,
+   "explanation": "Plody rohovníka (karob) – rastlina, prírodný zdroj vlákniny. Používa sa aj ako náhrada kakaa.",
+   "sensitivity": null
+  },
+  {
+   "rx": "jelen\\w* loj",
+   "key": "jeleni-loj",
+   "name": "Jelení loj",
+   "category": "tuk_olej",
+   "classification": "pomenovana",
+   "score": 92,
+   "explanation": "Tuk z jeleňa – pomenovaný kvalitný živočíšny tuk, zdroj energie a mastných kyselín.",
    "sensitivity": null
   }
  ],
@@ -823,7 +905,7 @@ export const RULES: RulesData = {
    "allergen": null
   },
   {
-   "rx": "jahn|jehne|lamb|ovci|ovc",
+   "rx": "jahn|jehne|lamb|\\bovc|\\bovci",
    "name": "jahňacie",
    "allergen": null
   },
@@ -840,6 +922,11 @@ export const RULES: RulesData = {
   {
    "rx": "kral|rabbit",
    "name": "králičie",
+   "allergen": null
+  },
+  {
+   "rx": "bazant|pheasant",
+   "name": "bažantie",
    "allergen": null
   },
   {
@@ -913,8 +1000,13 @@ export const RULES: RulesData = {
    "allergen": null
   },
   {
-   "rx": "mucn\\w* cerv|cervy|hmyz|insect|cvrc|larv|hermetia|mucha",
+   "rx": "mucn\\w* cerv|cervy|cvrc|larv|hermetia|mucha|branivk|vojak|tenebrio|acheta|kobylk|sarancat",
    "name": "hmyz",
+   "allergen": null
+  },
+  {
+   "rx": "hmyz|insect",
+   "name": "nešpecifikovaný hmyz",
    "allergen": null
   },
   {
@@ -926,28 +1018,275 @@ export const RULES: RulesData = {
  "FISH_GENERIC": "\\bryb|\\bryby|fish|menhaden",
  "POULTRY_GENERIC": "hydin|drub|drobez|drotov|drodin|poultry|perutnin",
  "MEAT_GENERIC": "\\bmas[oa]\\b|\\bmaso\\b|meat|\\bmase\\b|masov",
- "JUNK": "^(\\d+([.,]\\d+)? ?kg\\b|\\)|zlozky$|prirodne prisady|zlozenie|slozeni|= ?prirodn|prirodne zlozky|vlhkost|popol|hrub[ya] (popol|vlaknina|tuk|protein)|dostupne balenia|kompletne krmivo|dopln?kove krmivo|susene$|cerstve$|pridavne|technologick|nutricne|analyticke|obsah|metabolizovatel|energia|semena$|semienka$|.*(pridat do kosika|cely popis|platcovia dph|\\bkcal\\b|\\bmj\\b|g ?/ ?denne|denna davka|kg telesnej)|(ktor[aeyiuo]\\w*|ze|aby|ako|cim|vdaka|pre|podpor\\w*|pomaha\\w*|je|ale|a to|co|tak|takze|toto|tohto|krmiv[ao]|receptur\\w*|novinka|nov[aey] receptur\\w*|star[aeyj]\\w* receptur\\w*|nove|vyhody|povod\\w*|zdroj\\w* (bielkovin|sacharidov|proteinov|tukov)|l\\.i\\.p|lahko stravitel\\w*|vysoko stravitel\\w*|dobre stravitel\\w*|velmi dobre|obzvlast|analyza|deklarovane|akostne|znaky|hrube? (oleje|tuky)|tuky? ?:? ?(min\\.)? ?\\d|tuk ?\\d|bielkovin\\w* ?:? ?\\d|proteiny \\d|popel|n-latky|dusikate latky|susina min|lyzin min|metlomin|ca min|p min|na min|me \\(|metaboli\\w*|\\d+ ?[-] ?\\d+|\\d+ \\d+|\\d+ ?mesiac\\w*|vaha|hmotnost|aditiva|pridane latky|pridatne|pridavane|prisady|zusatzstoffe|senzoricke|vybran[ae] aditiva|kompletne specifikacie|typick\\w* (zlozenie|pomer)|vyrobene v|vyrobok obsahuje|dostupne|ekonomicke|zasoba|granule balime|na stiahnutie|komentare|objavte|poteste|odporucane mnozstvo|krmny navod|sposob pouzitia|happy dog|royal canin|perfect fit|concept for life|brit care|rocco|dogex|suche krmivo|adult\\b|puppy\\b|junior\\b|senior\\b|bez obilnin|bez gmo|bez uviazania|bezlepkove|receptura|nizka uhlikova|holisticky|starostlivo|vyvinute|veterinari|vsetky ingrediencie|suroviny pochadzaju|od lokalnych|prirodne suroviny|prirodny digestiv|prirodny konzervacny|jednoduche zlozenie|s klbovou|klbova vyziva|ochrana klbov|kastrovane|lesklu|pevn\\w* stolic|pokozka|imunit\\w*|zdrav\\w*|dieteticke granule|spracovane profesionalnym|setrne|unikatna|optimaln\\w*|idealne|specialn\\w*|100 ?%|=|\\d+ % proteinov|\\d+ g\\b|cerstva$|suchy$|suseny$|hneda$|latky$|komplex$|technicke$|olej$|tuk$|mono-$|inaktivovan[ay]$|hydrolyzovane$|zivinu$|zeleza$|zinku$|oci$|zubov$|slach$|sliach$|pastier$|papagaj$|laktacie$|narodenia$)(?=\\W|$))|^(?:[\\d\\s.,-]*\\d[\\d\\s.,-]*(g|kg|mesiac\\w*|hod\\w*)?[\\d\\s.,-]*$|(do|od) \\d+ ?(kg|hod)|\\d+ x \\d+|.*(udrzateln|absorbuje|granulk|napr\\.|vychov|trening|podstielk|vonkajsieho|potreby tela|chut do jedla|stravitelnemu produktu|dobytok|zatravnen\\w* vybeh|moznostou vybehu|vybeh pod holym|vegetacn|crevnej flory|krv (ani|alebo)|gen\\w*.?manipul|fyziolog|fyzick|pohybliv|prospievaj|detox|antistres|relaxac|vhodn[eay]|plemen|kozu a imunit|upokoj|vytrvalost|kondici|zapch|klbov a sl\\w*ach|pevn\\w* stolic|protizapal|nadu|pxm|aktivita|alergick|veterinarn|kazde susto|srst|leskl|prirodnost|vyzivov|vstrebav|menej trav|ide o |chronick|chronicky|podnikov|prichut|zaistuje|poskytuj|funkciu mozgu|preto|vyrastie|odstav|steniac|vazov|preco je|ziadn\\w* umel|ziadna umel|umele prisady|davk|pamlsk|pitnej vod|novym adult|happy dog|pejsk|uvedene|niektore zlozky|novej receptur|upravte|znizen\\w* obsah|pacient|napomaha|predchadza|znizuje|starostlivost o zuby|stravitelnost|stravitelne zlozenie|vyvazen|tukov a bielkovin|biologickou hodnotou|podporujuc\\w* travenie|upokojuje travenie|traviace (latky|problem)|tazkost|rakusk|nemeck|tablet|pusobi antioxidacn|v baleni|podpora )\\w*|\\W*\\d?\\s*(vysoko stravitelne |purifikovane |cistene |hlavne )?zdroje? (bielkovin|sacharidov)$|prirodn[aeyo]( chut)?$|prirodne$|sekacik\\w*|semenne chloridy$|srot$|trav\\w* (tuk|latky)$|podrobna analyza|tuky? ?:$|tuky min\\.?$|proteiny$|bielkoviny$|zbavene cukru$|bielkoviny zo susen(ych|yc)$|susena biel|susena$|sus$|hydro\\W*$|extrudovan\\w*$|produkty$|hruby popel)(?=\\W|$)",
- "MILK": "mlie?k|mlek|milk|\\bsyr|jogurt|tvaroh|srvatk|kazein",
+ "JUNK": "^(\\d+([.,]\\d+)? ?kg\\b|\\)|zlozky$|prirodne prisady|zlozenie|slozeni|= ?prirodn|prirodne zlozky|vlhkost|popol|hrub[ya] (popol|vlaknina|tuk|protein)|dostupne balenia|kompletne krmivo|dopln?kove krmivo|susene$|cerstve$|pridavne|technologick|nutricne|analyticke|obsah|metabolizovatel|energia|semena$|semienka$|.*(pridat do kosika|cely popis|platcovia dph|\\bkcal\\b|\\bmj\\b|g ?/ ?denne|denna davka|kg telesnej)|(ktor[aeyiuo]\\w*|ze|aby|ako|cim|vdaka|pre|podpor\\w*|pomaha\\w*|je|ale|a to|co|tak|takze|toto|tohto|krmiv[ao]|receptur\\w*|novinka|nov[aey] receptur\\w*|star[aeyj]\\w* receptur\\w*|nove|vyhody|povod\\w*|zdroj\\w* (bielkovin|sacharidov|proteinov|tukov)|l\\.i\\.p|lahko stravitel\\w*|vysoko stravitel\\w*|dobre stravitel\\w*|velmi dobre|obzvlast|analyza|deklarovane|akostne|znaky|hrube? (oleje|tuky)|tuky? ?:? ?(min\\.)? ?\\d|tuk ?\\d|bielkovin\\w* ?:? ?\\d|proteiny \\d|popel|n-latky|dusikate latky|susina min|lyzin min|metlomin|ca min|p min|na min|me \\(|metaboli\\w*|\\d+ ?[-] ?\\d+|\\d+ \\d+|\\d+ ?mesiac\\w*|vaha|hmotnost|aditiva|pridane latky|pridatne|pridavane|prisady|zusatzstoffe|senzoricke|vybran[ae] aditiva|kompletne specifikacie|typick\\w* (zlozenie|pomer)|vyrobene v|vyrobok obsahuje|dostupne|ekonomicke|zasoba|granule balime|na stiahnutie|komentare|objavte|poteste|odporucane mnozstvo|krmny navod|sposob pouzitia|happy dog|royal canin|perfect fit|concept for life|brit care|rocco|dogex|suche krmivo|adult\\b|puppy\\b|junior\\b|senior\\b|bez obilnin|bez gmo|bez uviazania|bezlepkove|receptura|nizka uhlikova|holisticky|starostlivo|vyvinute|veterinari|vsetky ingrediencie|suroviny pochadzaju|od lokalnych|prirodne suroviny|prirodny digestiv|prirodny konzervacny|jednoduche zlozenie|s klbovou|klbova vyziva|ochrana klbov|kastrovane|lesklu|pevn\\w* stolic|pokozka|imunit\\w*|zdrav\\w*|dieteticke granule|spracovane profesionalnym|setrne|unikatna|optimaln\\w*|idealne|specialn\\w*|100 ?%|=|\\d+ % proteinov|\\d+ g\\b|cerstva$|suchy$|suseny$|hneda$|latky$|komplex$|technicke$|olej$|tuk$|mono-$|inaktivovan[ay]$|hydrolyzovane$|zivinu$|zeleza$|zinku$|oci$|zubov$|slach$|sliach$|pastier$|papagaj$|laktacie$|narodenia$)(?=\\W|$))|^(?:[\\d\\s.,-]*\\d[\\d\\s.,-]*(g|kg|mesiac\\w*|hod\\w*)?[\\d\\s.,-]*$|(do|od) \\d+ ?(kg|hod)|\\d+ x \\d+|.*(udrzateln|absorbuje|granulk|napr\\.|vychov|trening|podstielk|vonkajsieho|potreby tela|chut do jedla|stravitelnemu produktu|dobytok|zatravnen\\w* vybeh|moznostou vybehu|vybeh pod holym|vegetacn|crevnej flory|krv (ani|alebo)|gen\\w*.?manipul|fyziolog|fyzick|pohybliv|prospievaj|detox|antistres|relaxac|vhodn[eay]|plemen|kozu a imunit|upokoj|vytrvalost|kondici|zapch|klbov a sl\\w*ach|pevn\\w* stolic|protizapal|nadu|pxm|aktivita|alergick|veterinarn|kazde susto|srst|leskl|prirodnost|vyzivov|vstrebav|menej trav|ide o |chronick|chronicky|podnikov|prichut|zaistuje|poskytuj|funkciu mozgu|preto|vyrastie|odstav|steniac|vazov|preco je|ziadn\\w* umel|ziadna umel|umele prisady|davk|pamlsk|pitnej vod|novym adult|happy dog|pejsk|uvedene|niektore zlozky|novej receptur|upravte|znizen\\w* obsah|pacient|napomaha|predchadza|znizuje|starostlivost o zuby|stravitelnost|stravitelne zlozenie|vyvazen|tukov a bielkovin|biologickou hodnotou|podporujuc\\w* travenie|upokojuje travenie|traviace (latky|problem)|tazkost|rakusk|nemeck|tablet|pusobi antioxidacn|v baleni|podpora )\\w*|\\W*\\d?\\s*(vysoko stravitelne |purifikovane |cistene |hlavne )?zdroje? (bielkovin|sacharidov)$|prirodn[aeyo]( chut)?$|prirodne$|sekacik\\w*|semenne chloridy$|srot$|trav\\w* (tuk|latky)$|podrobna analyza|tuky? ?:$|tuky min\\.?$|proteiny$|bielkoviny$|zbavene cukru$|bielkoviny zo susen(ych|yc)$|susena biel|susena$|sus$|hydro\\W*$|extrudovan\\w*$|produkty$|hruby popel)(?=\\W|$)|^(neobsahuj\\w*|ani|bez) ",
+ "MILK": "kolostr|colostr|mlie?k|mlek|\\bmilk(?! thistle)|\\bsyr|jogurt|tvaroh|srvatk|kazein",
  "MUSSEL": "musl|slavk|perna|zelenoust|green.?lipped",
- "BONES": "^(mlet\\w* |susen\\w* )?kost[iy]?\\b",
+ "BONES": "^(mlet\\w* |susen\\w* )?(\\w+ )?kost[iy]?\\b",
  "MEAT_SCORES": {
   "cerstve": 100,
   "susene": 100,
   "maso": 100,
   "vnutor": 97,
-  "hydrolyz": 55,
-  "bielkov": 40,
-  "muck": 40,
-  "tuk": 85,
-  "vyvar": 75
+  "hydrolyz": 30,
+  "bielkov": 30,
+  "muck": 30,
+  "tuk": 92,
+  "vyvar": 92
  },
- "FAT_FISH": {
-  "losos": 92,
-  "sleď": 90,
-  "treska": 88,
-  "sardinky": 90,
-  "makrela": 90,
-  "pstruh": 90,
-  "morské plody": 90
+ "FAT_FISH": {},
+ "ANIMAL_SCORES": {
+  "kuracie": {
+   "cerstve": 78,
+   "susene": 78,
+   "maso": 78,
+   "vnutor": 78,
+   "hydrolyz": 25,
+   "bielkov": 25,
+   "muck": 25,
+   "tuk": 58,
+   "vyvar": 58
+  },
+  "nešpecifikovaný hmyz": {
+   "cerstve": 58,
+   "susene": 58,
+   "maso": 58,
+   "vnutor": 58,
+   "tuk": 58,
+   "vyvar": 58
+  }
+ },
+ "ANIMAL_NOTES": {
+  "kuracie": " Kuracie hodnotíme o stupeň nižšie: patrí medzi najčastejšie potravinové alergény u psov a väčšinou pochádza z intenzívneho chovu.",
+  "nešpecifikovaný hmyz": " Nie je uvedené, z akého druhu hmyzu je – nevieme posúdiť jeho kvalitu ani vhodnosť pri alergii."
+ },
+ "INSECT_SPECIES": "mucn\\w* cerv|cervy|cvrc|larv|hermetia|mucha|branivk|vojak|tenebrio|acheta|kobylk|sarancat",
+ "POULTRY_SCORES": {
+  "tuk": 50,
+  "muck": 25,
+  "hydrolyz": 25,
+  "bielkov": 25,
+  "vyvar": 50,
+  "*": 70
+ },
+ "FISH_SCORES": {
+  "tuk": 78,
+  "muck": 25,
+  "hydrolyz": 25,
+  "bielkov": 25,
+  "*": 78
+ },
+ "ANIMAL_FORMS": {
+  "kuracie": [
+   "adj",
+   "kuracie",
+   "kuracia",
+   "kurací"
+  ],
+  "morčacie": [
+   "adj",
+   "morčacie",
+   "morčacia",
+   "morčací"
+  ],
+  "kačacie": [
+   "adj",
+   "kačacie",
+   "kačacia",
+   "kačací"
+  ],
+  "husacie": [
+   "adj",
+   "husacie",
+   "husacia",
+   "husací"
+  ],
+  "jahňacie": [
+   "adj",
+   "jahňacie",
+   "jahňacia",
+   "jahňací"
+  ],
+  "hovädzie": [
+   "adj",
+   "hovädzie",
+   "hovädzia",
+   "hovädzí"
+  ],
+  "bravčové": [
+   "adj",
+   "bravčové",
+   "bravčová",
+   "bravčový"
+  ],
+  "králičie": [
+   "adj",
+   "králičie",
+   "králičia",
+   "králičí"
+  ],
+  "bažantie": [
+   "adj",
+   "bažantie",
+   "bažantia",
+   "bažantí"
+  ],
+  "kozie": [
+   "adj",
+   "kozie",
+   "kozia",
+   "kozí"
+  ],
+  "konské": [
+   "adj",
+   "konské",
+   "konská",
+   "konský"
+  ],
+  "prepeličie": [
+   "adj",
+   "prepeličie",
+   "prepeličia",
+   "prepeličí"
+  ],
+  "pštrosie": [
+   "adj",
+   "pštrosie",
+   "pštrosia",
+   "pštrosí"
+  ],
+  "zverina": [
+   "adj",
+   "zverinové",
+   "zverinová",
+   "zverinový"
+  ],
+  "losos": [
+   "fish",
+   "Losos"
+  ],
+  "sleď": [
+   "fish",
+   "Sleď"
+  ],
+  "treska": [
+   "fish",
+   "Treska"
+  ],
+  "tuniak": [
+   "fish",
+   "Tuniak"
+  ],
+  "sardinky": [
+   "fish",
+   "Sardinky a ančovičky"
+  ],
+  "makrela": [
+   "fish",
+   "Makrela"
+  ],
+  "platesa": [
+   "fish",
+   "Platesa"
+  ],
+  "kapor": [
+   "fish",
+   "Kapor"
+  ],
+  "pstruh": [
+   "fish",
+   "Pstruh"
+  ],
+  "biela morská ryba": [
+   "fish",
+   "Biela morská ryba"
+  ],
+  "sladkovodná alebo morská ryba": [
+   "fish",
+   "Iná pomenovaná ryba (šťuka, zubáč, sardela…)"
+  ],
+  "morské plody": [
+   "fish",
+   "Morské plody (krevety, kril, kôrovce)"
+  ],
+  "hmyz": [
+   "noun",
+   "Hmyz s uvedeným druhom"
+  ],
+  "nešpecifikovaný hmyz": [
+   "noun",
+   "Hmyz bez uvedenia druhu"
+  ]
+ },
+ "INSECT_EXPL": {
+  "hmyz": "Hmyz s uvedeným druhom (napr. larvy čiernej vojakovej muchy, múčne červy) – kvalitný a dobre stráviteľný zdroj živočíšnych bielkovín, vhodný aj pri alergii na bežné druhy mäsa.",
+  "nešpecifikovaný hmyz": "Hmyz ako zdroj živočíšnych bielkovín."
+ },
+ "INSECT_FORMS": {
+  "maso": "{n}",
+  "cerstve": "{n}, čerstvý",
+  "susene": "{n}, sušený",
+  "vnutor": "{n}",
+  "hydrolyz": "{n} – hydrolyzovaná bielkovina",
+  "bielkov": "{n} – sušená bielkovina (proteín)",
+  "muck": "{n} – múčka",
+  "tuk": "{n} – tuk",
+  "vyvar": "{n} – vývar"
+ },
+ "NOUN_FORMS": {
+  "maso": "{n}",
+  "cerstve": "{n} – čerstvé mäso",
+  "susene": "{n} – sušené mäso",
+  "vnutor": "{n} – vnútornosti",
+  "hydrolyz": "{n} – hydrolyzovaná bielkovina",
+  "bielkov": "{n} – sušená bielkovina (proteín)",
+  "muck": "{n} – múčka",
+  "tuk": "{n} – tuk / olej",
+  "vyvar": "{n} – vývar"
+ },
+ "ADJ_FORMS": {
+  "maso": "{a} mäso",
+  "cerstve": "{a} mäso (čerstvé)",
+  "susene": "{a} mäso (sušené)",
+  "vnutor": "{a} vnútornosti",
+  "hydrolyz": "hydrolyzovaná {af} bielkovina",
+  "bielkov": "{af} bielkovina (sušená)",
+  "muck": "{af} múčka",
+  "tuk": "{am} tuk",
+  "vyvar": "{am} vývar"
+ },
+ "MEAT_EXPL": {
+  "cerstve": "Čerstvé mäso z konkrétne pomenovaného zvieraťa – kvalitný zdroj živočíšnych bielkovín. Čerstvé mäso obsahuje asi 70 % vody, takže po vysušení ho v granule zostane podstatne menej, než ukazuje percento na obale.",
+  "susene": "Sušené (dehydrované) mäso z konkrétne pomenovaného zvieraťa – koncentrovaný zdroj živočíšnych bielkovín. Percento na obale tu zodpovedá skutočnému podielu v granule lepšie ako pri čerstvom mäse.",
+  "maso": "Mäso z konkrétne pomenovaného zvieraťa – kvalitný zdroj živočíšnych bielkovín.",
+  "vnutor": "Vnútornosti (pečeň, srdce, žalúdky…) z pomenovaného zvieraťa – výživovo veľmi hodnotné, prirodzene bohaté na vitamíny a minerály.",
+  "hydrolyz": "Bielkovina z vedľajších živočíšnych produktov rozložená na menšie časti. Je vysoko spracovaná a používa sa najmä na chuť; z obalu sa nedá zistiť, z ktorých častí zvieraťa je.",
+  "bielkov": "Spracovaná živočíšna bielkovina (zahriata, vysušená a pomletá). Podľa práva EÚ patrí do rovnakej kategórie ako múčka a z obalu sa nedá zistiť, z ktorých častí zvieraťa je.",
+  "muck": "Pomleté vedľajšie produkty z bitúnkov (môžu obsahovať kosti, kožu, chrupavky). Z obalu sa nedá zistiť, z ktorých častí zvieraťa je; bielkoviny sú horšie stráviteľné ako z mäsa.",
+  "tuk": "Tuk z pomenovaného zvieraťa – kvalitný zdroj energie a mastných kyselín.",
+  "vyvar": "Vývar alebo omáčka z pomenovaného zvieraťa – kvalitná surovina, ktorá zlepšuje chuť a dodáva vlhkosť."
+ },
+ "FISH_OIL_EXPL": "Olej z pomenovanej ryby alebo morských živočíchov – kvalitný zdroj omega-3 mastných kyselín (EPA, DHA) pre kožu, srsť a kĺby.",
+ "GENERIC_FORMS": {
+  "hydina": [
+   "hydinové",
+   "hydinová",
+   "hydinový"
+  ],
+  "ryba": [
+   "rybie",
+   "rybia",
+   "rybí"
+  ]
+ },
+ "GEN_FORMS": {
+  "maso": "{a} mäso",
+  "cerstve": "{a} mäso, čerstvé",
+  "susene": "{a} mäso, sušené",
+  "vnutor": "{a} vnútornosti",
+  "hydrolyz": "hydrolyzovaná {af} bielkovina",
+  "bielkov": "{af} bielkovina, sušená",
+  "muck": "{af} múčka",
+  "tuk": "{am} tuk / olej",
+  "vyvar": "{am} vývar"
  }
 };

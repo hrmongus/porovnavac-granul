@@ -1,7 +1,10 @@
-// Analýza zloženia – presný prepis reference/scoring.py (metodika 2.0). Deterministická, bez AI.
+// Analýza zloženia – presný prepis reference/scoring.py (metodika 2.1). Deterministická, bez AI.
 import { classify, colorOf, deacc, ruleText, stripChars, type Classified, type Color } from './rules';
 
-export const METHODOLOGY_VERSION = '2.0';
+export const METHODOLOGY_VERSION = '2.1';
+const TRACE_PCT = 0.5; // pod 0,5 % = stopové množstvo
+const RED_PENALTY = 3;
+const RED_PENALTY_MAX = 15;
 const PARTS = { quality: 0.55, meat: 0.2, processing: 0.1, transparency: 0.15 };
 const MEAT_FORMS = ['-cerstve', '-susene', '-maso', '-vnutor']; // len pomenované mäso a vnútornosti
 const PROCESSED_SUFFIX = ['-muck', '-bielkov', '-hydrolyz'];
@@ -42,6 +45,8 @@ export interface AnalyzedItem {
   explanation: string;
   sensitivity: string | null;
   source: 'databaza' | 'pravidla' | 'neznama';
+  /** Stopové množstvo (pod 0,5 % alebo bez percenta za minerálmi). Dobrá zložka sa vtedy nezapočíta – v UI: „stopové množstvo – na skóre nemá vplyv“. */
+  trace: boolean;
 }
 
 export interface AnalysisResult {
@@ -148,6 +153,7 @@ export function analyze(composition: string, aliases?: AliasMap): AnalysisResult
       percent: m ? parseFloat(m[1].replace(',', '.')) : null,
       ...c,
       source: db ? 'databaza' : c.score === null ? 'neznama' : 'pravidla',
+      trace: false,
     });
   }
   const unknown_items = items.filter((it) => it.score === null).map((it) => it.raw);
@@ -155,16 +161,25 @@ export function analyze(composition: string, aliases?: AliasMap): AnalysisResult
   const base = { methodology_version: METHODOLOGY_VERSION, items, unknown_items };
   if (scored.length === 0) return { ...base, score: null, verdict: null, caps: [], parts: null };
 
-  const w = positionWeights(scored.length);
-  const quality = pySum(scored.map((it, i) => w[i] * (it.score as number))) / pySum(w);
+  markTrace(scored);
+  // dobrá zložka v stopovom množstve sa nepočíta; zlá (červená) škodí aj v malom množstve
+  const counted = scored.filter((it) => !(it.trace && it.color !== 'cervena'));
+  const w = positionWeights(counted.length);
+  const quality = pySum(counted.map((it, i) => w[i] * (it.score as number))) / pySum(w);
   const meat_pct = meatEstimate(scored);
-  const processed_pct = processedShare(scored, w);
-  const transp = transparency(scored);
+  const processed_pct = processedShare(counted, w);
+  const transp = transparency(counted);
   const meatPts = meat_pct === null ? 30 : Math.min(100, meat_pct * 2);
   const procPts = Math.max(0, 100 - 2 * processed_pct);
   let score = PARTS.quality * quality + PARTS.meat * meatPts + PARTS.processing * procPts + PARTS.transparency * transp;
   const caps: string[] = [];
-  if (scored.slice(0, 5).some((it) => it.color === 'cervena')) {
+  const reds = counted.slice(5).filter((it) => it.color === 'cervena').length;
+  if (reds > 0) {
+    const pen = Math.min(RED_PENALTY_MAX, RED_PENALTY * reds);
+    score -= pen;
+    caps.push(`červené zložky mimo prvých piatich (${reds}×) → −${pen}`);
+  }
+  if (counted.slice(0, 5).some((it) => it.color === 'cervena')) {
     score = Math.min(score, 49);
     caps.push('červená zložka medzi prvými piatimi → max. 49');
   }
@@ -172,7 +187,7 @@ export function analyze(composition: string, aliases?: AliasMap): AnalysisResult
     score = Math.min(score, 69);
     caps.push('umelé farbivo, syntetický konzervant alebo cukor → max. 69');
   }
-  const rounded = pyRound(score);
+  const rounded = Math.max(0, pyRound(score));
   const parts: ScoreParts = {
     quality: pyRound(quality), meat_pct, meat: meatPts, processed_pct, processing: procPts, transparency: transp,
   };
@@ -223,13 +238,21 @@ function processedShare(scored: AnalyzedItem[], w: number[]): number {
   return pyRound((100 * p) / pySum(w));
 }
 
-function transparency(scored: AnalyzedItem[]): number {
-  const top = scored.slice(0, 10);
-  const named = top.filter((it) => it.classification === 'pomenovana').length / top.length;
+/** Pôvod (pomenovaná zložka) a presný pomer (uvedené %) pri všetkých započítaných zložkách. */
+function transparency(counted: AnalyzedItem[]): number {
+  const named = counted.filter((it) => it.classification === 'pomenovana').length / counted.length;
   // tuky a oleje sa dolaďujú podľa šarže – percento sa pri nich nevyžaduje
-  const t3 = top.slice(0, 3).filter((it) => it.category !== 'tuk_olej');
-  const top3 = t3.length ? t3.filter((it) => it.percent !== null).length / t3.length : 0;
-  return pyRound(100 * (0.6 * named + 0.4 * top3));
+  const nf = counted.filter((it) => it.category !== 'tuk_olej');
+  const pct = nf.length ? nf.filter((it) => it.percent !== null).length / nf.length : 0;
+  return pyRound(100 * (0.5 * named + 0.5 * pct));
+}
+
+/** Stopové množstvo: uvedené menej ako 0,5 %, alebo bez percenta až za prvým minerálom/vitamínom. */
+function markTrace(scored: AnalyzedItem[]): void {
+  const firstMin = scored.findIndex((it) => it.category === 'vitaminy_mineraly');
+  scored.forEach((it, i) => {
+    it.trace = (it.percent !== null && it.percent < TRACE_PCT) || (it.percent === null && firstMin >= 0 && i > firstMin);
+  });
 }
 
 /** Odhad sacharidov (NBE, %) z analytických zložiek – len informácia, nehodnotí sa. */

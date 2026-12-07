@@ -200,3 +200,22 @@ Prejdi všetky kombinácie odpovedí (veľkosť × fáza × aktivita × postava 
 a pre každú zisti, či niektorá receptúra Granula dosiahne „hodí sa“ 100/100. Výstup: `docs/pokrytie_granula.md` –
 podiel kombinácií so 100/100 a zoznam najčastejších dôvodov, prečo žiadna receptúra nemá 100 (napr. „alergia na hovädzie + jahňacie“,
 „šteňa malého plemena s citlivým trávením“). Slúži majiteľke pri vývoji ďalších receptúr.
+
+## 14. Metodika 2.1 a úpravy analyzéra (7. 12. 2026)
+
+**Dáta (spustiť v Supabase v tomto poradí):**
+1. migrácia `supabase/migrations/20261207000000_methodology_2_1.sql` (nasadí sa sama po pushi),
+2. `supabase/data/opravy_ciarok_2026-12-07.sql` – doplnené chýbajúce čiarky v zložení 93 krmív,
+3. `supabase/data/zlozky_a_skore_v2.sql`, `supabase/data/granula_produkty_2026-11-26.sql`, `supabase/data/panakei_2026-11-26.sql` – nové skóre zložiek a krmív (methodology_version = '2.1').
+
+**Výpočet** je hotový v `lib/scoring` (zhoda s `reference/` overená na všetkých 1 804 krmivách). `analyze()` vracia pri každej zložke nové pole `trace: boolean`.
+
+**Zobrazenie stopového množstva:** pri zložke s `trace = true` a farbou inou ako červená zobraziť pod názvom malým šedým písmom „stopové množstvo – na skóre nemá vplyv“ (farebný štítok ostáva). Pri červenej zložke s `trace = true` nič nepridávať – započíta sa. Položku `caps` so zrážkou „červené zložky mimo prvých piatich (N×) → −X“ zobraziť rovnako ako ostatné stropy.
+
+**Texty:** všade, kde sa spomína metodika 2.0, zmeniť na 2.1 (odkaz na `docs/METODIKA.md`). V `lib/v2/report.ts` veta pri transparentnosti ≥ 90: „Výrobca uvádza pôvod a percentá zložiek.“
+
+**Úpravy podľa poznámok:**
+- **Rýchlosť vyhľadávania krmív:** zoznam musí reagovať okamžite. Zoznam produktov (id, názov, značka, image_url) načítať raz pri otvorení stránky a filtrovať v prehliadači; žiadna požiadavka na server pri každom písmene. Výsledky zobraziť do 100 ms od písania (bez debounce dlhšieho ako 100 ms).
+- **Odstrániť riadok „Zloženie podľa etikety, stav k …“** z výsledku.
+- **Meno psa** ostáva bez zmeny.
+- **Plemeno:** rovnaký zoznam plemien ako v dotazníku na granula.sk. Po kliknutí do poľa sa zoznam rozbalí hneď (bez písania), písaním sa filtruje.
