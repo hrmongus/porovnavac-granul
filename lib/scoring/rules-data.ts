@@ -219,7 +219,7 @@ export const RULES: RulesData = {
    "name": "Hnedá / celozrnná ryža",
    "category": "obilnina",
    "classification": "pomenovana",
-   "score": 85,
+   "score": 92,
    "explanation": "Celozrnná ryža – zdroj energie a vlákniny, dobre stráviteľná.",
    "sensitivity": "obilniny"
   },
@@ -229,7 +229,7 @@ export const RULES: RulesData = {
    "name": "Ryža",
    "category": "obilnina",
    "classification": "pomenovana",
-   "score": 80,
+   "score": 92,
    "explanation": "Ľahko stráviteľný zdroj energie (sacharidov), vhodný aj pre citlivé trávenie.",
    "sensitivity": "obilniny"
   },

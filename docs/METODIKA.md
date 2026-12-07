@@ -25,6 +25,7 @@ Hlavné princípy:
 - **Hmyz** – s uvedeným druhom (napr. larvy čiernej vojakovej muchy) 🟢 100, bez uvedenia druhu 🟠 58.
 - **Strukoviny a rastlinné bielkoviny 🔴 30** – hrach, šošovica, cícer, fazuľa, sója, múka zo strukovín, hrachový, zemiakový či ryžový proteín. Lacný zdroj rastlinnej bielkoviny, ktorý často nahrádza časť mäsa; bez uvedenia zdroja 🔴 25.
 - **Tuky a oleje** – pomenované živočíšne tuky a rybie oleje 🟢 92 (okrem kuracieho), ľan a konope 🟢 92, ostatné rastlinné oleje (olivový, kokosový…) 🟡 78, slnečnicový a repkový olej 🟠 58, „rastlinné oleje“ bez druhu 🔴 40.
+- **Ryža 🟢 92** (biela aj hnedá) – kvalitný a ľahko stráviteľný zdroj sacharidov. Ostatné obilniny ostávajú 🟡/🟠, pšenica a kukurica 🟠.
 - **Kvalitné doplnkové suroviny 🟢 92** – batáty, vláknina (repná dužina, psyllium, karob), íly a humínové látky, konkrétne minerály, bylinky, yucca, riasy, kvasnice, lecitín, vývary z pomenovaného zvieraťa.
 - **Prírodné arómy 🔴 30** – nie je uvedené, z čoho sú.
 - **Nešpecifikované zdroje** („živočíšne vedľajšie produkty“, „oleje a tuky“, „obilniny“) a **umelé prísady** (farbivá, BHA/BHT, cukor) sú 🔴.
@@ -75,7 +76,7 @@ Výsledok sa porovná so skóre 1 792 granúl na slovenskom trhu (zber 2026-11):
 Každá zmena = nová verzia v tabuľke `methodology_versions` s popisom, čo sa zmenilo.
 Každá analýza ukladá, podľa ktorej verzie bola vypočítaná.
 
-- **2.1 (7. 12. 2026)** – farba hodnotí len kvalitu a pôvod, množstvo sa ráta v celkovom skóre; stopové množstvo dobrých zložiek sa nezapočíta; zrážka za červené zložky mimo prvých piatich; transparentnosť pri všetkých zložkách; múčky, sušené a hydrolyzované bielkoviny 30; kuracie o stupeň nižšie; hmyz bez druhu 58; strukoviny a rastlinné proteíny 30; prírodné arómy 30; slnečnicový a repkový olej 58, ľan a konope 92, ostatné rastlinné oleje 78; pomenované živočíšne tuky, vývary, batáty, vláknina, íly, minerály, bylinky, yucca, riasy, kvasnice a lecitín 92. Opravy rozpoznávania (karob nie je pečivo, kamilka nie je mliečny výrobok, meď nie je cukor, jelení loj) a doplnené chýbajúce čiarky v zložení 93 krmív.
+- **2.1 (7. 12. 2026)** – farba hodnotí len kvalitu a pôvod, množstvo sa ráta v celkovom skóre; stopové množstvo dobrých zložiek sa nezapočíta; zrážka za červené zložky mimo prvých piatich; transparentnosť pri všetkých zložkách; múčky, sušené a hydrolyzované bielkoviny 30; kuracie o stupeň nižšie; hmyz bez druhu 58; strukoviny a rastlinné proteíny 30; prírodné arómy 30; slnečnicový a repkový olej 58, ľan a konope 92, ostatné rastlinné oleje 78; pomenované živočíšne tuky, vývary, ryža, batáty, vláknina, íly, minerály, bylinky, yucca, riasy, kvasnice a lecitín 92. Opravy rozpoznávania (karob nie je pečivo, kamilka nie je mliečny výrobok, meď nie je cukor, jelení loj) a doplnené chýbajúce čiarky v zložení 93 krmív.
 - **2.0, úprava 1. 12. 2026** – pri kontrole percent prvých troch zložiek sa nerátajú tuky a oleje.
 - **2.0 (26. 11. 2026)** – štyri ukazovatele namiesto jedného; sušené bielkoviny = múčka; hydrolyzáty, rastlinné proteíny a strukoviny nižšie; pomenované rastlinné oleje 70.
 - **1.0** – hodnotenie zložiek a vážený priemer podľa poradia.
