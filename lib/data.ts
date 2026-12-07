@@ -69,3 +69,18 @@ export function percentileBelow(score: number, marketScores: number[]): number {
 }
 
 export { normalizeSearch } from './search';
+
+let catalogCache: { at: number; items: CatalogItem[] } | null = null;
+
+/** Len zoznam aktívnych krmív na vyhľadávanie (bez databázy zložiek) – rýchle aj pri studenom štarte. */
+export async function loadCatalog(sb: SupabaseClient = publicClient()): Promise<CatalogItem[]> {
+  if (catalogCache && Date.now() - catalogCache.at < TTL_MS) return catalogCache.items;
+  const rows = await fetchAll<{ id: number; name: string; image_url: string | null; brands: { name: string } | null }>(
+    sb, 'products', 'id, name, image_url, brands(name)');
+  const items = rows.map((r) => {
+    const brand = r.brands?.name ?? '';
+    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url };
+  });
+  catalogCache = { at: Date.now(), items };
+  return items;
+}
