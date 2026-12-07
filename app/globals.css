@@ -245,8 +245,28 @@ textarea { min-height: 180px; resize: vertical; }
 @media (max-width: 420px) { .ing-side { flex-direction: column; align-items: flex-end; gap: 4px; } }
 
 /* Nenápadný riadok Granula úplne dole (bod 9.1, časť 5) */
-.granula-footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #c9c1b7; font-size: 13px; color: #3d3d3d; }
-.granula-footer a { font-weight: 600; }
+.granula-cta {
+  margin-top: 48px; padding: 32px; background: var(--g-kobalt); border: var(--line); border-radius: 0; color: #fff;
+}
+.granula-cta h2 {
+  margin: 0 0 12px; color: #fff; font-family: var(--font); font-weight: 900; font-size: 28px; line-height: 1.15;
+  text-transform: none; letter-spacing: 0;
+}
+.granula-cta p { margin: 0 0 24px; font-size: 17px; line-height: 1.5; color: #fff; }
+.granula-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 26px;
+  background: var(--g-oranz); color: #fff; border: var(--line); border-radius: 0; font-family: var(--font);
+  font-size: 20px; font-weight: 900; line-height: 1.2; text-decoration: none; text-align: center;
+  box-shadow: 6px 6px 0 var(--g-noc); transition: transform .1s ease, box-shadow .1s ease;
+}
+.granula-cta-btn:hover { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--g-noc); }
+.granula-cta-btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--g-noc); }
+.granula-cta-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .granula-cta { padding: 24px; }
+  .granula-cta h2 { font-size: 22px; }
+  .granula-cta-btn { display: flex; width: 100%; }
+}
 
 /* Obrázky balení (bod 11) */
 .pimg { display: inline-flex; flex: none; object-fit: contain; background: var(--g-mlieko-light); border: var(--line); border-radius: 0; }

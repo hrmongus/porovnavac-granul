@@ -190,12 +190,18 @@ export function granulaBlockShown(r: StoredResult): boolean {
   return !!g && (g.mode === 'recommend' || (g.mode === 'fits' && !!g.recipeId));
 }
 
-/** Bod 9.1, časť 5: nenápadný riadok úplne dole – len keď nie je zobrazený blok Granula (aby odkaz nebol dvakrát). */
+/** Meno psa s veľkým začiatočným písmenom (lola → Lola). */
+const capitalize = (s: string) => s.charAt(0).toLocaleUpperCase('sk') + s.slice(1);
+
+/** Bod 9.1, časť 5: výrazný blok Granula úplne dole – len keď nie je zobrazený blok Granula (aby odkaz nebol dvakrát). */
 export function GranulaFooter({ r, dogName, url }: { r: StoredResult; dogName: string; url: string }) {
   if (granulaBlockShown(r)) return null;
+  const name = capitalize(dogName);
   return (
-    <p className="granula-footer">
-      Granula – granule vyskladané na mieru pre každého psa. <a href={url}>Pozri, čo by sme vybrali pre psa {dogName} →</a>
-    </p>
+    <section className="granula-cta" aria-labelledby="granula-cta-title">
+      <h2 id="granula-cta-title">Granula – granule vyskladané na mieru pre každého psa</h2>
+      <p>Zložíme krmivo presne pre {name} – podľa veku, váhy, aktivity aj citlivostí.</p>
+      <a className="granula-cta-btn" href={url}>Pozri, čo by sme vybrali pre psa {name} →</a>
+    </section>
   );
 }
