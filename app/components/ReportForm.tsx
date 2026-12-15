@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useState } from 'react';
 import Turnstile, { turnstileEnabled } from './Turnstile';
+import { api } from '@/lib/base-path';
 
 export default function ReportForm({ analysisId }: { analysisId: string | null }) {
   const [message, setMessage] = useState('');
@@ -16,7 +17,7 @@ export default function ReportForm({ analysisId }: { analysisId: string | null }
     setError(null);
     setBusy(true);
     try {
-      const r = await fetch('/api/nahlasit', {
+      const r = await fetch(api('/api/nahlasit'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message, email, analysisId, turnstileToken: token }),

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Turnstile, { turnstileEnabled } from './Turnstile';
 import { CONSENT_MARKETING_TEXT, RESULT_ONLY_TEXT } from '@/lib/consent';
+import { api } from '@/lib/base-path';
 
 /** Okno pred výsledkom: meno a e-mail sú povinné, súhlas s marketingom dobrovoľný a nezaškrtnutý. */
 export default function EmailGate({ analysisId, dogName }: { analysisId: string; dogName?: string }) {
@@ -21,7 +22,7 @@ export default function EmailGate({ analysisId, dogName }: { analysisId: string;
     setError(null);
     setBusy(true);
     try {
-      const r = await fetch('/api/lead', {
+      const r = await fetch(api('/api/lead'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ analysisId, name, email, consentMarketing: consent, turnstileToken: token }),

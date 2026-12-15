@@ -2,11 +2,14 @@ import 'server-only';
 import { createHash } from 'crypto';
 import { adminClient, hasAdmin } from './admin';
 
-/** IP návštevníka (Netlify posiela x-nf-client-connection-ip, inde x-forwarded-for). */
+/**
+ * IP návštevníka. Na granula.sk/porovnavac ide požiadavka cez Vercel (rewrite), takže x-nf-client-connection-ip
+ * je adresa Vercelu a všetci návštevníci by zdieľali jeden limit. Pôvodnú IP nesie prvá položka x-forwarded-for.
+ */
 function clientIp(req: Request): string {
-  return req.headers.get('x-nf-client-connection-ip')
-    || (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim()
-    || req.headers.get('x-real-ip') || '';
+  return (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim()
+    || req.headers.get('x-real-ip')
+    || req.headers.get('x-nf-client-connection-ip') || '';
 }
 
 /** Jednosmerný hash IP adresy (IP sa nikde neukladá). */

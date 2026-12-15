@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import ProductImage from './ProductImage';
 import { displayName, nameWithoutBrand } from '@/lib/product-name';
 import { normalizeSearch, searchCatalog } from '@/lib/search';
+import { api } from '@/lib/base-path';
 
 export type Source =
   | { kind: 'produkt'; productId: number; label: string }
@@ -41,7 +42,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
   // Zoznam krmív sa načíta raz pri otvorení stránky; vyhľadáva sa v prehliadači bez požiadavky na server pri každom písmene.
   useEffect(() => {
     let alive = true;
-    fetch('/api/produkty').then((r) => r.json())
+    fetch(api('/api/produkty')).then((r) => r.json())
       .then((j: { items: Hit[] }) => { if (alive) setCatalog(j.items.map((h) => ({ ...h, search: normalizeSearch(`${h.brand} ${h.name}`) }))); })
       .catch(() => {});
     return () => { alive = false; };
@@ -54,7 +55,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
     const query = q.trim();
     if (query.length < 3 || hits === null || hits.length > 0) return;
     const t = setTimeout(() => {
-      fetch('/api/nenaslo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) }).catch(() => {});
+      fetch(api('/api/nenaslo'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) }).catch(() => {});
     }, 1500);
     return () => clearTimeout(t);
   }, [q, hits]);
@@ -78,7 +79,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
       const fd = new FormData();
       fd.append('foto', await downscale(file).catch(() => file), 'foto.jpg');
       if (token) fd.append('turnstileToken', token);
-      const r = await fetch('/api/prepis', { method: 'POST', body: fd });
+      const r = await fetch(api('/api/prepis'), { method: 'POST', body: fd });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? 'Prepis sa nepodaril.');
       setText(j.text);

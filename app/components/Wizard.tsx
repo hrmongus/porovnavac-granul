@@ -5,6 +5,7 @@ import DogQuestions, { EMPTY_DOG } from './DogQuestions';
 import EmailGate from './EmailGate';
 import Turnstile from './Turnstile';
 import type { DogAnswers } from '@/lib/dog/engine';
+import { api } from '@/lib/base-path';
 
 type Step = 'vyber' | 'pes' | 'pocitam' | 'email';
 interface Created { id: string; itemCount: number; marketCount: number; hasDose: boolean }
@@ -34,7 +35,7 @@ export default function Wizard() {
     setStep('pocitam');
     const started = Date.now();
     try {
-      const r = await fetch('/api/analyza', {
+      const r = await fetch(api('/api/analyza'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

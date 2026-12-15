@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { api } from '@/lib/base-path';
 
 // Zmena sa urobí až kliknutím (nie samotným otvorením odkazu – niektoré e-mailové služby odkazy otvárajú automaticky).
 export default function ConsentAction({ action, token }: { action: 'potvrdit' | 'odvolat'; token: string }) {
@@ -8,7 +9,7 @@ export default function ConsentAction({ action, token }: { action: 'potvrdit' | 
 
   async function go() {
     setState('busy');
-    const r = await fetch('/api/suhlas', {
+    const r = await fetch(api('/api/suhlas'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, token }),
