@@ -41,7 +41,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
   const [breedQ, setBreedQ] = useState(() => BREEDS.find((b) => b.id === value.breed)?.name ?? '');
   const [noAllergy, setNoAllergy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const set = (p: Partial<DogAnswers>) => onChange({ ...value, ...p });
+  const set = (p: Partial<DogAnswers>) => { setError(null); onChange({ ...value, ...p }); };
   const female = value.sex === 'fenka';
 
   // Rovnaký zoznam plemien ako konfigurátor na granula.sk (BREEDS z engine.js, v rovnakom poradí).
