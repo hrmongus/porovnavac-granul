@@ -218,6 +218,7 @@ textarea { min-height: 180px; resize: vertical; }
 .prose li + li { margin-top: 4px; }
 /* farebný štvorček v tabuľke metodiky (namiesto emoji) */
 .prose .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 1.5px solid #111; }
+.prose td:has(.sw), .prose td:nth-child(2) { white-space: nowrap; }
 .sw-zelena { background: var(--zelena); } .sw-zlta { background: var(--zlta); } .sw-oranzova { background: var(--oranzova); }
 .sw-cervena { background: var(--cervena); } .sw-seda { background: var(--seda); }
 
