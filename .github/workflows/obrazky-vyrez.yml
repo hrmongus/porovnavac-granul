@@ -9,6 +9,9 @@ on:
       - 'scripts/obrazky/**'
 permissions:
   contents: write
+concurrency:
+  group: obrazky-vyrez
+  cancel-in-progress: true
 jobs:
   vyrez:
     runs-on: ubuntu-latest
@@ -25,6 +28,7 @@ jobs:
       - run: pip install -q rembg onnxruntime pillow requests
       - run: python scripts/obrazky/vyrez.py ${{ matrix.shard }} 4 out
       - name: Zabaliť a zašifrovať
+        if: always()
         run: |
           cd out && zip -qr ../shard-${{ matrix.shard }}.zip . && cd ..
           openssl rand -hex 32 > kluc.txt
@@ -32,6 +36,7 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey scripts/obrazky/kluc.pub.pem -in kluc.txt -out shard-${{ matrix.shard }}.kluc.enc
           rm kluc.txt shard-${{ matrix.shard }}.zip
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: shard-${{ matrix.shard }}
           path: shard-${{ matrix.shard }}.*

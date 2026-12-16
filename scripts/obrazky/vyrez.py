@@ -11,6 +11,8 @@ SQL = os.path.join(os.path.dirname(__file__), '..', '..', 'supabase', 'data', 'o
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
 C, BOX = 1000, 800
+START = time.time()
+LIMIT = 150 * 60  # potom zabalí, čo stihol
 
 
 def nacitaj_zoznam():
@@ -42,11 +44,20 @@ def kandidati(url):
 
 def stiahni(s, url):
     try:
-        r = s.get(url, timeout=30)
-        if r.status_code != 200 or len(r.content) < 2000:
+        t0 = time.time()
+        with s.get(url, timeout=(5, 10), stream=True) as r:
+            if r.status_code != 200:
+                return None
+            buf = io.BytesIO()
+            for ch in r.iter_content(65536):
+                buf.write(ch)
+                if time.time() - t0 > 25 or buf.tell() > 25_000_000:
+                    return None
+        raw = buf.getvalue()
+        if len(raw) < 2000:
             return None
-        im = Image.open(io.BytesIO(r.content)); im.load()
-        return im, r.content
+        im = Image.open(io.BytesIO(raw)); im.load()
+        return im, raw
     except Exception:
         return None
 
@@ -118,6 +129,8 @@ def main():
     man.write('slug\tzdroj_host\tpovodna_url\tpouzita_url\tsirka\tvyska\tstav\tjas_upraveny\n')
     for i, (slug, url) in enumerate(rows):
         host = re.sub(r'^https?://([^/]+).*', r'\1', url)
+        if time.time() - START > LIMIT:
+            print(f'::warning::shard {shard}: časový limit, spracovaných {i}/{len(rows)}', flush=True); break
         best = najlepsia(s, url)
         if not best:
             man.write(f'{slug}\t{host}\t{url}\t\t\t\tstiahnutie_zlyhalo\t\n'); continue
@@ -132,8 +145,9 @@ def main():
             man.write(f'{slug}\t{host}\t{url}\t{used}\t{im.width}\t{im.height}\tvyrez_zlyhal\t\n'); continue
         can.save(f'{out}/vyrez/{slug}.webp', 'WEBP', quality=90, method=6)
         man.write(f'{slug}\t{host}\t{url}\t{used}\t{im.width}\t{im.height}\tok\t{int(upr)}\n')
-        if i % 25 == 0:
-            print(f'{shard}: {i}/{len(rows)}', flush=True); man.flush()
+        man.flush()
+        if i % 50 == 0:
+            print(f'::notice::shard {shard}: {i}/{len(rows)}', flush=True)
     man.close()
 
 
