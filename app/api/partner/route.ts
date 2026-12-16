@@ -35,10 +35,12 @@ export async function POST(req: Request) {
   }
   const rows: [string, string][] = [['Typ', role], ['Meno', name], ['Firma / e-shop', company], ['E-mail', email], ['Telefón', phone || '–'], ['Správa', message || '–']];
   const text = ['Nový dopyt z Porovnávača granúl (pridať porovnávač na e-shop):', '', ...rows.map(([k, v]) => `${k}: ${v}`)].join('\n');
-  const html = `<p style="font-family:Arial,sans-serif;font-size:15px">Nový dopyt z Porovnávača granúl (pridať porovnávač na e-shop):</p>
-<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#62625C;vertical-align:top">${k}</td><td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
-    .join('')}</table>`;
+  const html = `<div style="max-width:640px;font-family:Barlow,'Segoe UI',Arial,sans-serif;color:#0B1B3A;border-top:4px solid #0047BB;padding:16px 0">
+<p style="margin:0 0 12px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:20px;font-weight:700;text-transform:uppercase">Nový dopyt z Porovnávača granúl</p>
+<p style="margin:0 0 12px;font-size:14px;color:#4A5670">Pridať porovnávač na e-shop</p>
+<table style="font-size:14px;border-collapse:collapse;width:100%">${rows
+    .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #D5DCEA;color:#4A5670;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:6px 0;border-bottom:1px solid #D5DCEA;white-space:pre-wrap">${esc(v)}</td></tr>`)
+    .join('')}</table></div>`;
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',

@@ -28,21 +28,21 @@ const day = (d: string) => new Date(d).toLocaleDateString('sk-SK');
 const cut = (s: string | null, n = 90) => (s ? (s.length > n ? `${s.slice(0, n)}…` : s) : '');
 
 export function buildDigestEmail(d: Digest, now = new Date()) {
-  const th = 'style="text-align:left;padding:6px 8px;border-bottom:1.6px solid #000;font-size:12px;text-transform:uppercase"';
-  const td = 'style="padding:6px 8px;border-bottom:1px solid #d6cfc6;vertical-align:top"';
-  const ing = d.ingredients.map((r) => `<tr><td ${td}><strong>${esc(r.zlozka)}</strong></td><td ${td}>${r.pocet}${r.z_analyz ? ` <span style="color:#555">(${r.z_analyz} z analýz)</span>` : ''}</td><td ${td}>${esc(cut(r.priklad))}</td><td ${td}>${day(r.naposledy)}</td></tr>`).join('');
-  const food = d.foods.map((r) => `<tr><td ${td}><strong>${esc(r.krmivo)}</strong><br><span style="color:#555;font-size:12px">${esc(r.typ)}</span></td><td ${td}>${r.pocet}</td><td ${td}>${esc(cut(r.zlozenie_ukazka))}</td><td ${td}>${day(r.naposledy)}</td></tr>`).join('');
+  const th = 'style="text-align:left;padding:6px 8px;border-bottom:2px solid #0047BB;font-family:\'Barlow Condensed\',\'Arial Narrow\',Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase"';
+  const td = 'style="padding:6px 8px;border-bottom:1px solid #D5DCEA;vertical-align:top"';
+  const ing = d.ingredients.map((r) => `<tr><td ${td}><strong>${esc(r.zlozka)}</strong></td><td ${td}>${r.pocet}${r.z_analyz ? ` <span style="color:#4A5670">(${r.z_analyz} z analýz)</span>` : ''}</td><td ${td}>${esc(cut(r.priklad))}</td><td ${td}>${day(r.naposledy)}</td></tr>`).join('');
+  const food = d.foods.map((r) => `<tr><td ${td}><strong>${esc(r.krmivo)}</strong><br><span style="color:#4A5670;font-size:12px">${esc(r.typ)}</span></td><td ${td}>${r.pocet}</td><td ${td}>${esc(cut(r.zlozenie_ukazka))}</td><td ${td}>${day(r.naposledy)}</td></tr>`).join('');
   const table = (title: string, head: string[], rows: string, empty: string) => `
-    <h2 style="font-size:18px;font-weight:900;text-transform:uppercase;margin:24px 0 8px">${title}</h2>
+    <h2 style="font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;margin:24px 0 8px;color:#0B1B3A">${title}</h2>
     ${rows ? `<table style="width:100%;border-collapse:collapse;font-size:14px"><tr>${head.map((h) => `<th ${th}>${h}</th>`).join('')}</tr>${rows}</table>` : `<p>${empty}</p>`}`;
 
-  const html = `<!doctype html><html lang="sk"><body style="margin:0;background:#F4EBE2;font-family:Montserrat,Arial,sans-serif;color:#000">
-  <div style="max-width:720px;margin:0 auto;padding:24px 16px"><div style="background:#FFF7EE;border:1.6px solid #000;padding:20px">
-    <h1 style="font-size:22px;font-weight:900;text-transform:uppercase;margin:0 0 6px">Analyzér: fronta na doplnenie</h1>
-    <p style="margin:0;color:#3d3d3d">Prehľad k ${day(now.toISOString())}. Najčastejšie neznáme zložky a krmivá, ktoré nie sú v databáze.</p>
+  const html = `<!doctype html><html lang="sk"><body style="margin:0;background:#F1F4FA;font-family:Barlow,'Segoe UI',Arial,sans-serif;color:#0B1B3A">
+  <div style="max-width:720px;margin:0 auto;padding:24px 12px"><div style="background:#FFFFFF;border-top:4px solid #0047BB;padding:24px">
+    <h1 style="font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;margin:0 0 6px">Analyzér: fronta na doplnenie</h1>
+    <p style="margin:0;color:#4A5670">Prehľad k ${day(now.toISOString())}. Najčastejšie neznáme zložky a krmivá, ktoré nie sú v databáze.</p>
     ${table(`Neznáme zložky (top ${TOP})`, ['Zložka', 'Počet', 'Príklad', 'Naposledy'], ing, 'Žiadne.')}
     ${table(`Chýbajúce krmivá (top ${TOP})`, ['Krmivo', 'Počet', 'Ukážka zloženia', 'Naposledy'], food, 'Žiadne.')}
-    <p style="margin-top:20px;font-size:13px;color:#3d3d3d">Zložka z fronty zmizne sama, keď pre ňu pribudne zápis v databáze zložiek. Celý zoznam je v Supabase v pohľadoch <code>na_doplnenie_zlozky</code> a <code>na_doplnenie_krmiva</code>.</p>
+    <p style="margin-top:20px;font-size:13px;color:#4A5670">Zložka z fronty zmizne sama, keď pre ňu pribudne zápis v databáze zložiek. Celý zoznam je v Supabase v pohľadoch <code>na_doplnenie_zlozky</code> a <code>na_doplnenie_krmiva</code>.</p>
   </div></div></body></html>`;
   const text = [
     `Analyzér – fronta na doplnenie (${day(now.toISOString())})`, '',
