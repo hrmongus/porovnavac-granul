@@ -3,11 +3,11 @@ import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Turnstile, { turnstileEnabled } from './Turnstile';
-import { CONSENT_MARKETING_TEXT, RESULT_ONLY_TEXT } from '@/lib/consent';
+import { CONSENT_MARKETING_TEXT, CONSENT_CONDITION_TEXT } from '@/lib/consent';
 import { api } from '@/lib/base-path';
 import { IconCheck } from './Icons';
 
-/** Okno pred výsledkom: meno a e-mail sú povinné, súhlas s marketingom dobrovoľný a nezaškrtnutý. */
+/** Okno pred výsledkom: meno, e-mail a súhlas s marketingom sú povinné; políčko je vopred nezaškrtnuté. */
 export default function EmailGate({ analysisId }: { analysisId: string }) {
   const router = useRouter();
   const [name, setName] = useState('');
@@ -21,6 +21,7 @@ export default function EmailGate({ analysisId }: { analysisId: string }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!consent) { setError('Na zobrazenie výsledku potrebujeme tvoj súhlas so zasielaním noviniek.'); return; }
     setBusy(true);
     try {
       const r = await fetch(api('/api/lead'), {
@@ -52,11 +53,11 @@ export default function EmailGate({ analysisId }: { analysisId: string }) {
         <input id="gate-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <label className="checkbox">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-        <span>{CONSENT_MARKETING_TEXT} <span className="hint">(nepovinné)</span></span>
+        <input type="checkbox" required checked={consent} onChange={(e) => { setConsent(e.target.checked); if (e.target.checked) setError(null); }} />
+        <span>{CONSENT_MARKETING_TEXT}</span>
       </label>
       <p className="hint">
-        {RESULT_ONLY_TEXT} Viac v <Link href="/ochrana-udajov">zásadách ochrany osobných údajov</Link>.
+        {CONSENT_CONDITION_TEXT} Viac v <Link href="/ochrana-udajov">zásadách ochrany osobných údajov</Link>.
       </p>
       <Turnstile onToken={onToken} />
       {error && <p className="error" role="alert">{error}</p>}

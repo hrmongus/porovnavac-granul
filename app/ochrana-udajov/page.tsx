@@ -31,13 +31,14 @@ export default function PrivacyPage() {
           Claude od spoločnosti Anthropic, ktorej sa fotka odošle na spracovanie.
         </li>
         <li>
-          <strong>E-mail a nepovinne meno psa</strong>, ak si vyžiadaš celý rozbor. Právny základ: vybavenie tvojej požiadavky
+          <strong>Meno a e-mail</strong>, ak si vyžiadaš celý rozbor. Právny základ: vybavenie tvojej požiadavky
           (zaslanie rozboru). E-maily posielame cez službu Resend.
         </li>
         <li>
-          <strong>Súhlas s marketingom</strong> je dobrovoľný a nie je podmienkou zaslania rozboru. Ukladáme presné znenie
-          súhlasu a čas jeho udelenia. Súhlas môžeš kedykoľvek odvolať odkazom v e-maile alebo napísaním
-          na {OPERATOR.contact}.
+          <strong>Súhlas s marketingom</strong> je podmienkou bezplatného rozboru: nástroj poskytujeme zadarmo výmenou za
+          súhlas so zasielaním noviniek a ponúk, čo uvádzame priamo pri formulári. Právny základ: tvoj súhlas. Ukladáme
+          presné znenie súhlasu a čas jeho udelenia. Súhlas môžeš kedykoľvek odvolať odkazom v e-maile alebo napísaním
+          na {OPERATOR.contact}. Odvolanie nemá vplyv na rozbor, ktorý si už dostal.
         </li>
         <li>
           <strong>Ochrana proti spamu:</strong> z IP adresy ukladáme iba jednosmerný odtlačok (nie samotnú adresu), najviac 24 hodín.

@@ -365,8 +365,9 @@ textarea { min-height: 180px; resize: vertical; }
   --shadow-sm: 0 1px 2px rgba(20,20,20,.05);
   --ease: cubic-bezier(.2,.8,.2,1);
 }
-main { padding: 24px 0 64px; }
-@media (min-width: 720px) { main { padding-top: 36px; } }
+main.wrap { padding-top: 28px; padding-bottom: 64px; }
+@media (min-width: 720px) { main.wrap { padding-top: 44px; } }
+.flow { margin-bottom: 12px; }
 .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(8px); }
 .card { border-color: transparent; box-shadow: var(--shadow); padding: 24px; }
 @media (max-width: 480px) { .card { padding: 18px; } }
@@ -490,7 +491,7 @@ input[type="text"], input[type="email"], textarea { border-radius: 12px; min-hei
 .unit-input span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; font-weight: 500; pointer-events: none; }
 .selected-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--g-kobalt-tint); border: 1.5px solid var(--g-kobalt); animation: pop .25s var(--ease); }
 .selected-row > span:nth-child(2) { flex: 1; }
-.selected-row .tick { position: static; transform: none; }
+.selected-row .tick, .selected-row .tick.on { position: relative; top: auto; right: auto; transform: none; flex: none; align-self: center; }
 .breed-list { max-height: 300px; }
 
 .q-nav { border-top: 0; padding-top: 4px; margin-top: 22px; }
@@ -545,3 +546,9 @@ input[type="text"], input[type="email"], textarea { border-radius: 12px; min-hei
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(.85); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); } }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main.wrap { flex: 1 0 auto; width: 100%; }
+.site-footer { flex-shrink: 0; }
+.reveal { margin-top: 18px; }
+.reveal .field-title { margin-top: 0; }
+.gate-badge { margin-bottom: 6px; }

@@ -100,7 +100,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
     if (step === 3 && !(toNum(value.kg) > 0)) return setError('Zadaj hmotnosť psa.');
     if (step === 3 && !(toNum(value.years || '0') > 0 || toNum(value.months || '0') > 0)) return setError('Doplň vek: aspoň roky alebo mesiace.');
     if (step === 6 && !allergy) return setError('Vyber jednu z možností.');
-    if (step === 6 && allergy === 'ano' && value.allergies.length === 0) return setError('Označ aspoň jednu surovinu, ktorá mu nesedí.');
+    if (step === 6 && allergy === 'ano' && value.allergies.length === 0) return setError(`Označ aspoň jednu surovinu, ktorá ${female ? 'jej' : 'mu'} nesedí.`);
     if (step === 7 && value.focus.length === 0) return setError('Vyber aspoň jednu možnosť. Ak nič nerieši, daj „Nič konkrétne“.');
     if (step < STEPS) go(step + 1);
     else onDone();
@@ -255,7 +255,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
 
         {step === 6 && (
           <>
-            {head(`Má ${female ? 'fenka' : 'pes'} potravinovú alergiu?`, 'Ak áno, vo výsledku ťa upozorníme na suroviny, ktoré mu nesedia.')}
+            {head(`Má ${female ? 'fenka' : 'pes'} potravinovú alergiu?`, `Ak áno, vo výsledku ťa upozorníme na suroviny, ktoré ${female ? 'jej' : 'mu'} nesedia.`)}
             <Choice<AllergyStatus> name="allergy" labelledBy="q-6" value={allergy} onChange={pickAllergy} options={[
               { id: 'nie', label: 'Nemá' },
               { id: 'neviem', label: 'Neviem', sub: 'žiadnu sme nepozorovali' },
@@ -263,7 +263,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
             ]} />
             {allergy === 'ano' && (
               <div className="reveal">
-                <p className="field-title" id="t-alg">Čo mu nesedí?</p>
+                <p className="field-title" id="t-alg">Čo {female ? 'jej' : 'mu'} nesedí?</p>
                 <Multi labelledBy="t-alg" options={ALLERGY_OPTIONS} selected={value.allergies} onToggle={toggleAllergy} />
               </div>
             )}

@@ -24,6 +24,8 @@ export async function POST(req: Request) {
   if (!analysisId) return jsonError('Chýba analýza.');
   if (name.length < 2) return jsonError('Zadaj svoje meno.');
   if (!EMAIL_RX.test(email) || email.length > 320) return jsonError('Zadaj platný e-mail.');
+  // Súhlas s marketingom je podmienkou bezplatného rozboru (rozhodnutie prevádzkovateľa, 16. 12. 2026).
+  if (!consent) return jsonError('Na zobrazenie výsledku potrebujeme tvoj súhlas so zasielaním noviniek.');
   if (!(await verifyTurnstile(body.turnstileToken as string | undefined, req))) {
     return jsonError('Overenie proti spamu zlyhalo. Obnov stránku a skús to znova.', 403);
   }

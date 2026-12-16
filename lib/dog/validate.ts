@@ -14,7 +14,7 @@ export const FOCUS_OPTIONS: { id: string; label: string }[] = [
   { id: 'svaly', label: 'Svaly' },
   { id: 'zapach', label: 'Zápach' },
   { id: 'imunita', label: 'Imunita' },
-  { id: 'alergia', label: 'Nesedí mu každé mäso' },
+  { id: 'alergia', label: 'Nesedí každé mäso' },
   { id: 'pankreas', label: 'Problémy s pankreasom' },
   { id: 'nic', label: 'Nič konkrétne' },
 ];
