@@ -8,7 +8,7 @@ export const VET_TEXT =
   'Toto krmivo je veterinárna diéta. Je určené psom s konkrétnym ochorením a podáva sa na odporúčanie veterinára. ' +
   'Platia preň iné štandardy a pes, ktorý ho potrebuje, má iné potreby ako zdravý pes. Preto ho nehodnotíme ' +
   'skóre ani vhodnosťou a neporovnávame ho s bežnými krmivami. Či je pre tvojho psa vhodné, posúdi veterinár.';
-export const VET_ITEMS_NOTE = 'Zložky ukazujeme bez hodnotenia, len s vysvetlením, čo jednotlivé zložky sú.';
+export const VET_ITEMS_NOTE = 'Zložky ukazujeme len v poradí z etikety, bez farieb a bez hodnotenia.';
 
 /** Stĺpec products.veterinarna_dieta; kým nie je v databáze, dotazy fungujú aj bez neho. */
 export const VET_COLUMN = 'veterinarna_dieta';

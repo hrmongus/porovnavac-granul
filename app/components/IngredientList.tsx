@@ -17,6 +17,22 @@ export default function IngredientList({ items, neutral = false }: { items: Anal
     return n;
   });
 
+  // Veterinárna diéta: len zložky v poradí z etikety, bez farieb a bez vysvetlení (tie obsahujú hodnotenie).
+  if (neutral) {
+    return (
+      <ol className="ing-list ing-plain" aria-label="Zložky v poradí z etikety">
+        {items.map((it) => (
+          <li key={it.position} className="ing">
+            <span className="ing-main">
+              <span className="raw"><span className="pos">{it.position}.</span>{it.raw}</span>
+              {it.name && norm(it.name) !== norm(it.raw) && <span className="name">{it.name}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+
   return (
     <div className="stack">
       <button type="button" className="btn secondary toggle-all" aria-pressed={allOpen}

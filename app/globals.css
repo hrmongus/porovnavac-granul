@@ -650,3 +650,5 @@ textarea.p-msg { min-height: 90px; }
 .vet-warn p { margin: 0 0 8px; }
 .vet-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; font-size: 15px; }
 .vet-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+.ing-plain .ing { padding: 12px 16px; }
+.ing-plain .ing-main { display: flex; flex-direction: column; gap: 2px; }
