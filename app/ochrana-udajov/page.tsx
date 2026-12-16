@@ -50,16 +50,22 @@ export default function PrivacyPage() {
           prevádzkovateľ ({OPERATOR.name}). Vďaka tomu sa ti po kliknutí na odporúčanie otvorí rovno výsledok a nemusíš otázky
           vypĺňať znova.
         </li>
+        <li>
+          <strong>Kontaktný formulár pre predajcov a výrobcov</strong> (meno, firma, e-mail, prípadne telefón a správa).
+          Použijeme ho len na odpoveď a dohodu o spolupráci. Právny základ: vybavenie tvojej požiadavky. Správa nám príde
+          e-mailom cez službu Resend a do databázy sa neukladá.
+        </li>
       </ul>
 
       <h2>Ako dlho údaje uchovávame</h2>
       <p>
         E-mail uchovávame do odvolania súhlasu, najviac 3 roky od tvojej poslednej aktivity. Analýzy bez osobných údajov
-        uchovávame, kým je porovnávač v prevádzke.
+        uchovávame, kým je porovnávač v prevádzke. Správy z formulára pre predajcov a výrobcov uchovávame počas
+        komunikácie a najviac 3 roky od posledného kontaktu.
       </p>
 
       <h2>Kde sú údaje uložené</h2>
-      <p>Databáza beží v službe Supabase, web v službe Netlify. Údaje nepredávame ani neposkytujeme výrobcom krmív.</p>
+      <p>Databáza beží v službe Supabase, web v službe Vercel. Údaje nepredávame ani neposkytujeme výrobcom krmív.</p>
 
       <h2>Tvoje práva</h2>
       <p>

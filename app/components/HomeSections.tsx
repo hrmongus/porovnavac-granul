@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { loadReferenceData } from '@/lib/data';
+import PartnerSection from './PartnerSection';
 
 const nf = new Intl.NumberFormat('sk-SK');
 
@@ -161,6 +162,8 @@ export default async function HomeSections() {
           ))}
         </ul>
       </section>
+
+      <PartnerSection />
     </div>
   );
 }

@@ -624,3 +624,20 @@ body > main.wrap { flex: 1 0 auto; width: 100%; }
 .h-doc-open { color: var(--g-kobalt); font-weight: 600; margin-top: 2px; }
 .h-doc:hover .h-doc-open { text-decoration: underline; }
 @media (max-width: 600px) { .h-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+/* Predajcovia a výrobcovia: sekcia a okno s formulárom */
+.h-partner { background: var(--g-kobalt-tint); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+.h-partner .h-p { margin-bottom: 16px; }
+.p-dlg { border: 0; padding: 0; border-radius: 14px; width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.p-dlg::backdrop { background: rgba(20,20,20,.45); }
+.p-box { position: relative; padding: 24px; }
+.p-box h3 { font-size: 20px; margin: 0; padding-right: 32px; }
+.p-x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 8px; background: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted-2); }
+.p-x:hover { background: var(--border); }
+.p-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.p-roles label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border: 1px solid var(--border-2); border-radius: var(--r); font-weight: 500; font-size: 14px; cursor: pointer; }
+.p-roles label.on { border-color: var(--g-kobalt); background: var(--g-kobalt-tint); color: var(--g-kobalt); font-weight: 600; }
+.p-roles input { accent-color: var(--g-kobalt); margin: 0; }
+textarea.p-msg { min-height: 90px; }
+.p-box .btn { width: 100%; }
+@media (max-width: 480px) { .p-box { padding: 20px 18px; } }
