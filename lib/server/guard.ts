@@ -3,8 +3,8 @@ import { createHash } from 'crypto';
 import { adminClient, hasAdmin } from './admin';
 
 /**
- * IP návštevníka. Na granula.sk/porovnavac ide požiadavka cez Vercel (rewrite), takže x-nf-client-connection-ip
- * je adresa Vercelu a všetci návštevníci by zdieľali jeden limit. Pôvodnú IP nesie prvá položka x-forwarded-for.
+ * IP návštevníka. Porovnávač beží na Verceli (samostatná doména); pôvodnú IP nesie prvá položka x-forwarded-for.
+ * Na Netlify by pri požiadavke cez proxy x-nf-client-connection-ip niesla adresu proxy, preto ju nepoužívame.
  */
 function clientIp(req: Request): string {
   return (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim()

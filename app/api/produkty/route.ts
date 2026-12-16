@@ -13,7 +13,7 @@ export async function GET(req: Request) {
       'Cache-Control': 'public, max-age=300',
       // CDN Netlify drží zoznam 10 min a počas obnovy vracia predchádzajúci – zoznam je hneď k dispozícii
       'Netlify-CDN-Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400',
-      // to isté pre CDN Vercelu (porovnávač na Verceli, granula.sk/porovnavac)
+      // to isté pre CDN Vercelu (porovnávač na Verceli, samostatná doména)
       'Vercel-CDN-Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400',
     },
   });
