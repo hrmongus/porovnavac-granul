@@ -106,8 +106,9 @@ function fromDb(ing: DbIngredient): Classified {
 }
 
 export function verdictOf(score: number): string {
-  return score >= 90 ? 'Výborné zloženie' : score >= 70 ? 'Kvalitné zloženie'
-    : score >= 50 ? 'Slabšia kvalita zloženia' : 'Nekvalitné zloženie';
+  // Pásmo opisuje skóre, nie produkt (právny rozbor 16. 12. 2026: žiadne hodnotiace prívlastky pri menovaných značkách).
+  return score >= 90 ? 'Vysoké skóre zloženia' : score >= 70 ? 'Dobré skóre zloženia'
+    : score >= 50 ? 'Stredné skóre zloženia' : 'Nízke skóre zloženia';
 }
 
 /**

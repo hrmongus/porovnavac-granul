@@ -10,7 +10,7 @@ Rovnaké pravidlá platia pre všetky krmivá vrátane Granuly.
 | 🟢 zelená | 90–100 | Kvalitná surovina so známym pôvodom |
 | 🟡 žltá | 70–89 | Dobrá surovina s výhradou |
 | 🟠 oranžová | 50–69 | Slabšia surovina alebo chýba pôvod |
-| 🔴 červená | 0–49 | Nekvalitná alebo neoveriteľná surovina, umelá prísada |
+| 🔴 červená | 0–49 | Neuvedený pôvod, umelá prísada alebo spracovaná náhrada mäsa (múčka, strukoviny) |
 | ⚪ šedá | – | Zložku zatiaľ nepoznáme; nehodnotí sa a doplníme ju |
 
 **Farba hodnotí len kvalitu a pôvod suroviny** (z akého zvieraťa, rastliny či druhu hmyzu pochádza). Množstvo sa započíta až v celkovom skóre krmiva (kapitola 2).
@@ -32,7 +32,7 @@ Hlavné princípy:
 
 Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data/zlozky_hodnotenie_v1.csv`).
 
-**Stopové množstvo.** Zložka uvedená pod 0,5 %, alebo bez percenta až za prvým minerálom či vitamínom, je v krmive len v stopovom množstve. Ak je dobrá, do skóre sa nezapočíta (pri zložke sa zobrazí „stopové množstvo – na skóre nemá vplyv“). Červená zložka sa započíta vždy – zlá surovina do krmiva nepatrí ani v malom množstve.
+**Stopové množstvo.** Zložka uvedená pod 0,5 %, alebo bez percenta až za prvým minerálom či vitamínom, je v krmive len v stopovom množstve. Ak je dobrá, do skóre sa nezapočíta (pri zložke sa zobrazí „stopové množstvo – na skóre nemá vplyv“). Červená zložka sa započíta vždy, aj v malom množstve.
 
 ## 2. Skóre produktu (0–100) – štyri ukazovatele
 
@@ -54,22 +54,23 @@ Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data
 - **Doplnkové látky** (vitamíny, minerály, stopové prvky) – sú zobrazené a vysvetlené.
 - **Šedé (neznáme) zložky.**
 
-| Skóre | Verdikt |
+| Skóre | Pásmo |
 |---|---|
-| 90–100 | Výborné zloženie |
-| 70–89 | Kvalitné zloženie |
-| 50–69 | Slabšia kvalita zloženia |
-| 0–49 | Nekvalitné zloženie |
+| 90–100 | Vysoké skóre zloženia |
+| 70–89 | Dobré skóre zloženia |
+| 50–69 | Stredné skóre zloženia |
+| 0–49 | Nízke skóre zloženia |
+
+Pásmo opisuje výsledok podľa tejto metodiky, nie kvalitu značky. Pri výsledku vždy uvádzame aj fakty zo zloženia, na ktorých skóre stojí.
 
 ## 3. Ako sa krmivo hodí pre konkrétneho psa (0–100)
 
 Samostatné skóre podľa odpovedí o psovi. Začína sa na 100 a odpočítava sa za nesúlad: alergén psa v zložení (strop 20), krmivo pre inú životnú fázu (−15 až −30) alebo veľkosť (−10), vysoký tuk pri pankrease (−30/−40) alebo nadváhe (−20), málo bielkovín či tuku pre športového psa (−10/−15), veľa tuku pri malom pohybe (−10), viac druhov mäsa (2 druhy −5, 3 a viac −15; tuky sa nerátajú) alebo pšenica/kukurica/sója v prvých piatich zložkách (−10) pri citlivom trávení alebo zameraní „nesedí mu každé mäso“ (samotná alergia sa sem nepočíta – pri nej sa kontroluje len alergén v zložení), chýbajúca kĺbová výživa pri veľkých plemenách a senioroch (−5).
 85–100 hodí sa výborne, 65–84 s výhradami, 40–64 skôr nie, 0–39 nehodí sa. Rovnaké pravidlá platia aj pre receptúry Granula. Odporúčame len receptúru Granula, ktorá sa psovi hodí na 100 %; ak taká nie je, ponúkame iba odkaz na konfigurátor. Nie je to veterinárna rada.
 
-## 4. Porovnanie s trhom
+## 4. Zdroj zloženia
 
-Výsledok sa porovná so skóre 1 792 granúl na slovenskom trhu (zber 2026-11): „lepšie ako X % granúl“.
-Žiadna značka sa pri tom nezobrazuje. Pri krmivách zo zoznamu uvádzame dátum a zdroj zloženia.
+Pri krmivách zo zoznamu uvádzame dátum a zdroj zloženia. Výrobca, ktorému zloženie nesedí s aktuálnym obalom, nám môže poslať správne cez formulár „Oprava zloženia“; po overení ho opravíme a skóre sa prepočíta.
 
 ## 5. Zmeny metodiky
 

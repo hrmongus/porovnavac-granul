@@ -1,6 +1,7 @@
 import 'server-only';
 import { chipText, sensitivityNote, type StoredResult } from '@/lib/result';
 import { colorOf } from '@/lib/scoring/rules';
+import { verdictText } from '@/lib/score-basis';
 import { signToken } from './tokens';
 
 // Farby podľa docs/DIZAJN.md (semafor hodnotenia)
@@ -46,9 +47,7 @@ export function buildResultEmail({ dogName, analysisId, leadId, consentGiven, re
 
   const scoreLine = result.score === null
     ? 'Skóre sa nedalo vypočítať – žiadnu zložku zatiaľ nepoznáme.'
-    : `${chip(colorOf(result.score), `${result.score}/100`)}&nbsp; ${esc(result.verdict ?? '')}`;
-  const market = result.percentile === null ? ''
-    : `<p>Porovnanie s trhom: lepšie ako <strong>${result.percentile} %</strong> z ${result.market_count} granúl na slovenskom trhu (zber 2026-11).</p>`;
+    : `${chip(colorOf(result.score), `${result.score}/100`)}&nbsp; ${esc(verdictText(result.score) ?? '')} <span style="color:#3d3d3d;font-size:13px">(podľa našej metodiky)</span>`;
   const caps = result.caps.length ? `<p style="color:#555">Uplatnené obmedzenia: ${result.caps.map(esc).join('; ')}.</p>` : '';
   // Analyzér 2.0: ako sedí psovi, dávka, hlavné zistenia, ukazovatele
   const fit = result.fit && typeof result.fit.score === 'number' ? `<div style="border:1.6px solid #000;background:#fff;padding:12px 14px;margin:14px 0">
@@ -100,7 +99,7 @@ export function buildResultEmail({ dogName, analysisId, leadId, consentGiven, re
     <div style="background:#FFF7EE;border:1.6px solid #000;padding:20px">
     <h1 style="font-size:24px;font-weight:900;text-transform:uppercase;line-height:1.05;margin:0 0 8px">Rozbor zloženia${dogName ? ` pre <span style="color:#0047BB">${esc(dogName)}</span>` : ''}</h1>
     <p style="font-size:22px;font-weight:900;text-transform:uppercase;margin:14px 0">${scoreLine}</p>
-    ${market}${fit}${finds}${inds}${caps}
+    ${fit}${finds}${inds}${caps}
     <p style="margin:18px 0"><a href="${link}" style="display:inline-block;background:#0047BB;color:#F4EBE2;border:1.6px solid #0047BB;padding:12px 20px;font-weight:900;text-transform:uppercase;text-decoration:none">Otvoriť rozbor →</a></p>
     <table style="width:100%;border-collapse:collapse;font-size:14px;border-top:1.6px solid #000">${rows}</table>
     <p style="font-size:13px;color:#3d3d3d;margin-top:16px">Hodnotíme iba text zloženia podľa verejnej <a style="color:#0047BB" href="${appUrl()}/metodika">metodiky</a> (verzia ${esc(result.methodology_version)}). Farba je vždy doplnená textom a číslom.</p>
@@ -111,8 +110,7 @@ export function buildResultEmail({ dogName, analysisId, leadId, consentGiven, re
 
   const text = [
     `Rozbor zloženia${dogName ? ` pre ${dogName}` : ''}`,
-    result.score === null ? 'Skóre sa nedalo vypočítať.' : `${result.verdict} ${result.score}/100`,
-    result.percentile === null ? '' : `Lepšie ako ${result.percentile} % granúl na slovenskom trhu.`,
+    result.score === null ? 'Skóre sa nedalo vypočítať.' : `${verdictText(result.score)} ${result.score}/100 (podľa našej metodiky)`,
     result.fit ? `${result.fit.title}: ${result.fit.reasons.map((x) => x.text).join(' ')}` : '',
     result.dose ? `Odporúčaná dávka: cca ${result.dose.grams} g denne (odhad).` : '',
     ...(result.findings ? [...result.findings.good.map((t) => `+ ${t}`), ...result.findings.bad.map((t) => `- ${t}`)] : []),

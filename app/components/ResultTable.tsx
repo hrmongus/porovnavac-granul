@@ -4,6 +4,8 @@ import ClickableIngredients from './IngredientList';
 import ProductImage from './ProductImage';
 import { COLOR_LEGEND, COLOR_NAME, type StoredResult } from '@/lib/result';
 import { colorOf } from '@/lib/scoring/rules';
+import { scoreBasis, verdictText } from '@/lib/score-basis';
+import HowWeScore from './HowWeScore';
 
 
 export function ScoreBox({ r }: { r: StoredResult }) {
@@ -22,14 +24,16 @@ export function ScoreBox({ r }: { r: StoredResult }) {
         {r.score}<small>zo 100 · {COLOR_NAME[color]}</small>
       </div>
       <div>
-        <p className="verdict">{r.score}/100 · {r.verdict}</p>
-        {r.percentile !== null && <p>Lepšie ako {r.percentile} % granúl na slovenskom trhu.</p>}
+        <p className="verdict">{r.score}/100 · {verdictText(r.score)}</p>
+        <p className="hint">Skóre podľa našej metodiky.</p>
+        <ul className="basis">{scoreBasis(r).map((t, i) => <li key={i}>{t}</li>)}</ul>
         {r.product && (
           <div className="product-line">
             <ProductImage url={r.product.image_url} brand={r.product.brand} size={120} />
             <p><strong>{r.product.brand}</strong> {nameWithoutBrand(r.product.brand, r.product.name)}</p>
           </div>
         )}
+        <HowWeScore />
       </div>
     </div>
   );

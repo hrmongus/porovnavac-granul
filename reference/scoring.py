@@ -112,8 +112,8 @@ def carbs_estimate(analytical):
 
 
 def verdict_of(score):
-    return ('Výborné zloženie' if score >= 90 else 'Kvalitné zloženie' if score >= 70
-            else 'Slabšia kvalita zloženia' if score >= 50 else 'Nekvalitné zloženie')
+    return ('Vysoké skóre zloženia' if score >= 90 else 'Dobré skóre zloženia' if score >= 70
+            else 'Stredné skóre zloženia' if score >= 50 else 'Nízke skóre zloženia')
 
 
 def analyze(composition):

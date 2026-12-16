@@ -44,9 +44,14 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       <IngredientList r={r} />
       <p className="hint">
         Analýza z {date} · metodika verzia {r.methodology_version}
-        {r.product && <> · zloženie podľa etikety, zdroj: {r.product.source ?? 'neuvedený'}</>} ·{' '}
+        {r.product && <> · zloženie podľa etikety{r.product.composition_date && <> k {new Date(r.product.composition_date).toLocaleDateString('sk-SK')}</>}, zdroj: {r.product.source ?? 'neuvedený'}</>} ·{' '}
         <Link href={`/nahlasit-chybu?analyza=${data.id}`}>Nahlásiť chybu</Link> · <Link href="/">Vyhodnotiť ďalšie granule</Link>
       </p>
+      {r.product && (
+        <p className="hint">
+          Ste výrobca a zloženie nesedí? <Link href={`/nahlasit-chybu?analyza=${data.id}&vyrobca=1`}>Pošlite nám správne zloženie</Link>.
+        </p>
+      )}
       <GranulaBlock r={r} dogName={dogName} female={female} orderUrl={configuratorUrl(quizId)} />
       <GranulaFooter r={r} dogName={dogName} url={configuratorUrl(quizId, 'paticka')} />
     </div>

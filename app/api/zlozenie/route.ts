@@ -11,8 +11,8 @@ const CACHE = {
   'Netlify-CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
 };
 
-type Row = { id: number; name: string; composition_raw: string | null; image_url: string | null; brands: { name: string } | null };
-const SELECT = 'id, name, composition_raw, image_url, brands!inner(name, is_granula)';
+type Row = { id: number; name: string; composition_raw: string | null; composition_date: string | null; source_url: string | null; image_url: string | null; brands: { name: string } | null };
+const SELECT = 'id, name, composition_raw, composition_date, source_url, image_url, brands!inner(name, is_granula)';
 
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
@@ -20,6 +20,7 @@ export async function GET(req: Request) {
   const sb = publicClient();
   const toView = (p: Row) => compositionView({
     id: p.id, brand: p.brands?.name ?? '', name: p.name, image_url: p.image_url, composition_raw: p.composition_raw ?? '',
+    composition_date: p.composition_date, source_url: p.source_url,
   }, ref.aliases);
 
   if (params.has('granula')) {
@@ -31,7 +32,7 @@ export async function GET(req: Request) {
 
   const id = Number(params.get('id'));
   if (!Number.isInteger(id) || id <= 0) return jsonError('Chýba id krmiva.');
-  const { data } = await sb.from('products').select('id, name, composition_raw, image_url, brands(name)').eq('id', id).maybeSingle();
+  const { data } = await sb.from('products').select('id, name, composition_raw, composition_date, source_url, image_url, brands(name)').eq('id', id).maybeSingle();
   if (!data || !data.composition_raw) return jsonError('Krmivo sa nenašlo.', 404);
   return Response.json(toView(data as unknown as Row), { headers: CACHE });
 }

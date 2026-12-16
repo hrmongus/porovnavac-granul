@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import Turnstile, { turnstileEnabled } from './Turnstile';
 import { api } from '@/lib/base-path';
 
-export default function ReportForm({ analysisId }: { analysisId: string | null }) {
+export default function ReportForm({ analysisId, productId = null, manufacturer = false }: { analysisId: string | null; productId?: number | null; manufacturer?: boolean }) {
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
@@ -20,7 +20,7 @@ export default function ReportForm({ analysisId }: { analysisId: string | null }
       const r = await fetch(api('/api/nahlasit'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, email, analysisId, turnstileToken: token }),
+        body: JSON.stringify({ message, email, analysisId, productId, manufacturer, turnstileToken: token }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? 'Odoslanie sa nepodarilo.');
@@ -38,13 +38,13 @@ export default function ReportForm({ analysisId }: { analysisId: string | null }
     <form className="card stack" onSubmit={submit}>
       {analysisId && <p className="hint">Hlásenie sa týka analýzy {analysisId}.</p>}
       <div>
-        <label htmlFor="msg">Čo je nesprávne?</label>
+        <label htmlFor="msg">{manufacturer ? 'Správne zloženie alebo odkaz naň' : 'Čo je nesprávne?'}</label>
         <textarea id="msg" required minLength={5} maxLength={1900} value={message} onChange={(e) => setMessage(e.target.value)}
-          placeholder="Napr. zložka „sušená repná dužina“ je hodnotená zle, pretože…" />
+          placeholder={manufacturer ? 'Značka a názov krmiva, správne zloženie z obalu alebo odkaz na stránku výrobcu' : 'Napr. zložka „sušená repná dužina“ je hodnotená zle, pretože…'} />
       </div>
       <div>
-        <label htmlFor="rep-email">E-mail pre odpoveď <span className="hint">(nepovinné)</span></label>
-        <input id="rep-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <label htmlFor="rep-email">E-mail pre odpoveď {!manufacturer && <span className="hint">(nepovinné)</span>}</label>
+        <input id="rep-email" type="email" required={manufacturer} value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <Turnstile onToken={onToken} />
       {error && <p className="error" role="alert">{error}</p>}

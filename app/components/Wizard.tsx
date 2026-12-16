@@ -78,7 +78,7 @@ export default function Wizard() {
           <h3>Vyhodnocujeme…</h3>
           <ul className="steps">
             <li className={line >= 1 ? 'done' : ''}>{created ? `Čítame ${created.itemCount} ${created.itemCount === 1 ? 'zložku' : created.itemCount < 5 ? 'zložky' : 'zložiek'}…` : 'Čítame zloženie…'}</li>
-            <li className={line >= 2 ? 'done' : ''}>{created ? `Porovnávame s ${created.marketCount.toLocaleString('sk-SK')} granulami…` : 'Porovnávame s trhom…'}</li>
+            <li className={line >= 2 ? 'done' : ''}>Počítame skóre podľa metodiky…</li>
             {(!created || created.hasDose) && <li className={line >= 3 ? 'done' : ''}>Počítame dávku pre psa {dog.dogname}…</li>}
           </ul>
         </div>

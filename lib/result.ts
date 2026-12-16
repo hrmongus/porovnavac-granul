@@ -31,10 +31,10 @@ export function chipText(color: Color, score: number | null): string {
 }
 
 export const COLOR_LEGEND: { color: Color; range: string; text: string }[] = [
-  { color: 'zelena', range: '90–100', text: 'Čistá, konkrétne pomenovaná a výživovo hodnotná zložka' },
-  { color: 'zlta', range: '70–89', text: 'Stále kvalitná zložka' },
-  { color: 'oranzova', range: '50–69', text: 'Pri tejto zložke je dobré spozornieť (lacné plnivo, frakcia, škrob…)' },
-  { color: 'cervena', range: '0–49', text: 'Nejasný pôvod, umelá prísada alebo zložka, ktorá v kvalitnom krmive nemá čo hľadať' },
+  { color: 'zelena', range: '90–100', text: 'Konkrétne pomenovaná surovina so známym pôvodom' },
+  { color: 'zlta', range: '70–89', text: 'Dobrá surovina s výhradou (napr. kuracie, obilnina)' },
+  { color: 'oranzova', range: '50–69', text: 'Lacnejšie plnivo, frakcia alebo škrob, alebo chýba pôvod' },
+  { color: 'cervena', range: '0–49', text: 'Neuvedený pôvod, umelá prísada alebo spracovaná náhrada mäsa (múčka, strukoviny)' },
   { color: 'seda', range: '–', text: 'Zložku zatiaľ nepoznáme; nehodnotí sa a doplníme ju' },
 ];
 
@@ -43,3 +43,4 @@ export function sensitivityNote(s: string | null, explanation?: string | null): 
   if (s === 'kuracie') return 'Patrí medzi častejšie alergény.';
   return null;
 }
+
