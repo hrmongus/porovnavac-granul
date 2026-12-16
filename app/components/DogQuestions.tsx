@@ -4,11 +4,32 @@ import { BREEDS, type Activity, type Body, type DogAnswers } from '@/lib/dog/eng
 import { ALLERGY_OPTIONS, FOCUS_OPTIONS } from '@/lib/dog/validate';
 import { IconArrowLeft, IconArrowRight, IconCheck, IconSearch } from './Icons';
 
-/** Prázdne odpovede v tvare konfigurátora na granula.sk. Meno psa sa nepýtame. */
-export const EMPTY_DOG: DogAnswers = {
-  dogname: '', sex: 'pes', breed: '', breedSet: false, kg: '', years: '', months: '', weeks: '',
-  activity: 'mesto', neutered: 'nie', pregnant: '', body: 'akurat', focus: [], allergies: [],
+/** Rozpracované odpovede: '' = ešte nezodpovedané (nič nie je predvolené). */
+export type DogDraft = Omit<DogAnswers, 'sex' | 'activity' | 'neutered' | 'pregnant' | 'body'> & {
+  sex: DogAnswers['sex'] | '';
+  activity: Activity | '';
+  neutered: DogAnswers['neutered'] | '';
+  pregnant: '' | 'nie' | 'early' | 'late';
+  body: Body | '';
 };
+
+/** Prázdne odpovede v tvare konfigurátora na granula.sk. Meno psa sa nepýtame. */
+export const EMPTY_DOG: DogDraft = {
+  dogname: '', sex: '', breed: '', breedSet: false, kg: '', years: '', months: '', weeks: '',
+  activity: '', neutered: '', pregnant: '', body: '', focus: [], allergies: [],
+};
+
+/** Hotové odpovede v tvare konfigurátora (volať až po prejdení všetkých otázok). */
+export function toAnswers(d: DogDraft): DogAnswers {
+  return {
+    ...d,
+    sex: d.sex || 'pes',
+    activity: d.activity || 'mesto',
+    neutered: d.neutered || 'nie',
+    pregnant: d.pregnant === 'early' || d.pregnant === 'late' ? d.pregnant : '',
+    body: d.body || 'akurat',
+  };
+}
 
 const fold = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const toNum = (s: string) => parseFloat(s.replace(',', '.'));
@@ -58,7 +79,7 @@ type AllergyStatus = 'nie' | 'neviem' | 'ano';
 
 /** Otázky o psovi po jednej obrazovke – hodnoty rovnaké ako v konfigurátore na granula.sk. */
 export default function DogQuestions({ value, onChange, onDone, onBack }: {
-  value: DogAnswers; onChange: (d: DogAnswers) => void; onDone: () => void; onBack: () => void;
+  value: DogDraft; onChange: (d: DogDraft) => void; onDone: () => void; onBack: () => void;
 }) {
   const [step, setStep] = useState(1);
   const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
@@ -67,8 +88,9 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
   const [error, setError] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const set = (p: Partial<DogAnswers>) => { setError(null); onChange({ ...value, ...p }); };
+  const set = (p: Partial<DogDraft>) => { setError(null); onChange({ ...value, ...p }); };
   const female = value.sex === 'fenka';
+  const canBePregnant = female && value.neutered === 'nie';
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   // po prechode na ďalšiu otázku presunie fokus na nadpis (čítačky obrazovky, klávesnica)
@@ -99,6 +121,9 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
     setError(null);
     if (step === 3 && !(toNum(value.kg) > 0)) return setError('Zadaj hmotnosť psa.');
     if (step === 3 && !(toNum(value.years || '0') > 0 || toNum(value.months || '0') > 0)) return setError('Doplň vek: aspoň roky alebo mesiace.');
+    if (step === 5 && !value.neutered) return setError(`Vyber, či je ${female ? 'kastrovaná alebo sterilizovaná' : 'kastrovaný'}.`);
+    if (step === 5 && canBePregnant && !value.pregnant) return setError('Vyber, či je gravidná.');
+    if (step === 5 && !value.body) return setError('Vyber postavu.');
     if (step === 6 && !allergy) return setError('Vyber jednu z možností.');
     if (step === 6 && allergy === 'ano' && value.allergies.length === 0) return setError(`Označ aspoň jednu surovinu, ktorá ${female ? 'jej' : 'mu'} nesedí.`);
     if (step === 7 && value.focus.length === 0) return setError('Vyber aspoň jednu možnosť. Ak nič nerieši, daj „Nič konkrétne“.');
@@ -117,7 +142,6 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
     setAllergy(s);
     if (s !== 'ano') { set({ allergies: [] }); goSoon(7); } else setError(null);
   };
-  const canBePregnant = female && value.neutered === 'nie';
   const selectedBreed = BREEDS.find((b) => b.id === value.breed);
 
   const head = (title: string, lead: string) => (
@@ -143,7 +167,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
         {step === 1 && (
           <>
             {head('Je to pes, alebo fenka?', 'Podľa toho sa ďalej pýtame na kastráciu a graviditu.')}
-            <Choice name="sex" labelledBy="q-1" layout="tiles" value={value.sex}
+            <Choice name="sex" labelledBy="q-1" layout="tiles" value={value.sex || null}
               onChange={(sex) => { set({ sex, pregnant: sex === 'pes' ? '' : value.pregnant }); goSoon(2); }}
               options={[{ id: 'pes', label: 'Pes' }, { id: 'fenka', label: 'Fenka' }]} />
           </>
@@ -171,7 +195,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
                 <button type="button" className="linklike" onClick={() => { setBreedQ(''); set({ breed: '', breedSet: false }); setBreedOpen(true); }}>Zmeniť</button>
               </div>
             )}
-            {(breedOpen || !selectedBreed) && (
+            {breedOpen && (
               <ul id="breed-list" className="hits breed-list" role="listbox" aria-label="Plemená">
                 {breedHits.map((b) => (
                   <li key={b.id} role="option" aria-selected={b.id === value.breed}>
@@ -221,7 +245,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
         {step === 4 && (
           <>
             {head('Ako vyzerá bežný deň?', 'Na gauči potrebuje inú dávku než pri behu v lese.')}
-            <Choice<Activity> name="activity" labelledBy="q-4" value={value.activity} onChange={(activity) => { set({ activity }); goSoon(5); }} options={[
+            <Choice<Activity> name="activity" labelledBy="q-4" value={value.activity || null} onChange={(activity) => { set({ activity }); goSoon(5); }} options={[
               { id: 'doma', label: 'Neaktívny', sub: 'menej ako 30 min pohybu denne', level: 1 },
               { id: 'mesto', label: 'Mierne aktívny', sub: '30 min až 1 hod pohybu denne', level: 2 },
               { id: 'sport', label: 'Aktívny', sub: '1 až 2 hod pohybu denne', level: 3 },
@@ -234,18 +258,18 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
           <>
             {head('Ešte dve veci.', 'Obe menia, koľko energie denne spáli.')}
             <p className="field-title" id="t-neut">Je {female ? 'kastrovaná alebo sterilizovaná' : 'kastrovaný'}?</p>
-            <Choice name="neutered" labelledBy="t-neut" layout="tiles" value={value.neutered} onChange={(neutered) => set({ neutered, pregnant: neutered === 'ano' ? '' : value.pregnant })}
+            <Choice name="neutered" labelledBy="t-neut" layout="tiles" value={value.neutered || null} onChange={(neutered) => set({ neutered, pregnant: neutered === 'ano' ? '' : value.pregnant })}
               options={[{ id: 'ano', label: 'Áno' }, { id: 'nie', label: 'Nie' }]} />
             {canBePregnant && (
               <>
                 <p className="field-title" id="t-preg">Je gravidná?</p>
-                <Choice name="pregnant" labelledBy="t-preg" value={value.pregnant} onChange={(pregnant) => set({ pregnant })} options={[
-                  { id: '', label: 'Nie' }, { id: 'early', label: 'Áno, prvých 6 týždňov' }, { id: 'late', label: 'Áno, posledné 3 týždne' },
+                <Choice name="pregnant" labelledBy="t-preg" value={value.pregnant || null} onChange={(pregnant) => set({ pregnant })} options={[
+                  { id: 'nie', label: 'Nie' }, { id: 'early', label: 'Áno, prvých 6 týždňov' }, { id: 'late', label: 'Áno, posledné 3 týždne' },
                 ]} />
               </>
             )}
             <p className="field-title" id="t-body">Aká je postava?</p>
-            <Choice<Body> name="body" labelledBy="t-body" layout="tiles" value={value.body} onChange={(body) => set({ body })} options={[
+            <Choice<Body> name="body" labelledBy="t-body" layout="tiles" value={value.body || null} onChange={(body) => set({ body })} options={[
               { id: 'chudsi', label: 'Chudší', sub: 'rebrá vidno' },
               { id: 'akurat', label: 'Akurát', sub: 'rebrá nahmatáš' },
               { id: 'navyse', label: 'Kilo navyše', sub: 'rebrá ťažko nahmatáš' },

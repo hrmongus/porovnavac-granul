@@ -1,13 +1,12 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import SourcePicker, { type Source } from './SourcePicker';
-import DogQuestions, { EMPTY_DOG } from './DogQuestions';
+import DogQuestions, { EMPTY_DOG, toAnswers, type DogDraft } from './DogQuestions';
 import EmailGate from './EmailGate';
 import Turnstile from './Turnstile';
 import FlowSteps from './FlowSteps';
 import ProductImage from './ProductImage';
 import { IconCheck } from './Icons';
-import type { DogAnswers } from '@/lib/dog/engine';
 import { api } from '@/lib/base-path';
 
 type Step = 'vyber' | 'pes' | 'pocitam' | 'email';
@@ -25,7 +24,7 @@ function sourceName(s: Source | null): string {
 export default function Wizard({ intro, below }: { intro?: ReactNode; below?: ReactNode }) {
   const [step, setStep] = useState<Step>('vyber');
   const [source, setSource] = useState<Source | null>(null);
-  const [dog, setDog] = useState<DogAnswers>(EMPTY_DOG);
+  const [dog, setDog] = useState<DogDraft>(EMPTY_DOG);
   const [created, setCreated] = useState<Created | null>(null);
   const [line, setLine] = useState(0);
   const [pct, setPct] = useState(0);
@@ -56,7 +55,7 @@ export default function Wizard({ intro, below }: { intro?: ReactNode; below?: Re
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          dog,
+          dog: toAnswers(dog),
           turnstileToken: token,
           ...(source.kind === 'produkt' ? { productId: source.productId } : { text: source.text, inputType: source.fromPhoto ? 'foto' : 'text', productHint: source.hint }),
         }),
