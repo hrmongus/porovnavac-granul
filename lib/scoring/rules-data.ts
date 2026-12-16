@@ -544,23 +544,23 @@ export const RULES: RulesData = {
    "sensitivity": null
   },
   {
-   "rx": "bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov|repkovy|rapeseed|canola|kukuricn[yý] olej|svetlicov|safflower",
+   "rx": "bodliak|thistle oil|slnecnic|slunecnic|sunflower|repkov[aá] drvin|kukuricn[yý] olej|svetlicov|safflower",
    "key": "rastlinne-oleje-lacne",
-   "name": "Slnečnicový a repkový olej",
+   "name": "Slnečnicový a podobné oleje",
    "category": "tuk_olej",
    "classification": "pomenovana",
    "score": 58,
-   "explanation": "Najlacnejšie rastlinné oleje s prevahou omega-6 mastných kyselín. Pre psa výrazne menej hodnotné ako živočíšne tuky alebo ľanový a konopný olej.",
+   "explanation": "Lacné rastlinné oleje s veľkou prevahou omega-6 a takmer bez omega-3 mastných kyselín (slnečnicový, kukuričný, svetlicový). Pre psa výrazne menej hodnotné ako živočíšne tuky alebo ľanový a konopný olej.",
    "sensitivity": null
   },
   {
-   "rx": "brutnak|borage|kameli|koprovy olej|hubovy olej|triglycerid|\\bmct\\b|kokos|coconut|olivov|olive|pupalk|borak|chia|tekvicov[eé] semi|semienk",
+   "rx": "repkov[yý] olej|rapeseed oil|canola|brutnak|borage|kameli|koprovy olej|hubovy olej|triglycerid|\\bmct\\b|kokos|coconut|olivov|olive|pupalk|borak|chia|tekvicov[eé] semi|semienk",
    "key": "rastlinne-oleje-semena",
-   "name": "Ostatné rastlinné oleje a semená (olivový, kokosový, chia…)",
+   "name": "Ostatné rastlinné oleje a semená (repkový, olivový, kokosový…)",
    "category": "tuk_olej",
    "classification": "pomenovana",
    "score": 78,
-   "explanation": "Konkrétne pomenovaný rastlinný olej alebo semeno – zdroj energie a mastných kyselín. Hodnotnejší ako slnečnicový či repkový, menej ako ľan a konope.",
+   "explanation": "Konkrétne pomenovaný rastlinný olej alebo semeno – zdroj energie a mastných kyselín. Hodnotnejší ako slnečnicový, menej ako ľan a konope.",
    "sensitivity": null
   },
   {

@@ -11,3 +11,4 @@ Každá analýza ukladá, podľa ktorej verzie bola vypočítaná.
 - **1.0** – hodnotenie zložiek a vážený priemer podľa poradia.
 
 - **2.1, úprava textu 16. 12. 2026** – pásma skóre bez hodnotiacich prívlastkov, odstránené porovnanie s trhom, zdroj a dátum zloženia, oprava pre výrobcov, zdroje k sporným pravidlám. Výpočet skóre sa nemenil.
+- **2.1, úprava 16. 12. 2026** – repkový olej presunutý zo skupiny 58 (slnečnicový) do ostatných rastlinných olejov 78 (pomer omega-6 : omega-3 asi 2 : 1, slnečnicový asi 630 : 1). Číslo verzie sa nemenilo, lebo na verziu 2.2 by bolo treba nový riadok v DB pred nasadením kódu (cudzí kľúč v analyses). V DB treba spustiť supabase/data/oleje_repkovy_2026-12-16.sql.
