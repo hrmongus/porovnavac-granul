@@ -7,7 +7,7 @@ import { CONSENT_MARKETING_TEXT, RESULT_ONLY_TEXT } from '@/lib/consent';
 import { api } from '@/lib/base-path';
 
 /** Okno pred výsledkom: meno a e-mail sú povinné, súhlas s marketingom dobrovoľný a nezaškrtnutý. */
-export default function EmailGate({ analysisId, dogName }: { analysisId: string; dogName?: string }) {
+export default function EmailGate({ analysisId }: { analysisId: string }) {
   const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -38,9 +38,10 @@ export default function EmailGate({ analysisId, dogName }: { analysisId: string;
   }
 
   return (
-    <form className="card shadow stack" onSubmit={submit} aria-labelledby="gate-title">
-      <h3 id="gate-title">Výsledok {dogName ? <>pre psa <span className="hl">{dogName}</span> </> : ''}je hotový</h3>
-      <p>Napíš meno a e-mail. Výsledok sa ti hneď zobrazí a kópiu pošleme aj na e-mail.</p>
+    <form className="card stack" onSubmit={submit} aria-labelledby="gate-title">
+      <p className="eyebrow">Hotovo</p>
+      <h2 className="q-title" id="gate-title">Výsledok je pripravený</h2>
+      <p className="q-lead">Napíš meno a e-mail. Výsledok sa ti hneď zobrazí a kópiu pošleme aj na e-mail.</p>
       <div>
         <label htmlFor="gate-name">Tvoje meno</label>
         <input id="gate-name" type="text" required minLength={2} maxLength={120} autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -58,7 +59,7 @@ export default function EmailGate({ analysisId, dogName }: { analysisId: string;
       </p>
       <Turnstile onToken={onToken} />
       {error && <p className="error" role="alert">{error}</p>}
-      <button className="btn kobalt" type="submit" disabled={busy || (turnstileEnabled && !token)}>
+      <button className="btn" type="submit" disabled={busy || (turnstileEnabled && !token)}>
         {busy ? 'Odosielam…' : 'Zobraziť výsledok'}
       </button>
     </form>

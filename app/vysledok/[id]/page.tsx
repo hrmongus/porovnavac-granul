@@ -16,16 +16,15 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { data } = await adminClient().from('analyses').select('id, result, lead_id, dog, created_at, granula_quiz_id').eq('id', id).maybeSingle();
   if (!data) notFound();
-  const dog = data.dog as { dogname?: string; name?: string; sex?: string } | null;
-  const dogName = dog?.dogname || dog?.name || 'tvoj pes';
+  const dog = data.dog as { sex?: string } | null;
   const female = dog?.sex === 'fenka';
 
-  // Výsledok sa zobrazí až po zadaní mena a e-mailu.
+  // Výsledok sa zobrazí až po zadaní mena a e-mailu (meno človeka, nie psa).
   if (data.lead_id === null) {
     return (
       <div className="stack">
         <h1>Výsledok <span className="hl">je hotový</span></h1>
-        <EmailGate analysisId={data.id} dogName={dogName} />
+        <EmailGate analysisId={data.id} />
       </div>
     );
   }
@@ -38,7 +37,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
     <div className="stack">
       <h1>Výsledok <span className="hl">analýzy</span></h1>
       <ScoreBox r={r} />
-      <FitBox r={r} dogName={dogName} female={female} />
+      <FitBox r={r} female={female} />
       <Findings r={r} />
       <Indicators r={r} />
       <IngredientList r={r} />
@@ -52,8 +51,8 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           Ste výrobca a zloženie nesedí? <Link href={`/nahlasit-chybu?analyza=${data.id}&vyrobca=1`}>Pošlite nám správne zloženie</Link>.
         </p>
       )}
-      <GranulaBlock r={r} dogName={dogName} female={female} orderUrl={configuratorUrl(quizId)} />
-      <GranulaFooter r={r} dogName={dogName} url={configuratorUrl(quizId, 'paticka')} />
+      <GranulaBlock r={r} female={female} orderUrl={configuratorUrl(quizId)} />
+      <GranulaFooter r={r} url={configuratorUrl(quizId, 'paticka')} />
     </div>
   );
 }

@@ -107,7 +107,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
       {mode === 'hladat' && !picked && (
         <div className="stack">
           <div>
-            <label htmlFor="hladat">Značka alebo názov granúl</label>
+            <label htmlFor="hladat">Značka alebo názov krmiva</label>
             <input id="hladat" type="text" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Napr. Granula Jahňa s batátmi, Acana Adult…" />
           </div>
           {shownHits && shownHits.length > 0 && (
@@ -119,11 +119,13 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
               ))}
             </ul>
           )}
-          {shownHits && shownHits.length === 0 && <p className="hint">Nič sme nenašli.</p>}
-          {catalog === null && q.trim().length >= 2 && <p className="hint" role="status">Načítavam zoznam krmív…</p>}
+          {shownHits && shownHits.length === 0 && <p className="hint">Nič sme nenašli. Skús iný názov alebo len značku.</p>}
+          {catalog === null && q.trim().length >= 2 && (
+            <div className="skeleton" role="status" aria-label="Načítavam zoznam krmív"><span /><span /><span /></div>
+          )}
           <p className="hint">
-            Nenašli ste? <button type="button" className="linklike" onClick={() => notFound('foto')}>Odfoťte zloženie</button> alebo{' '}
-            <button type="button" className="linklike" onClick={() => notFound('text')}>ho vložte</button>.
+            Krmivo v zozname nie je? <button type="button" className="linklike" onClick={() => notFound('foto')}>Odfoť zloženie</button> alebo{' '}
+            <button type="button" className="linklike" onClick={() => notFound('text')}>ho vlož ako text</button>.
           </p>
         </div>
       )}

@@ -14,6 +14,9 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
 // alergie, ktoré konfigurátor nepozná (pšenica, kukurica, sója), sa neposielajú
 const CONFIGURATOR_ALLERGIES = new Set(ALLERGY_OPTIONS.map((a) => a.id).filter((id) => !['psenica', 'kukurica', 'soja'].includes(id)));
 
+/** Alergie pre konfigurátor; prázdny zoznam = „Nemá alergie“ (v porovnávači je odpoveď povinná). */
+const confAllergies = (list: string[]) => { const a = list.filter((x) => CONFIGURATOR_ALLERGIES.has(x)); return a.length ? a : ['ziadne']; };
+
 /** Odkaz na konfigurátor: s ?kviz=<id>, ak sa odpovede podarilo uložiť, inak len začiatok konfigurátora s UTM. */
 export function configuratorUrl(quizId: string | null | undefined, utmContent?: string): string {
   const utm: Record<string, string> = utmContent ? { ...UTM, utm_content: utmContent } : UTM;
@@ -26,7 +29,7 @@ export function quizAnswers(dog: DogAnswers, recipe?: { recipeId?: string; recip
   return {
     dogname: dog.dogname, sex: dog.sex, breed: dog.breed, breedSet: dog.breedSet, kg: dog.kg, years: dog.years,
     months: dog.months, weeks: dog.weeks, activity: dog.activity, neutered: dog.neutered, pregnant: dog.pregnant,
-    body: dog.body, focus: dog.focus, allergies: dog.allergies.filter((a) => CONFIGURATOR_ALLERGIES.has(a)),
+    body: dog.body, focus: dog.focus, allergies: confAllergies(dog.allergies),
     // receptúra z odporúčania (bod 9.1): recipe = odporúčaná, recipeFor = výber enginu
     ...(recipe?.recipeId ? { recipe: recipe.recipeId, recipeFor: recipe.recipeFor ?? recipe.recipeId } : {}),
   };
@@ -58,7 +61,7 @@ export async function ensureQuizId(
   analysisId: string, dog: DogAnswers | null, existing: string | null, recipe?: { recipeId?: string; recipeFor?: string },
 ): Promise<string | null> {
   if (existing) return existing;
-  if (!dog?.dogname) return null;
+  if (!dog) return null;
   const id = await postQuiz(dog, recipe);
   if (id) await adminClient().from('analyses').update({ granula_quiz_id: id }).eq('id', analysisId).is('granula_quiz_id', null);
   return id;

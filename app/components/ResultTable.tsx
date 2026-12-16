@@ -42,12 +42,12 @@ export function ScoreBox({ r }: { r: StoredResult }) {
 const FIT_ICON = { vyborne: '✅', vyhrady: '⚠️', 'skor-nie': '⚠️', nie: '❌' } as const;
 const FIT_COLOR = { vyborne: 'zelena', vyhrady: 'zlta', 'skor-nie': 'oranzova', nie: 'cervena' } as const;
 
-export function FitBox({ r, dogName, female }: { r: StoredResult; dogName: string; female: boolean }) {
+export function FitBox({ r, female }: { r: StoredResult; female: boolean }) {
   if (!r.fit || typeof r.fit.score !== 'number') return null; // staršie analýzy bez skóre
   const f = r.fit;
   return (
     <div className={`card fit fit-${f.level}`}>
-      <h3>Ako sa hodí pre psa <span className="hl">{dogName}</span></h3>
+      <h3>Ako sa hodí pre tvojho psa</h3>
       <div className="score-box">
         <div className={`score-num small c-${FIT_COLOR[f.level]}`}>{f.score}<small>zo 100</small></div>
         <p className="fit-title"><span aria-hidden="true">{FIT_ICON[f.level]}</span> {f.title}</p>
@@ -57,10 +57,10 @@ export function FitBox({ r, dogName, female }: { r: StoredResult; dogName: strin
           {f.reasons.map((x, i) => <li key={i}>{x.info ? 'ℹ️' : x.cap !== undefined ? '❌' : '⚠️'} {x.text}{!x.info && x.cap === undefined && <span className="hint"> (−{x.points})</span>}</li>)}
         </ul>
       )}
-      {f.score >= 100 && <p>Tieto granule sa psovi {dogName} hodia na 100 %.</p>}
+      {f.score >= 100 && <p>Tieto granule sa tvojmu psovi hodia na 100 %.</p>}
       {r.dose && (
         <p className="dose">
-          <strong>{dogName} by {female ? 'mala' : 'mal'} zjesť cca {r.dose.grams} g denne</strong> (odhad). Začni touto dávkou a podľa váhy dolaď o ±10 %.
+          <strong>{female ? 'Tvoja fenka by mala' : 'Tvoj pes by mal'} zjesť cca {r.dose.grams} g denne</strong> (odhad). Začni touto dávkou a podľa váhy dolaď o ±10 %.
           {r.dose.estimatedEnergy && <span className="hint"> Energiu krmiva sme vypočítali z analytických zložiek.</span>}
         </p>
       )}
@@ -137,7 +137,7 @@ export function Legend() {
 }
 
 /** Bod 9: odporúčanie Granula – vizuálne oddelené, s označením prevádzkovateľa. */
-export function GranulaBlock({ r, dogName, female, orderUrl }: { r: StoredResult; dogName: string; female: boolean; orderUrl: string }) {
+export function GranulaBlock({ r, female, orderUrl }: { r: StoredResult; female: boolean; orderUrl: string }) {
   const g = r.granula;
   // bod 9.1: žiadne odporúčanie, ak sa krmivo hodí na 100 (okrem tlačidla pri Granule) alebo ak žiadna receptúra nemá 100
   if (!g || !g.mode || g.mode === 'none') return null;
@@ -146,26 +146,26 @@ export function GranulaBlock({ r, dogName, female, orderUrl }: { r: StoredResult
     if (!g.recipeId) return null; // iná značka so 100/100 – nič neponúkame
     return (
       <section className="granula-block" aria-labelledby="granula-title">
-        <h2 id="granula-title">Granule <span className="hl">pre psa {dogName}</span></h2>
+        <h2 id="granula-title">Granula <span className="own">Náš produkt</span></h2>
         {disclosure}
         <div className="card stack">
-          <p>Granula {g.name} sa psovi {dogName} hodí na 100 %. Objednať si ju môžeš priamo na granula.sk.</p>
-          <a className="btn" href={orderUrl}>Objednať granule pre psa {dogName}</a>
+          <p>Granula {g.name} sa tvojmu psovi hodí na 100 %. Objednať si ju môžeš priamo na granula.sk.</p>
+          <a className="btn" href={orderUrl}>Objednať na granula.sk</a>
         </div>
       </section>
     );
   }
   return (
     <section className="granula-block" aria-labelledby="granula-title">
-      <h2 id="granula-title">Granule na mieru <span className="hl">pre psa {dogName}</span></h2>
+      <h2 id="granula-title">Granule na mieru <span className="own">Náš produkt</span></h2>
       {disclosure}
       <div className="card stack">
         <div className="granula-head">
           {/* eslint-disable-next-line @next/next/no-img-element -- fotka z granula.sk, bez optimalizácie */}
           {g.img && <img src={g.img} alt={`Granula – ${g.name}`} width={120} height={120} />}
           <div>
-            <p className="picked"><strong>Granula</strong> {g.name}</p>
-            <p>{g.better ? `Pre psa ${dogName} sa hodí lepšie a má aj vyššie skóre zloženia.` : `Granule vyskladané podľa potrieb psa ${dogName}.`}</p>
+            <p className="picked"><strong>Granula</strong> {g.name} <span className="own">Náš produkt</span></p>
+            <p>{g.better ? 'Tvojmu psovi sa hodí lepšie a má aj vyššie skóre zloženia.' : 'Granule vyskladané podľa potrieb tvojho psa.'}</p>
             {g.why && <p className="hint">{g.why}</p>}
           </div>
         </div>
@@ -173,16 +173,16 @@ export function GranulaBlock({ r, dogName, female, orderUrl }: { r: StoredResult
           <thead><tr><th></th><th>{r.product ? displayName(r.product.brand, r.product.name) : 'Tvoje granule'}</th><th>Granula {g.name}</th></tr></thead>
           <tbody>
             <tr><th>Skóre zloženia</th><td>{r.score ?? '–'}/100</td><td>{g.score ?? '–'}/100</td></tr>
-            <tr><th>Hodí sa pre psa {dogName}</th><td>{r.fit?.score ?? '–'}/100</td><td>{g.fit?.score ?? '–'}/100</td></tr>
+            <tr><th>Hodí sa pre tvojho psa</th><td>{r.fit?.score ?? '–'}/100</td><td>{g.fit?.score ?? '–'}/100</td></tr>
             <tr><th>Mäso v granulách</th><td>{r.parts?.meat_pct != null ? `${r.parts.meat_pct} %` : 'neuvádza'}</td><td>{g.meat_pct != null ? `${g.meat_pct} %` : 'neuvádza'}</td></tr>
             <tr><th>Dávka denne</th><td>{r.dose ? `cca ${r.dose.grams} g` : '–'}</td><td>cca {g.grams} g</td></tr>
           </tbody>
         </table>
         <p>
-          {dogName} by {female ? 'mala' : 'mal'} zjesť cca <strong>{g.grams} g denne</strong>
+          {female ? 'Tvoja fenka by mala' : 'Tvoj pes by mal'} zjesť cca <strong>{g.grams} g denne</strong>
           {g.pricePerDay != null && <> · cca <strong>{g.pricePerDay.toFixed(2).replace('.', ',')} € na deň</strong> <span className="hint">(vrece {g.bagLabel}, s mesačným predplatným)</span></>}
         </p>
-        <a className="btn" href={orderUrl}>Objednať granule pre psa {dogName}</a>
+        <a className="btn" href={orderUrl}>Objednať granule na mieru</a>
       </div>
     </section>
   );
@@ -194,18 +194,15 @@ export function granulaBlockShown(r: StoredResult): boolean {
   return !!g && (g.mode === 'recommend' || (g.mode === 'fits' && !!g.recipeId));
 }
 
-/** Meno psa s veľkým začiatočným písmenom (lola → Lola). */
-const capitalize = (s: string) => s.charAt(0).toLocaleUpperCase('sk') + s.slice(1);
-
 /** Bod 9.1, časť 5: výrazný blok Granula úplne dole – len keď nie je zobrazený blok Granula (aby odkaz nebol dvakrát). */
-export function GranulaFooter({ r, dogName, url }: { r: StoredResult; dogName: string; url: string }) {
+export function GranulaFooter({ r, url }: { r: StoredResult; url: string }) {
   if (granulaBlockShown(r)) return null;
-  const name = capitalize(dogName);
   return (
     <section className="granula-cta" aria-labelledby="granula-cta-title">
-      <h2 id="granula-cta-title">Granula – granule vyskladané na mieru pre každého psa</h2>
-      <p>Zložíme krmivo presne pre {name} – podľa veku, váhy, aktivity aj citlivostí.</p>
-      <a className="granula-cta-btn" href={url}>Pozri, čo by sme vybrali pre psa {name} →</a>
+      <p className="own own-inv">Náš produkt</p>
+      <h2 id="granula-cta-title">Granula: granule vyskladané na mieru pre každého psa</h2>
+      <p>Zložíme krmivo presne pre tvojho psa podľa veku, váhy, aktivity aj citlivostí.</p>
+      <a className="granula-cta-btn" href={url}>Pozri, čo by sme vybrali pre tvojho psa →</a>
     </section>
   );
 }

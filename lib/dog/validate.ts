@@ -6,10 +6,15 @@ const BODIES: Body[] = ['chudsi', 'akurat', 'navyse'];
 // Hodnoty a texty ako v konfigurátore na granula.sk (granule-na-mieru, krok 6 a 7).
 export const FOCUS_OPTIONS: { id: string; label: string }[] = [
   { id: 'travenie', label: 'Citlivé trávenie' },
-  { id: 'alergia', label: 'Nesedí mu každé mäso' },
   { id: 'kby', label: 'Kĺby a pohyb' },
   { id: 'srst', label: 'Srsť a koža' },
   { id: 'vaha', label: 'Váha' },
+  { id: 'vyberavy', label: 'Vyberavý jedák' },
+  { id: 'energia', label: 'Energia' },
+  { id: 'svaly', label: 'Svaly' },
+  { id: 'zapach', label: 'Zápach' },
+  { id: 'imunita', label: 'Imunita' },
+  { id: 'alergia', label: 'Nesedí mu každé mäso' },
   { id: 'pankreas', label: 'Problémy s pankreasom' },
   { id: 'nic', label: 'Nič konkrétne' },
 ];
@@ -28,7 +33,7 @@ const numText = (x: unknown, max: number): string | null => {
   return Number.isFinite(n) && n >= 0 && n <= max ? String(n) : null;
 };
 
-/** Overí odpovede z prehliadača a vráti ich v tvare konfigurátora. null = neplatné. */
+/** Meno psa je nepovinné (porovnávač sa naň nepýta). Overí odpovede z prehliadača a vráti ich v tvare konfigurátora. null = neplatné. */
 export function parseDog(v: unknown): DogAnswers | null {
   if (!v || typeof v !== 'object') return null;
   const o = v as Record<string, unknown>;
@@ -36,7 +41,7 @@ export function parseDog(v: unknown): DogAnswers | null {
   const kg = numText(o.kg, 120);
   const years = numText(o.years || '0', 25);
   const months = numText(o.months || '0', 11);
-  if (!dogname || kg === null || +kg <= 0 || years === null || months === null) return null;
+  if (kg === null || +kg <= 0 || years === null || months === null) return null;
   if (+years === 0 && +months === 0) return null;
   const breed = typeof o.breed === 'string' && BREEDS.some((b) => b.id === o.breed) ? o.breed : '';
   const sex = o.sex === 'fenka' ? 'fenka' : 'pes';

@@ -1,19 +1,29 @@
-/* Dizajn podľa docs/DIZAJN.md – estetika granula.sk */
+/* Dizajn A+ (Porovnávač granúl – 3 návrhy dizajnu): čistý, „klinický“ základ, akcenty Granuly (oranžová, kobalt, logo). */
 :root {
-  --g-mlieko: #F4EBE2;
-  --g-mlieko-light: #FFF7EE;
-  --g-noc: #000000;
   --g-oranz: #FF6900;
   --g-kobalt: #0047BB;
-  --g-kobalt-soft: #2F68CC;
-  --g-limetka: #C9F04D;
+  --g-kobalt-tint: #F3F6FC;
+  --g-mlieko: #F4EBE2;
+  --g-noc: #141414;
+
+  --bg: #EEEEEB;
+  --card: #FFFFFF;
+  --ink: #141414;
+  --muted: #62625C;
+  --muted-2: #4A4A45;
+  --border: #DDDDD8;
+  --border-2: #DADAD5;
+  --soft: #F6F6F3;
   --err: #B3261E;
+  --r: 6px;
+  --r-lg: 10px;
 
-  --line: 1.6px solid var(--g-noc);
-  --gutter: clamp(16px, 4vw, 64px);
-  --font: var(--font-montserrat), 'Proxima Nova', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --line: 1px solid var(--border);
+  --gutter: clamp(16px, 4vw, 40px);
+  --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-logo: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
 
-  /* semafor hodnotenia (oranžová „pozor“ ≠ oranžová značky) */
+  /* semafor hodnotenia */
   --zelena: #2E9D57;   --zelena-t: #ffffff;
   --zlta: #F5C518;     --zlta-t: #000000;
   --oranzova: #E8892B; --oranzova-t: #000000;
@@ -21,96 +31,150 @@
   --seda: #BDB6AE;     --seda-t: #000000;
 }
 
-* { box-sizing: border-box; border-radius: 0; }
+* { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--g-mlieko);
-  color: var(--g-noc);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
-  font-weight: 400;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--g-kobalt); font-weight: 600; }
-:focus-visible { outline: 3px solid var(--g-kobalt); outline-offset: 2px; }
+a { color: var(--g-kobalt); font-weight: 600; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--g-kobalt); outline-offset: 2px; }
 
-.wrap { max-width: 820px; margin: 0 auto; padding: 0 var(--gutter); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 var(--gutter); }
 
-/* Horný pás + hlavička */
-.topbar { background: var(--g-noc); color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
-.topbar .wrap { padding-top: 7px; padding-bottom: 7px; text-align: center; }
-.site-header { background: var(--g-mlieko); border-bottom: var(--line); }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--g-noc); }
+/* Hlavička: logo Granula + názov nástroja */
+.site-header { background: var(--card); border-bottom: var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .logo {
-  display: inline-block; background: var(--g-oranz); color: var(--g-noc); font-weight: 900; font-style: italic;
-  font-size: 24px; line-height: 1; padding: 6px 11px 5px; transform: rotate(-4deg);
+  display: inline-block; background: var(--g-oranz); color: #000; font-family: var(--font-logo); font-weight: 900; font-style: italic;
+  font-size: 15px; line-height: 1; padding: 6px 9px 5px; transform: rotate(-4deg); border-radius: 3px; letter-spacing: .01em;
 }
-.brand-name { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; line-height: 1.2; }
-.nav a { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; color: var(--g-noc); text-decoration: none; }
-.nav a:hover { text-decoration: underline; }
+.logo.small { font-size: 12px; padding: 5px 7px 4px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-name { font-size: 14px; font-weight: 600; }
+.brand-by { font-size: 11px; color: var(--muted); font-weight: 400; }
+.nav a { font-size: 14px; font-weight: 500; color: var(--muted-2); text-decoration: none; }
+.nav a:hover { color: var(--ink); text-decoration: underline; }
 
-main { padding: 32px 0 56px; }
-.site-footer { border-top: var(--line); padding: 24px 0 36px; font-size: 14px; background: var(--g-mlieko-light); }
-.site-footer .links a { margin-right: 16px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; color: var(--g-noc); }
+main { padding: 28px 0 56px; }
+
+/* Pätička: prevádzkovateľ */
+.site-footer { border-top: var(--line); padding: 24px 0 36px; font-size: 13px; color: var(--muted); background: var(--card); }
+.site-footer p { margin: 0 0 10px; }
+.foot-brand { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.foot-brand p { margin: 0; color: var(--muted-2); }
+.site-footer .links a { margin-right: 16px; font-size: 13px; font-weight: 500; color: var(--muted-2); }
+.site-footer .legal { font-size: 12px; }
 
 /* Typografia */
-h1, h2, h3 { text-transform: uppercase; font-weight: 900; line-height: 1.0; letter-spacing: -.01em; }
-h1 { font-size: clamp(32px, 7vw, 55px); margin: 0 0 16px; }
-h2 { font-size: clamp(24px, 4.6vw, 41px); margin: 40px 0 16px; }
-h3 { font-size: 20px; margin: 0 0 12px; }
+h1, h2, h3 { font-weight: 700; line-height: 1.2; letter-spacing: -.015em; color: var(--ink); }
+h1 { font-size: clamp(26px, 5.5vw, 34px); margin: 0 0 12px; }
+h2 { font-size: clamp(20px, 4vw, 24px); margin: 36px 0 12px; }
+h3 { font-size: 17px; margin: 0 0 10px; }
 .hl { color: var(--g-kobalt); }
-.lead { font-size: 17px; margin: 0 0 24px; max-width: 60ch; }
-.hint { font-size: 14px; color: #3d3d3d; font-weight: 400; }
+.lead { font-size: 16px; color: var(--muted-2); margin: 0 0 18px; max-width: 60ch; }
+.hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .title-row { display: flex; align-items: flex-start; gap: 12px; }
-.star { width: 34px; height: 34px; flex: none; margin-top: 2px; }
+.star { width: 28px; height: 28px; flex: none; margin-top: 2px; }
+
+/* Úvod a riadok o prevádzkovateľovi */
+.hero { margin-bottom: 20px; }
+.operator { background: var(--soft); border: var(--line); border-radius: var(--r); padding: 12px 14px; font-size: 14px; color: var(--muted-2); margin: 0; }
 
 /* Karty, štítky */
-.card { background: var(--g-mlieko-light); border: var(--line); padding: 20px; }
-.card.shadow { box-shadow: 10px 10px 0 var(--g-oranz); }
+.card { background: var(--card); border: var(--line); border-radius: var(--r-lg); padding: 20px; }
+.card.shadow { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05); }
 .stack > * + * { margin-top: 16px; }
 .tag {
-  display: inline-block; background: var(--g-mlieko-light); border: var(--line); padding: 4px 10px;
-  font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+  display: inline-block; background: var(--card); border: var(--line); border-radius: 999px; padding: 3px 10px;
+  font-size: 12px; font-weight: 600; color: var(--muted-2);
 }
-.tag.lime { background: var(--g-limetka); transform: rotate(-4deg); }
+.tag.lime { background: var(--g-kobalt-tint); border-color: #C9D7F0; color: var(--g-kobalt); }
+.own {
+  display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 7px; border-radius: 4px;
+  background: var(--g-kobalt-tint); color: var(--g-kobalt); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.own-inv { margin: 0 0 10px; background: rgba(255,255,255,.15); color: #fff; }
 
 /* Formuláre */
-.tabs { display: flex; gap: 0; margin-bottom: 18px; border: var(--line); }
+.tabs { display: flex; gap: 4px; margin-bottom: 18px; padding: 4px; background: var(--soft); border: var(--line); border-radius: var(--r); }
 .tab {
-  flex: 1; padding: 13px 10px; border: 0; background: var(--g-mlieko-light); font: inherit; font-size: 13px;
-  font-weight: 900; text-transform: uppercase; letter-spacing: .03em; cursor: pointer; color: var(--g-noc);
+  flex: 1; padding: 9px 10px; border: 0; border-radius: 4px; background: transparent; font: inherit; font-size: 14px;
+  font-weight: 500; cursor: pointer; color: var(--muted-2);
 }
-.tab + .tab { border-left: var(--line); }
-.tab[aria-selected="true"] { background: var(--g-noc); color: #fff; }
+.tab[aria-selected="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
-label { display: block; font-weight: 700; margin-bottom: 6px; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
 textarea, input[type="email"], input[type="text"] {
-  width: 100%; font: inherit; padding: 12px; border: var(--line); background: #fff; color: var(--g-noc);
+  width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--border-2); border-radius: var(--r); background: #fff; color: var(--ink);
+  min-height: 48px;
 }
+textarea:focus, input[type="email"]:focus, input[type="text"]:focus { outline: none; border-color: var(--g-kobalt); box-shadow: 0 0 0 3px rgba(0,71,187,.12); }
 textarea { min-height: 180px; resize: vertical; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.field-title { font-weight: 700; margin: 0 0 8px; }
+.field-title { font-weight: 600; margin: 20px 0 8px; }
 .file-btn { display: block; width: 100%; }
 .file-btn[aria-disabled="true"] { opacity: .6; cursor: default; pointer-events: none; }
-.visually-hidden:focus-visible + .file-btn { outline: 3px solid var(--g-kobalt); outline-offset: 2px; }
+.visually-hidden:focus-visible + .file-btn { outline: 2px solid var(--g-kobalt); outline-offset: 2px; }
 .checkbox { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
-.checkbox input { margin-top: 3px; width: 20px; height: 20px; flex: none; accent-color: var(--g-kobalt); }
+.checkbox input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--g-kobalt); }
 
 .btn {
-  display: inline-block; font: inherit; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: .02em;
-  padding: 14px 26px; border: var(--line); background: var(--g-oranz); color: var(--g-noc);
-  cursor: pointer; text-decoration: none; width: 100%; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 15px; font-weight: 700;
+  min-height: 48px; padding: 12px 22px; border: 0; border-radius: var(--r); background: var(--g-oranz); color: #000;
+  cursor: pointer; text-decoration: none; width: 100%; text-align: center; transition: background .15s ease;
 }
-.btn::after { content: ' →'; }
-.btn:hover:not([disabled]) { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--g-noc); }
-.btn[disabled] { opacity: .55; cursor: default; }
-.btn.kobalt { background: var(--g-kobalt); color: var(--g-mlieko); border-color: var(--g-kobalt); }
+.btn:hover:not([disabled]) { background: #F25F00; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.btn.kobalt { background: var(--g-kobalt); color: #fff; }
+.btn.kobalt:hover:not([disabled]) { background: #003C9E; }
+.btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--border-2); }
+.btn.secondary:hover:not([disabled]) { background: var(--soft); }
 @media (min-width: 600px) { .btn { width: auto; } }
 
-.error { color: #fff; background: var(--err); padding: 10px 12px; border: var(--line); }
-.notice { background: var(--g-limetka); padding: 12px; border: var(--line); font-weight: 600; }
+.error { color: #fff; background: var(--err); padding: 10px 12px; border-radius: var(--r); font-size: 14px; }
+.notice { background: var(--g-kobalt-tint); padding: 12px 14px; border: 1px solid #C9D7F0; border-radius: var(--r); font-weight: 500; }
+
+/* Otázky po jednej (ako konfigurátor na granula.sk) */
+.quiz { background: var(--card); border: var(--line); border-radius: var(--r-lg); padding: 0 20px 20px; overflow: hidden; }
+.progress { height: 3px; background: var(--border); margin: 0 -20px 22px; }
+.progress span { display: block; height: 100%; background: var(--g-kobalt); transition: width .35s ease; }
+.q-title { font-size: clamp(22px, 4.6vw, 28px); font-weight: 700; margin: 0 0 8px; letter-spacing: -.02em; }
+.q-title:focus { outline: none; }
+.q-lead { color: var(--muted-2); margin: 0 0 20px; }
+.field { margin-bottom: 14px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; margin: 0; padding: 12px 14px; cursor: pointer;
+  border: 1px solid var(--border-2); border-radius: var(--r); background: #fff; font-weight: 400;
+  transition: border-color .12s ease, background .12s ease;
+}
+.opt:hover { border-color: #B9B9B2; }
+.opt input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--g-kobalt); }
+.opt-text { display: flex; flex-direction: column; }
+.opt-text b { font-weight: 600; font-size: 15px; }
+.opt-text small { color: var(--muted); font-size: 13px; }
+.opt:has(input:checked) { border: 1.5px solid var(--g-kobalt); background: var(--g-kobalt-tint); padding: 11.5px 13.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-opt {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 9px 13px; cursor: pointer;
+  border: 1px solid var(--border-2); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 500;
+}
+.chip-opt input { width: 16px; height: 16px; margin: 0; accent-color: var(--g-kobalt); }
+.chip-opt:has(input:checked) { border-color: var(--g-kobalt); background: var(--g-kobalt-tint); color: var(--g-kobalt); }
+.q-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: var(--line); }
+.q-nav .btn { width: auto; min-width: 140px; }
+.back { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted-2); cursor: pointer; }
+.back:hover { color: var(--ink); text-decoration: underline; }
+.picked-bar { font-size: 14px; color: var(--muted-2); margin: 0 0 12px; }
 
 /* Hodnotenie – farby */
 .c-zelena { background: var(--zelena); color: var(--zelena-t); }
@@ -121,169 +185,171 @@ textarea { min-height: 180px; resize: vertical; }
 
 .score-box { display: flex; align-items: center; gap: 20px; }
 .score-num {
-  font-size: 52px; font-weight: 900; line-height: 1; min-width: 120px; text-align: center; padding: 16px 10px; border: var(--line);
+  font-size: 44px; font-weight: 700; line-height: 1; min-width: 112px; text-align: center; padding: 14px 10px; border-radius: var(--r-lg);
+  letter-spacing: -.03em;
 }
-.score-num small { display: block; font-size: 12px; font-weight: 800; margin-top: 6px; text-transform: uppercase; letter-spacing: .03em; }
-.verdict { font-size: clamp(22px, 4vw, 30px); font-weight: 900; text-transform: uppercase; line-height: 1.05; margin: 0 0 8px; }
+.score-num small { display: block; font-size: 11px; font-weight: 600; margin-top: 6px; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+.verdict { font-size: clamp(20px, 4vw, 24px); font-weight: 700; line-height: 1.2; margin: 0 0 6px; }
 @media (max-width: 420px) { .score-box { flex-direction: column; align-items: flex-start; } }
 
-.ing-list { list-style: none; margin: 0; padding: 0; border: var(--line); background: var(--g-mlieko-light); }
-.ing { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 14px; border-bottom: var(--line); }
+.ing-list { list-style: none; margin: 0; padding: 0; border: var(--line); border-radius: var(--r-lg); background: var(--card); overflow: hidden; }
+.ing { border-bottom: var(--line); }
 .ing:last-child { border-bottom: 0; }
-.ing .raw { font-weight: 700; overflow-wrap: anywhere; }
-.ing .pos { font-weight: 900; margin-right: 6px; }
-.ing .name { font-size: 14px; color: #3d3d3d; }
-.ing .expl { margin-top: 6px; font-size: 15px; }
+.ing .raw { font-weight: 600; overflow-wrap: anywhere; }
+.ing .pos { font-weight: 700; color: var(--muted); margin-right: 6px; }
+.ing .name { font-size: 13px; color: var(--muted); }
 .chip {
-  align-self: start; display: inline-block; padding: 4px 8px; border: var(--line); font-size: 12px; font-weight: 900;
-  text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
+  align-self: start; display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+  letter-spacing: .03em; text-transform: uppercase; white-space: nowrap;
 }
 .blurred { filter: blur(5px); user-select: none; }
-.gate-cta { font-size: 14px; font-weight: 700; color: var(--g-kobalt); margin-top: 4px; }
+.gate-cta { font-size: 14px; font-weight: 600; color: var(--g-kobalt); margin-top: 4px; }
 
 .legend { list-style: none; padding: 0; margin: 0; font-size: 14px; }
 .legend li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: start; padding: 5px 0; }
 .legend .chip { text-align: center; }
 @media (max-width: 420px) { .legend li { grid-template-columns: 1fr; gap: 4px; } .legend .chip { justify-self: start; } }
 
-.prose h1 { font-size: clamp(28px, 6vw, 44px); }
-.prose h2 { font-size: clamp(20px, 4vw, 28px); margin-top: 32px; }
-.prose table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
-.prose th, .prose td { border: var(--line); padding: 6px 8px; text-align: left; }
-.prose th { background: var(--g-noc); color: #fff; text-transform: uppercase; font-size: 12px; font-weight: 900; letter-spacing: .03em; }
+.prose h1 { font-size: clamp(26px, 5.5vw, 34px); }
+.prose h2 { font-size: clamp(19px, 3.6vw, 22px); margin-top: 32px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; display: block; overflow-x: auto; }
+.prose th, .prose td { border: var(--line); padding: 7px 9px; text-align: left; }
+.prose th { background: var(--soft); font-size: 12px; font-weight: 600; }
 .prose li + li { margin-top: 4px; }
 
-/* ---------- Analyzér 2.0 ---------- */
+/* ---------- Výber krmiva ---------- */
 .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 .row > div { flex: 1 1 120px; }
-.linklike { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--g-kobalt); text-decoration: underline; cursor: pointer; }
-.picked { font-size: 18px; margin: 0; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--g-kobalt); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.picked { font-size: 16px; margin: 0; }
 
-.hits { list-style: none; margin: 0; padding: 0; border: var(--line); background: #fff; }
-.hits li + li { border-top: 1px solid #d6cfc6; }
-.hits button { width: 100%; text-align: left; background: none; border: 0; padding: 12px; font: inherit; cursor: pointer; color: var(--g-noc); }
-.hits button:hover, .hits button:focus-visible { background: var(--g-mlieko); }
+.hits { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border-2); border-radius: var(--r); background: #fff; overflow: hidden; }
+.hits li + li { border-top: var(--line); }
+.hits button { width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px; font: inherit; cursor: pointer; color: var(--ink); display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.hits button:hover, .hits button:focus-visible { background: var(--g-kobalt-tint); }
+.hits button > span:first-child, .hits button img + span { flex: 1; }
+.picked-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1.5px solid var(--g-kobalt); background: var(--g-kobalt-tint); border-radius: var(--r); }
+.breed-list { max-height: 320px; overflow-y: auto; margin-bottom: 12px; }
+.breed-list li[aria-selected="true"] button { background: var(--g-kobalt-tint); font-weight: 600; }
 
-.choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.choice { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border: var(--line); background: #fff; font-weight: 600; cursor: pointer; }
-.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--g-kobalt); }
-.choice:has(input:checked) { background: var(--g-noc); color: #fff; }
-
-.analyzing .steps { list-style: none; padding: 0; margin: 0; }
-.analyzing .steps li { padding: 8px 0 8px 30px; position: relative; color: #6b6b6b; font-weight: 600; }
-.analyzing .steps li::before { content: ''; position: absolute; left: 0; top: 12px; width: 16px; height: 16px; border: var(--line); background: #fff; }
-.analyzing .steps li.done { color: var(--g-noc); }
-.analyzing .steps li.done::before { background: var(--g-oranz); }
+/* Načítavanie: kostra a pruh */
+.skeleton { display: flex; flex-direction: column; gap: 8px; }
+.skeleton span { display: block; height: 52px; border-radius: var(--r); background: linear-gradient(90deg, var(--soft) 25%, #EBEBE6 50%, var(--soft) 75%); background-size: 200% 100%; }
 @media (prefers-reduced-motion: no-preference) {
-  .analyzing .steps li:not(.done)::before { animation: pulse 1s infinite alternate; }
-  @keyframes pulse { from { background: #fff; } to { background: var(--g-mlieko); } }
+  .skeleton span { animation: shimmer 1.3s linear infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 }
 
-.fit-title { font-size: 22px; font-weight: 900; text-transform: uppercase; margin: 0; }
-.fit-ok { border-left: 8px solid var(--zelena); }
-.fit-warn { border-left: 8px solid var(--zlta); }
-.fit-no { border-left: 8px solid var(--cervena); }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border: 1px solid var(--border-2); border-radius: var(--r); background: #fff; font-weight: 500; cursor: pointer; }
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--g-kobalt); }
+.choice:has(input:checked) { border-color: var(--g-kobalt); background: var(--g-kobalt-tint); }
+
+/* Vyhodnocovanie */
+.analyzing { position: relative; overflow: hidden; padding-top: 26px; }
+.indeterminate { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--border); overflow: hidden; }
+.indeterminate span { position: absolute; top: 0; bottom: 0; width: 40%; background: var(--g-kobalt); }
+.analyzing .steps { list-style: none; padding: 0; margin: 4px 0 18px; }
+.analyzing .steps li { display: flex; align-items: center; gap: 12px; padding: 9px 0; color: var(--muted); font-weight: 500; transition: color .2s ease; }
+.analyzing .steps li + li { border-top: var(--line); }
+.analyzing .dot { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 1.5px solid var(--border-2); position: relative; }
+.analyzing li.done { color: var(--ink); }
+.analyzing li.done .dot { background: var(--g-kobalt); border-color: var(--g-kobalt); }
+.analyzing li.done .dot::after { content: ''; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.analyzing li.now { color: var(--ink); }
+.analyzing li.now .dot { border-color: var(--border); border-top-color: var(--g-kobalt); border-width: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .indeterminate span { animation: indet 1.4s ease-in-out infinite; }
+  @keyframes indet { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+  .analyzing li.now .dot { animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+
+/* Výsledok */
+.fit-title { font-size: 19px; font-weight: 700; margin: 0; }
+.fit-ok, .fit-vyborne { border-left: 4px solid var(--zelena); }
+.fit-warn, .fit-vyhrady { border-left: 4px solid var(--zlta); }
+.fit-skor-nie { border-left: 4px solid var(--oranzova); }
+.fit-no, .fit-nie { border-left: 4px solid var(--cervena); }
 .reasons { margin: 0; padding-left: 0; list-style: none; }
 .reasons li { padding: 4px 0; }
 .dose { border-top: var(--line); padding-top: 14px; margin-bottom: 0; }
 
 .findings { list-style: none; margin: 0; padding: 0; }
 .findings li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 8px 0; }
-.findings .sign { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: var(--line); font-weight: 900; }
+.findings .sign { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; font-size: 13px; }
 .findings .good .sign { background: var(--zelena); color: #fff; }
 .findings .bad .sign { background: var(--cervena); color: #fff; }
 
 .indicators { list-style: none; margin: 0; padding: 0; }
-.indicators li + li { border-top: 1px solid #d6cfc6; }
+.indicators li + li { border-top: var(--line); }
 .indicators summary { display: grid; grid-template-columns: 130px 1fr 80px; gap: 12px; align-items: center; padding: 10px 0; cursor: pointer; list-style: none; }
 .indicators summary::-webkit-details-marker { display: none; }
-.ind-label { font-weight: 700; }
-.ind-bar { height: 14px; border: var(--line); background: #fff; }
+.ind-label { font-weight: 600; font-size: 14px; }
+.ind-bar { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; border: var(--line); }
 .ind-bar span { display: block; height: 100%; }
-.ind-word { font-weight: 900; text-transform: uppercase; font-size: 13px; text-align: right; }
+.ind-word { font-weight: 600; font-size: 13px; text-align: right; }
 .indicators details p { margin: 0 0 10px; }
 @media (max-width: 480px) { .indicators summary { grid-template-columns: 1fr 70px; } .ind-bar { grid-column: 1 / -1; grid-row: 2; } }
 
-.btn.secondary { background: var(--g-mlieko-light); }
-
 .cta { border-top: var(--line); margin-top: 40px; padding-top: 24px; }
-.cta p { font-weight: 700; font-size: 18px; margin: 0 0 12px; }
+.cta p { font-weight: 600; font-size: 17px; margin: 0 0 12px; }
 
-/* Skóre „ako sa hodí“ a blok Granula (bod 5 a 9) */
-.score-num.small { font-size: 34px; min-width: 92px; padding: 10px 8px; }
-.fit-vyborne { border-left: 8px solid var(--zelena); }
-.fit-vyhrady { border-left: 8px solid var(--zlta); }
-.fit-skor-nie { border-left: 8px solid var(--oranzova); }
-.fit-nie { border-left: 8px solid var(--cervena); }
-.granula-block { border-top: var(--line); margin-top: 48px; padding-top: 8px; }
+/* Skóre „ako sa hodí“ a blok Granula */
+.score-num.small { font-size: 30px; min-width: 88px; padding: 10px 8px; }
+.granula-block { border-top: var(--line); margin-top: 40px; padding-top: 4px; }
 .granula-block h2 { margin-top: 24px; }
 .granula-head { display: flex; gap: 16px; align-items: flex-start; }
-.granula-head img { width: 120px; height: 120px; object-fit: contain; border: var(--line); background: #fff; flex: none; }
+.granula-head img { width: 112px; height: 112px; object-fit: contain; border: var(--line); border-radius: var(--r); background: #fff; flex: none; }
 .granula-head p { margin: 0 0 6px; }
 @media (max-width: 420px) { .granula-head { flex-direction: column; } }
-.compare { width: 100%; border-collapse: collapse; font-size: 14px; border: var(--line); background: #fff; }
-.compare th, .compare td { padding: 8px; border-bottom: 1px solid #d6cfc6; text-align: left; vertical-align: top; }
-.compare thead th { border-bottom: var(--line); font-size: 12px; text-transform: uppercase; font-weight: 900; }
-.compare tbody th { font-weight: 700; }
+.compare { width: 100%; border-collapse: collapse; font-size: 14px; border: var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
+.compare th, .compare td { padding: 9px 10px; border-bottom: var(--line); text-align: left; vertical-align: top; }
+.compare thead th { font-size: 12px; font-weight: 600; color: var(--muted-2); background: var(--soft); }
+.compare tbody th { font-weight: 500; color: var(--muted-2); }
 
 /* Rozklikávacie zložky */
 .toggle-all { width: auto; }
-.toggle-all::after { content: ''; }
-.ing { display: block; padding: 0; }
 .ing-toggle {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 100%;
-  padding: 14px; border: 0; background: transparent; font: inherit; color: var(--g-noc); text-align: left; cursor: pointer;
+  padding: 13px 14px; border: 0; background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer;
 }
-.ing-toggle:hover { background: var(--g-mlieko); }
-.ing-toggle:focus-visible { outline: 3px solid var(--g-kobalt); outline-offset: -3px; }
+.ing-toggle:hover { background: var(--soft); }
+.ing-toggle:focus-visible { outline: 2px solid var(--g-kobalt); outline-offset: -2px; }
 .ing-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ing-more { font-size: 13px; font-weight: 700; color: var(--g-kobalt); margin-top: 4px; }
+.ing-more { font-size: 13px; font-weight: 600; color: var(--g-kobalt); margin-top: 4px; }
 .ing-side { display: flex; align-items: center; gap: 8px; flex: none; }
-.ing-arrow { font-size: 18px; line-height: 1; width: 16px; text-align: center; }
-.ing .expl { margin: 0; padding: 0 14px 14px; font-size: 15px; }
-.ing.open { background: #fff; }
+.ing-arrow { font-size: 16px; line-height: 1; width: 16px; text-align: center; color: var(--muted); }
+.ing .expl { margin: 0; padding: 0 14px 14px; font-size: 14px; color: var(--muted-2); }
+.ing.open { background: var(--soft); }
 @media (max-width: 420px) { .ing-side { flex-direction: column; align-items: flex-end; gap: 4px; } }
 
-/* Nenápadný riadok Granula úplne dole (bod 9.1, časť 5) */
-.granula-cta {
-  margin-top: 48px; padding: 32px; background: var(--g-kobalt); border: var(--line); border-radius: 0; color: #fff;
-}
-.granula-cta h2 {
-  margin: 0 0 12px; color: #fff; font-family: var(--font); font-weight: 900; font-size: 28px; line-height: 1.15;
-  text-transform: none; letter-spacing: 0;
-}
-.granula-cta p { margin: 0 0 24px; font-size: 17px; line-height: 1.5; color: #fff; }
+/* Blok Granula úplne dole */
+.granula-cta { margin-top: 40px; padding: 28px; background: var(--g-kobalt); border-radius: var(--r-lg); color: #fff; }
+.granula-cta h2 { margin: 0 0 10px; color: #fff; font-size: 22px; line-height: 1.25; }
+.granula-cta p { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #fff; opacity: .92; }
+.granula-cta p.own { opacity: 1; margin: 0 0 10px; }
 .granula-cta-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 26px;
-  background: var(--g-oranz); color: #fff; border: var(--line); border-radius: 0; font-family: var(--font);
-  font-size: 20px; font-weight: 900; line-height: 1.2; text-decoration: none; text-align: center;
-  box-shadow: 6px 6px 0 var(--g-noc); transition: transform .1s ease, box-shadow .1s ease;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px;
+  background: var(--g-oranz); color: #000; border-radius: var(--r); font-size: 15px; font-weight: 700; line-height: 1.2;
+  text-decoration: none; text-align: center;
 }
-.granula-cta-btn:hover { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--g-noc); }
-.granula-cta-btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--g-noc); }
-.granula-cta-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (max-width: 600px) {
-  .granula-cta { padding: 24px; }
-  .granula-cta h2 { font-size: 22px; }
-  .granula-cta-btn { display: flex; width: 100%; }
-}
+.granula-cta-btn:hover { background: #F25F00; }
+.granula-cta-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 600px) { .granula-cta { padding: 22px; } .granula-cta-btn { display: flex; width: 100%; } }
 
-/* Obrázky balení (bod 11) */
-.pimg { display: inline-flex; flex: none; object-fit: contain; background: var(--g-mlieko-light); border: var(--line); border-radius: 0; }
-.pimg-tile { align-items: center; justify-content: center; background: var(--g-kobalt); color: var(--g-mlieko); font-weight: 900; letter-spacing: .03em; }
+/* Obrázky balení */
+.pimg { display: inline-flex; flex: none; object-fit: contain; background: #fff; border: var(--line); border-radius: 4px; }
+.pimg-tile { align-items: center; justify-content: center; background: var(--g-kobalt-tint); color: var(--g-kobalt); font-weight: 700; letter-spacing: .03em; }
 .pimg-48.pimg-tile { font-size: 15px; }
 .pimg-120.pimg-tile { font-size: 34px; }
-.hits button { display: flex; align-items: center; gap: 12px; }
-.picked-row { display: flex; align-items: center; gap: 12px; }
 .product-line { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
 .product-line p { margin: 0; }
-.ing-trace { font-size: 12px; color: #6b6b6b; }
-.breed-list { max-height: 320px; overflow-y: auto; }
-.breed-list li[aria-selected="true"] button { background: var(--g-mlieko); font-weight: 700; }
+.ing-trace { font-size: 12px; color: var(--muted); }
 
-/* Ako hodnotíme – rozbaľovací prehľad pri výsledku a vyhľadávaní */
-.how { border: 1.6px solid var(--ink, #000); background: #fff; padding: 10px 14px; margin-top: 12px; }
-.how summary { cursor: pointer; font-weight: 800; }
+/* Ako hodnotíme */
+.how { border: var(--line); border-radius: var(--r); background: var(--card); padding: 10px 14px; margin-top: 12px; }
+.how summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 .how ul { margin: 10px 0 6px; padding-left: 18px; }
-.how li { margin: 4px 0; font-size: 14px; }
+.how li { margin: 4px 0; font-size: 14px; color: var(--muted-2); }
 .how p { margin: 6px 0 2px; font-size: 14px; }

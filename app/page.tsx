@@ -1,22 +1,20 @@
-import Link from 'next/link';
 import Wizard from './components/Wizard';
-import Star from './components/Star';
 import HowWeScore from './components/HowWeScore';
 
 export default function Home() {
   return (
-    <>
-      <span className="tag lime">Podľa verejnej metodiky</span>
-      <div className="title-row" style={{ marginTop: 18 }}>
-        <h1>Čo je v granulách <span className="hl">tvojho psa?</span></h1>
-        <Star />
-      </div>
-      <p className="lead">
-        Vyber granule, odpovedz na pár otázok o psovi a dozvieš sa, či je to dobré jedlo, či sedí tvojmu psovi a koľko mu dávať.
-        Hodnotíme iba zloženie podľa <Link href="/metodika">verejnej metodiky</Link>, rovnako pre všetky značky.
-      </p>
-      <HowWeScore />
-      <Wizard />
-    </>
+    <Wizard
+      intro={
+        <section className="hero">
+          <p className="eyebrow">Krok 1 z 2</p>
+          <h1>Čo je naozaj v miske tvojho psa?</h1>
+          <p className="lead">
+            Vyhľadaj krmivo, odpovedz na 7 krátkych otázok o psovi a uvidíš skóre zloženia, ako sa krmivo hodí tvojmu psovi a koľko mu dávať.
+          </p>
+          <p className="operator">Porovnávač prevádzkuje Granula. Naše recepty hodnotíme rovnakou verejnou metodikou ako všetky ostatné.</p>
+          <HowWeScore />
+        </section>
+      }
+    />
   );
 }

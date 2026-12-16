@@ -33,9 +33,9 @@ export async function POST(req: Request) {
   const { data: analysis } = await sb.from('analyses').select('id, result, lead_id, dog, granula_quiz_id').eq('id', analysisId).single();
   if (!analysis) return jsonError('Analýza neexistuje.', 404);
   const dog = analysis.dog as { dogname?: string; name?: string; breed?: string | null; years?: string | number; months?: string | number } | null;
-  const dogName = dog?.dogname ?? dog?.name ?? null;
+  const dogName = (dog?.dogname || dog?.name || '').trim() || null; // porovnávač sa na meno už nepýta
   const dogFields = {
-    dog_name: dogName,
+    ...(dogName ? { dog_name: dogName } : {}),
     dog_breed: dog?.breed || null,
     dog_age_years: dog ? Math.round(((Number(dog.years) || 0) + (Number(dog.months) || 0) / 12) * 10) / 10 : null,
   };
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   if (existing) {
     leadId = existing.id;
     consentGiven = existing.consent_marketing || consent;
-    const update: Record<string, unknown> = { name, ...(dogName ? dogFields : {}) };
+    const update: Record<string, unknown> = { name, ...(dog ? dogFields : {}) };
     if (consent && !existing.consent_marketing) {
       Object.assign(update, { consent_marketing: true, consent_text: CONSENT_MARKETING_TEXT, consent_at: new Date().toISOString() });
     }
