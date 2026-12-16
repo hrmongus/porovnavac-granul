@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <article className="card prose">
       <h1>Ochrana <span className="hl">osobných údajov</span></h1>
       <p>
-        Prevádzkovateľ analyzéra (značka Granula): <strong>{OPERATOR.name}</strong>, {OPERATOR.address},
+        Prevádzkovateľ porovnávača (značka Granula): <strong>{OPERATOR.name}</strong>, {OPERATOR.address},
         IČO {OPERATOR.ico}, DIČ {OPERATOR.dic}. Kontakt: <a href={`mailto:${OPERATOR.contact}`}>{OPERATOR.contact}</a>.
       </p>
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       <h2>Ako dlho údaje uchovávame</h2>
       <p>
         E-mail uchovávame do odvolania súhlasu, najviac 3 roky od tvojej poslednej aktivity. Analýzy bez osobných údajov
-        uchovávame, kým je analyzér v prevádzke.
+        uchovávame, kým je porovnávač v prevádzke.
       </p>
 
       <h2>Kde sú údaje uložené</h2>

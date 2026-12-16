@@ -141,7 +141,7 @@ export function GranulaBlock({ r, female, orderUrl }: { r: StoredResult; female:
   const g = r.granula;
   // bod 9.1: žiadne odporúčanie, ak sa krmivo hodí na 100 (okrem tlačidla pri Granule) alebo ak žiadna receptúra nemá 100
   if (!g || !g.mode || g.mode === 'none') return null;
-  const disclosure = <p className="hint">Analyzér prevádzkuje Granula. Naše receptúry hodnotíme rovnakou verejnou metodikou ako všetky ostatné.</p>;
+  const disclosure = <p className="hint">Porovnávač prevádzkuje Granula. Naše receptúry hodnotíme rovnakou verejnou metodikou ako všetky ostatné.</p>;
   if (g.mode === 'fits') {
     if (!g.recipeId) return null; // iná značka so 100/100 – nič neponúkame
     return (

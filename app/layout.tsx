@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Inter, Montserrat } from 'next/font/google';
 import './globals.css';
+import Logo from './components/Logo';
 
-// Inter pre text (čistý, „klinický“ vzhľad A+), Montserrat len pre logo Granula.
+// Inter pre text (čistý, „klinický“ vzhľad A+), Montserrat pre logo Granula v e-mailoch a výsledku.
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
 const montserrat = Montserrat({
   subsets: ['latin', 'latin-ext'],
@@ -14,7 +15,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'Analyzér zloženia granúl', template: '%s · Analyzér zloženia granúl' },
+  title: { default: 'Porovnávač granúl', template: '%s · Porovnávač granúl' },
   description: 'Rozbor zloženia granúl pre psov podľa verejnej metodiky. Hodnotí iba zložky z textu zloženia, nie značky.',
   robots: { index: false, follow: false },
 };
@@ -25,12 +26,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="site-header">
           <div className="wrap">
-            <Link href="/" className="brand" aria-label="Analyzér zloženia, nástroj od Granula.sk – úvod">
-              <span className="logo" aria-hidden="true">GRANULA!</span>
-              <span className="brand-text">
-                <span className="brand-name">Analyzér zloženia</span>
-                <span className="brand-by">nástroj od Granula.sk</span>
-              </span>
+            <Link href="/" className="brand" aria-label="Porovnávač granúl, nástroj od Granula.sk – úvod">
+              <Logo />
             </Link>
             <nav className="nav" aria-label="Hlavná navigácia">
               <Link href="/metodika">Metodika</Link>
@@ -41,8 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <div className="wrap">
             <div className="foot-brand">
-              <span className="logo small" aria-hidden="true">GRANULA!</span>
-              <p>Analyzér prevádzkuje Granula. Hodnotí iba text zloženia podľa rovnakých pravidiel pre všetky krmivá vrátane našich.</p>
+              <Logo small />
+              <p>Porovnávač prevádzkuje Granula. Hodnotí iba text zloženia podľa rovnakých pravidiel pre všetky krmivá vrátane našich.</p>
             </div>
             <p className="links">
               <a href="https://www.granula.sk">granula.sk</a>

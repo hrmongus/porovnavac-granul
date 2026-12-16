@@ -1,6 +1,6 @@
 # Metodika hodnotenia zloženia granúl – verzia 2.1
 
-Platí od 7. 12. 2026, posledná úprava 16. 12. 2026. Analyzér prevádzkuje Granula (Spark Link, s. r. o.). Hodnotí **iba to, čo je napísané v zložení na obale** – nie značku, cenu ani tvrdenia výrobcu na webe.
+Platí od 7. 12. 2026, posledná úprava 16. 12. 2026. Porovnávač prevádzkuje Granula (Spark Link, s. r. o.). Hodnotí **iba to, čo je napísané v zložení na obale** – nie značku, cenu ani tvrdenia výrobcu na webe.
 Rovnaké pravidlá platia pre všetky krmivá vrátane Granuly.
 
 ## 1. Hodnotenie jednej zložky (0–100)

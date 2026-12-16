@@ -68,7 +68,7 @@ export function buildResultEmail({ dogName, analysisId, leadId, consentGiven, re
   // bod 9.1: odporúča sa len receptúra Granula so „hodí sa“ 100/100; ak sa krmivo hodí na 100 alebo žiadna nemá 100, nič
   const boxStart = `<div style="margin-top:20px;padding:16px;border:1.6px solid #000;background:#FFF7EE">
       <p style="margin:0 0 8px"><span style="display:inline-block;background:#FF6900;color:#000;font-weight:900;font-style:italic;padding:4px 9px">GRANULA!</span> <span style="display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 6px;background:#F3F6FC;color:#0047BB;font-size:10px;font-weight:700;letter-spacing:.08em">NÁŠ PRODUKT</span></p>`;
-  const disclosure = '<p style="margin:0 0 10px;font-size:12px;color:#3d3d3d">Analyzér prevádzkuje Granula. Naše receptúry hodnotíme rovnakou verejnou metodikou ako všetky ostatné.</p>';
+  const disclosure = '<p style="margin:0 0 10px;font-size:12px;color:#3d3d3d">Porovnávač prevádzkuje Granula. Naše receptúry hodnotíme rovnakou verejnou metodikou ako všetky ostatné.</p>';
   const granulaBox = !g || !g.mode || g.mode === 'none' ? ''
     : g.mode === 'fits' ? (g.recipeId ? `${boxStart}${disclosure}<p style="margin:0 0 10px">Tieto granule sa tvojmu psovi hodia na 100 %.</p><a href="${esc(orderUrl)}" style="display:inline-block;background:#FF6900;color:#000;border:1.6px solid #000;padding:12px 20px;font-weight:900;text-transform:uppercase;text-decoration:none">Objednať na granula.sk →</a></div>` : '')
     : `${boxStart}
