@@ -25,6 +25,9 @@ async function downscale(file: File, maxSide = 2000): Promise<Blob> {
   return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('toBlob'))), 'image/jpeg', 0.85));
 }
 
+// Najčastejšie značky na slovenskom trhu ako rýchly výber
+const POPULAR_BRANDS = ['Brit', 'Royal Canin', 'Purina', 'Eminent', 'Calibra', 'Fitmin', 'Propesko'];
+
 export default function SourcePicker({ onReady, token, consumeToken }: {
   onReady: (s: Source) => void;
   token: string | null;
@@ -49,13 +52,6 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
       .catch(() => {});
     return () => { alive = false; };
   }, []);
-  // Najčastejšie značky v katalógu ako rýchly výber
-  const brands = useMemo(() => {
-    if (!catalog) return [];
-    const count = new Map<string, number>();
-    for (const h of catalog) count.set(h.brand, (count.get(h.brand) ?? 0) + 1);
-    return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([b]) => b);
-  }, [catalog]);
   const hits: Hit[] | null = useMemo(
     () => (catalog && q.trim().length >= 2 ? searchCatalog(catalog, q) : null), [catalog, q]);
 
@@ -121,10 +117,10 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
               <IconSearch className="search-icon" size={20} />
               <input id="hladat" type="text" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Napíš značku alebo názov krmiva" />
             </div>
-            {q.trim().length < 2 && brands.length > 0 && (
+            {q.trim().length < 2 && catalog && (
               <div className="quick">
                 <span className="hint">Časté značky:</span>
-                {brands.map((b) => <button key={b} type="button" className="quick-chip" onClick={() => setQ(b)}>{b}</button>)}
+                {POPULAR_BRANDS.map((b) => <button key={b} type="button" className="quick-chip" onClick={() => setQ(b)}>{b}</button>)}
               </div>
             )}
           </div>
