@@ -6,6 +6,7 @@ import { parseDog } from '@/lib/dog/validate';
 import { doseFor, findings, fitForDog, indicators, type ProductInfo } from '@/lib/v2/report';
 import { granulaPick, type GranulaDbProduct } from '@/lib/v2/granula';
 import type { StoredResult } from '@/lib/result';
+import { isVetProduct, neutralResult } from '@/lib/vet';
 
 const MAX_LEN = 5000;
 
@@ -18,7 +19,10 @@ export async function POST(req: Request) {
     return jsonError('Neplatná požiadavka.');
   }
   const dog = parseDog(body.dog);
-  if (!dog) return jsonError('Chýbajú údaje o psovi (meno, hmotnosť, vek).');
+  const productIdIn = Number(body.productId);
+  // veterinárna diéta: zo zoznamu podľa databázy, pri fotke/texte podľa políčka od používateľa
+  const vet = productIdIn > 0 ? await isVetProduct(publicClient(), productIdIn) : body.vet === true;
+  if (!dog && !vet) return jsonError('Chýbajú údaje o psovi (meno, hmotnosť, vek).');
 
   if (!(await verifyTurnstile(body.turnstileToken as string | undefined, req))) {
     return jsonError('Overenie proti spamu zlyhalo. Obnov stránku a skús to znova.', 403);
@@ -32,7 +36,6 @@ export async function POST(req: Request) {
   let productHint: string | null = null;
   let productImage: string | null = null;
   let product: ProductInfo | null = null;
-  const productIdIn = Number(body.productId);
   if (productIdIn > 0) {
     const { data } = await publicClient().from('products')
       .select('id, name, composition_raw, composition_date, source_url, analytical_raw, energy_raw, life_stage, nutritional_additives_raw, trace_elements_raw, image_url, brands(name)')
@@ -57,21 +60,39 @@ export async function POST(req: Request) {
   }
 
   const ref = await loadReferenceData();
-  const r = analyze(text, ref.aliases);
-  if (r.items.length === 0) return jsonError('V texte sme nenašli žiadne zložky. Skontroluj, či ide o zloženie krmiva.');
+  const analyzed = analyze(text, ref.aliases);
+  if (analyzed.items.length === 0) return jsonError('V texte sme nenašli žiadne zložky. Skontroluj, či ide o zloženie krmiva.');
+  let sourceDomain: string | null = null;
+  try { sourceDomain = product?.source_url ? new URL(product.source_url).hostname.replace(/^www\./, '') : null; } catch { sourceDomain = null; }
+  const productView = product && { brand: product.brand, name: product.name, composition_date: product.composition_date, source: sourceDomain, image_url: productImage };
+
+  // Veterinárna diéta: bez skóre, vhodnosti, dávky a odporúčania Granuly; výsledok sa ukáže bez e-mailu.
+  if (vet) {
+    const vr = neutralResult(analyzed);
+    const result: StoredResult = { ...vr, vet: true, percentile: null, market_count: ref.marketScores.length, product: productView, dose: null, carbs: null };
+    const { data, error } = await adminClient().from('analyses').insert({
+      input_type: inputType, input_raw: text, product_id: productId, product_hint: productHint,
+      result, dog, unknown_items: analyzed.unknown_items, methodology_version: analyzed.methodology_version,
+    }).select('id').single();
+    if (error || !data) {
+      console.error('analyses insert (vet)', error?.message);
+      return jsonError('Analýzu sa nepodarilo uložiť. Skús to znova.', 500);
+    }
+    return Response.json({ id: data.id, vet: true, itemCount: analyzed.items.length, marketCount: ref.marketScores.length, hasDose: false });
+  }
+  if (!dog) return jsonError('Chýbajú údaje o psovi (meno, hmotnosť, vek).');
+  const r = analyzed;
 
   const dose = doseFor(dog, product);
   const fit = fitForDog(r, dog, product);
   const granula = granulaPick(dog, await granulaProducts(), ref.aliases, {
     score: r.score, fit, productName: product?.name ?? null, isGranula: product?.brand === 'Granula',
   });
-  let sourceDomain: string | null = null;
-  try { sourceDomain = product?.source_url ? new URL(product.source_url).hostname.replace(/^www\./, '') : null; } catch { sourceDomain = null; }
   const result: StoredResult = {
     ...r,
     percentile: r.score === null ? null : percentileBelow(r.score, ref.marketScores),
     market_count: ref.marketScores.length,
-    product: product && { brand: product.brand, name: product.name, composition_date: product.composition_date, source: sourceDomain, image_url: productImage },
+    product: productView,
     fit,
     granula,
     dose,

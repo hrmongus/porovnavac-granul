@@ -7,11 +7,11 @@ import { normalizeSearch, searchCatalog } from '@/lib/search';
 import { api } from '@/lib/base-path';
 
 export type Source =
-  | { kind: 'produkt'; productId: number; label: string; brand: string; image: string | null }
-  | { kind: 'text'; text: string; fromPhoto: boolean; hint: string };
+  | { kind: 'produkt'; productId: number; label: string; brand: string; image: string | null; vet: boolean }
+  | { kind: 'text'; text: string; fromPhoto: boolean; hint: string; vet: boolean };
 
 type Mode = 'hladat' | 'foto' | 'text';
-interface Hit { id: number; brand: string; name: string; image_url: string | null }
+interface Hit { id: number; brand: string; name: string; image_url: string | null; vet?: boolean }
 interface CatalogHit extends Hit { search: string }
 
 /** Zmenší fotku v prehliadači (rýchlejšie odoslanie, menej dát). */
@@ -37,6 +37,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
   const [text, setText] = useState('');
   const [fromPhoto, setFromPhoto] = useState(false);
   const [hint, setHint] = useState('');
+  const [vet, setVet] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -131,7 +132,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
             <ul className="hits" role="listbox" aria-label="Návrhy">
               {shownHits.map((h) => (
                 <li key={h.id}>
-                  <button type="button" onClick={() => pick(h)}><ProductImage url={h.image_url} brand={h.brand} size={48} /><span><strong>{h.brand}</strong> {nameWithoutBrand(h.brand, h.name)}</span></button>
+                  <button type="button" onClick={() => pick(h)}><ProductImage url={h.image_url} brand={h.brand} size={48} /><span><strong>{h.brand}</strong> {nameWithoutBrand(h.brand, h.name)}{h.vet && <span className="vet-badge">Veterinárna diéta</span>}</span></button>
                 </li>
               ))}
             </ul>
@@ -150,8 +151,14 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
       {mode === 'hladat' && picked && (
         <div className="stack">
           <div className="picked-row"><ProductImage url={picked.image_url} brand={picked.brand} size={48} /><p className="picked"><span className="hint">Vybraté krmivo</span><br /><strong>{picked.brand}</strong> {nameWithoutBrand(picked.brand, picked.name)}</p></div>
+          {picked.vet && (
+            <div className="vet-warn" role="note">
+              <p><strong>Toto krmivo je veterinárna diéta.</strong></p>
+              <p>Je určené psom s konkrétnym ochorením a podáva sa na odporúčanie veterinára. Platia preň iné štandardy, preto ho nehodnotíme skóre ani vhodnosťou a neporovnávame ho. Ukážeme len zloženie bez hodnotenia. Či je pre tvojho psa vhodné, posúdi veterinár.</p>
+            </div>
+          )}
           <div className="row">
-            <button type="button" className="btn" onClick={() => onReady({ kind: 'produkt', productId: picked.id, label: displayName(picked.brand, picked.name), brand: picked.brand, image: picked.image_url })}>Pokračovať k otázkam</button>
+            <button type="button" className="btn" onClick={() => onReady({ kind: 'produkt', productId: picked.id, label: displayName(picked.brand, picked.name), brand: picked.brand, image: picked.image_url, vet: !!picked.vet })}>{picked.vet ? 'Zobraziť zloženie' : 'Pokračovať k otázkam'}</button>
             <button type="button" className="linklike" onClick={() => setPicked(null)}>Vybrať iné</button>
           </div>
         </div>
@@ -178,8 +185,13 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
             <input id="hint" type="text" maxLength={200} value={hint} onChange={(e) => setHint(e.target.value)} placeholder="Napr. Brit Care Adult Lamb" />
             <p className="hint">Pomôže nám doplniť krmivo do databázy.</p>
           </div>
+          <label className="vet-check">
+            <input type="checkbox" checked={vet} onChange={(e) => setVet(e.target.checked)} />
+            <span>Je to veterinárna diéta <span className="hint">(krmivo na odporúčanie veterinára, napr. pri ochorení obličiek, pečene alebo trávenia)</span></span>
+          </label>
+          {vet && <p className="hint">Veterinárne diéty nehodnotíme skóre ani vhodnosťou. Ukážeme len zloženie bez hodnotenia.</p>}
           <button type="button" className="btn" disabled={text.trim().length < 3}
-            onClick={() => onReady({ kind: 'text', text, fromPhoto, hint: hint.trim() })}>Pokračovať</button>
+            onClick={() => onReady({ kind: 'text', text, fromPhoto, hint: hint.trim(), vet })}>{vet ? 'Zobraziť zloženie' : 'Pokračovať'}</button>
         </div>
       )}
 

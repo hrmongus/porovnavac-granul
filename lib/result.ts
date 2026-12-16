@@ -15,6 +15,7 @@ export interface StoredResult extends AnalysisResult {
   indicators?: Indicator[];
   carbs?: number | null;
   market_meat_median?: number | null;
+  vet?: boolean; // veterinárna diéta: bez skóre, vhodnosti a dávky, zložky bez farieb
 }
 
 export const COLOR_NAME: Record<Color, string> = {

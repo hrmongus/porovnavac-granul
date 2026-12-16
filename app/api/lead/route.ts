@@ -34,6 +34,8 @@ export async function POST(req: Request) {
   const sb = adminClient();
   const { data: analysis } = await sb.from('analyses').select('id, result, lead_id, dog, granula_quiz_id').eq('id', analysisId).single();
   if (!analysis) return jsonError('Analýza neexistuje.', 404);
+  // veterinárna diéta sa zobrazuje bez e-mailu a nič sa k nej neposiela
+  if ((analysis.result as StoredResult | null)?.vet) return jsonError('Pri veterinárnej diéte sa e-mail nezadáva.');
   const dog = analysis.dog as { dogname?: string; name?: string; breed?: string | null; years?: string | number; months?: string | number } | null;
   const dogName = (dog?.dogname || dog?.name || '').trim() || null; // porovnávač sa na meno už nepýta
   const dogFields = {

@@ -6,6 +6,7 @@ import { COLOR_LEGEND, COLOR_NAME, type StoredResult } from '@/lib/result';
 import { colorOf } from '@/lib/scoring/rules';
 import { scoreBasis, verdictText } from '@/lib/score-basis';
 import HowWeScore from './HowWeScore';
+import { VET_ITEMS_NOTE, VET_TEXT, VET_TITLE } from '@/lib/vet';
 
 
 export function ScoreBox({ r }: { r: StoredResult }) {
@@ -107,7 +108,33 @@ export function Indicators({ r }: { r: StoredResult }) {
   );
 }
 
+/** Veterinárna diéta: výrazné upozornenie namiesto skóre a vhodnosti. */
+export function VetNotice({ r }: { r: StoredResult }) {
+  return (
+    <div className="card shadow vet-notice" role="note">
+      <p className="vet-label">{VET_TITLE}</p>
+      <p className="verdict">Toto krmivo nehodnotíme ani neporovnávame</p>
+      <p>{VET_TEXT}</p>
+      {r.product && (
+        <div className="product-line">
+          <ProductImage url={r.product.image_url} brand={r.product.brand} size={120} />
+          <p><strong>{r.product.brand}</strong> {nameWithoutBrand(r.product.brand, r.product.name)}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function IngredientList({ r }: { r: StoredResult }) {
+  if (r.vet) {
+    return (
+      <section className="stack" aria-labelledby="zlozky-title">
+        <h3 id="zlozky-title">Zložky <span className="hl">v poradí z etikety</span></h3>
+        <p className="hint">{VET_ITEMS_NOTE}</p>
+        <ClickableIngredients items={r.items} neutral />
+      </section>
+    );
+  }
   return (
     <section className="stack" aria-labelledby="zlozky-title">
       <h3 id="zlozky-title">Zložky <span className="hl">v poradí z etikety</span></h3>

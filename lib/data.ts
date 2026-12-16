@@ -2,6 +2,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AliasMap, DbIngredient } from './scoring/analyze';
 import { normalizeSearch } from './search';
+import { VET_COLUMN, withVetColumn } from './vet';
 
 export function publicClient(): SupabaseClient {
   const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -31,7 +32,9 @@ export interface ReferenceData {
   catalog: CatalogItem[]; // na vyhľadávanie (značka + názov)
 }
 
-export interface CatalogItem { id: number; brand: string; name: string; search: string; image_url: string | null }
+export interface CatalogItem { id: number; brand: string; name: string; search: string; image_url: string | null; vet: boolean }
+
+type ProductRow = { id: number; name: string; image_url: string | null; brands: { name: string } | null; veterinarna_dieta?: boolean | null };
 
 let cache: { at: number; data: ReferenceData } | null = null;
 const TTL_MS = 10 * 60 * 1000;
@@ -47,14 +50,16 @@ export async function loadReferenceData(sb: SupabaseClient = publicClient()): Pr
     const ing = byId.get(a.ingredient_id);
     if (ing) aliases.set(a.alias, ing);
   }
-  const rows = await fetchAll<{ id: number; name: string; score_total: number | null; meat_percent_est: number | null; image_url: string | null; brands: { name: string } | null }>(
-    sb, 'products', 'id, name, score_total, meat_percent_est, image_url, brands(name)');
-  const marketScores = rows.map((s) => s.score_total).filter((s): s is number => s !== null).sort((a, b) => a - b);
-  const meats = rows.map((s) => s.meat_percent_est).filter((s): s is number => s !== null).sort((a, b) => a - b);
+  const rows = await withVetColumn((vet) => fetchAll<ProductRow & { score_total: number | null; meat_percent_est: number | null }>(
+    sb, 'products', `id, name, score_total, meat_percent_est, image_url, brands(name)${vet}`));
+  // veterinárne diéty sa do porovnania s trhom nepočítajú
+  const market = rows.filter((r) => r[VET_COLUMN] !== true);
+  const marketScores = market.map((s) => s.score_total).filter((s): s is number => s !== null).sort((a, b) => a - b);
+  const meats = market.map((s) => s.meat_percent_est).filter((s): s is number => s !== null).sort((a, b) => a - b);
   const marketMeatMedian = meats.length ? Math.round(meats.length % 2 ? meats[(meats.length - 1) / 2] : (meats[meats.length / 2 - 1] + meats[meats.length / 2]) / 2) : null;
   const catalog = rows.map((r) => {
     const brand = r.brands?.name ?? '';
-    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url };
+    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url, vet: r[VET_COLUMN] === true };
   });
   const data = { aliases, ingredients, marketScores, marketMeatMedian, catalog };
   cache = { at: Date.now(), data };
@@ -75,11 +80,10 @@ let catalogCache: { at: number; items: CatalogItem[] } | null = null;
 /** Len zoznam aktívnych krmív na vyhľadávanie (bez databázy zložiek) – rýchle aj pri studenom štarte. */
 export async function loadCatalog(sb: SupabaseClient = publicClient()): Promise<CatalogItem[]> {
   if (catalogCache && Date.now() - catalogCache.at < TTL_MS) return catalogCache.items;
-  const rows = await fetchAll<{ id: number; name: string; image_url: string | null; brands: { name: string } | null }>(
-    sb, 'products', 'id, name, image_url, brands(name)');
+  const rows = await withVetColumn((vet) => fetchAll<ProductRow>(sb, 'products', `id, name, image_url, brands(name)${vet}`));
   const items = rows.map((r) => {
     const brand = r.brands?.name ?? '';
-    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url };
+    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url, vet: r[VET_COLUMN] === true };
   });
   catalogCache = { at: Date.now(), items };
   return items;

@@ -8,7 +8,7 @@ const norm = (s: string) =>
     .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Zoznam zložiek: každý riadok je tlačidlo, ktoré rozbalí vysvetlenie. Prvá zložka je rozbalená hneď. */
-export default function IngredientList({ items }: { items: AnalyzedItem[] }) {
+export default function IngredientList({ items, neutral = false }: { items: AnalyzedItem[]; neutral?: boolean }) {
   const [open, setOpen] = useState<Set<number>>(() => new Set(items.length ? [items[0].position] : []));
   const allOpen = items.length > 0 && open.size === items.length;
   const toggle = (pos: number) => setOpen((s) => {
@@ -35,11 +35,11 @@ export default function IngredientList({ items }: { items: AnalyzedItem[] }) {
                 <span className="ing-main">
                   <span className="raw"><span className="pos">{it.position}.</span>{it.raw}</span>
                   {showName && <span className="name">{it.name}</span>}
-                  {it.trace && it.color !== 'cervena' && <span className="ing-trace">stopové množstvo – na skóre nemá vplyv</span>}
+                  {!neutral && it.trace && it.color !== 'cervena' && <span className="ing-trace">stopové množstvo – na skóre nemá vplyv</span>}
                   <span className="ing-more" aria-hidden="true">{isOpen ? 'Skryť ▴' : 'Čo to je? ▾'}</span>
                 </span>
                 <span className="ing-side">
-                  <span className={`chip c-${it.color}`}>{chipText(it.color, it.score)}</span>
+                  {!neutral && <span className={`chip c-${it.color}`}>{chipText(it.color, it.score)}</span>}
                   <span className="ing-arrow" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
                 </span>
               </button>

@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 import SourcePicker, { type Source } from './SourcePicker';
 import DogQuestions, { EMPTY_DOG, toAnswers, type DogDraft } from './DogQuestions';
 import EmailGate from './EmailGate';
@@ -35,9 +36,36 @@ export default function Wizard({ intro, below }: { intro?: ReactNode; below?: Re
   const waiting = useRef<ReturnType<typeof setInterval> | null>(null);
   const onToken = useCallback((t: string | null) => setToken(t), []);
   const consumeToken = useCallback(() => setResetKey((k) => k + 1), []);
+  const router = useRouter();
+  const [vetBusy, setVetBusy] = useState(false);
+  const [vetError, setVetError] = useState<string | null>(null);
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, [step]);
   useEffect(() => () => { if (waiting.current) clearInterval(waiting.current); }, []);
+
+  /** Veterinárna diéta: bez otázok o psovi a bez hodnotenia, rovno na zloženie. */
+  async function showVet(s: Source) {
+    setVetError(null);
+    setVetBusy(true);
+    try {
+      const r = await fetch(api('/api/analyza'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          vet: true,
+          turnstileToken: token,
+          ...(s.kind === 'produkt' ? { productId: s.productId } : { text: s.text, inputType: s.fromPhoto ? 'foto' : 'text', productHint: s.hint }),
+        }),
+      });
+      const j = await r.json();
+      consumeToken();
+      if (!r.ok) throw new Error(j.error ?? 'Zloženie sa nepodarilo zobraziť.');
+      router.push(`/vysledok/${j.id}`);
+    } catch (err) {
+      setVetError((err as Error).message);
+      setVetBusy(false);
+    }
+  }
 
   async function evaluate() {
     if (!source) return;
@@ -97,8 +125,11 @@ export default function Wizard({ intro, below }: { intro?: ReactNode; below?: Re
 
       {step === 'vyber' && intro}
       {step === 'vyber' && (
-        <SourcePicker token={token} consumeToken={consumeToken} onReady={(s) => { setSource(s); setStep('pes'); }} />
+        <SourcePicker token={token} consumeToken={consumeToken}
+          onReady={(s) => { setSource(s); if (s.vet) showVet(s); else setStep('pes'); }} />
       )}
+      {step === 'vyber' && vetBusy && <p className="hint" role="status">Pripravujem zloženie…</p>}
+      {step === 'vyber' && vetError && <p className="error" role="alert">{vetError}</p>}
       {step === 'vyber' && below}
 
       {step === 'pes' && (

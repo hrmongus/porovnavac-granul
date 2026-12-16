@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   const catalog = await loadCatalog();
   const q = new URL(req.url).searchParams.get('q');
   const list = q !== null ? searchCatalog(catalog, q) : catalog;
-  const items = list.map(({ id, brand, name, image_url }) => ({ id, brand, name, image_url }));
+  const items = list.map(({ id, brand, name, image_url, vet }) => ({ id, brand, name, image_url, ...(vet ? { vet: true } : {}) }));
   return Response.json({ items }, {
     headers: {
       'Cache-Control': 'public, max-age=300',
