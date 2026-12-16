@@ -65,7 +65,7 @@ body > main.wrap { flex: 1 0 auto; width: 100%; padding-top: 28px; padding-botto
 .card, .granula-cta, .h-free, .h-partner, .p-dlg, .vet-warn, .food-card, .picked-row, .selected-row, .h-stat, .h-weights li, .h-list li, .how {
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-.btn, .granula-cta-btn, .tile, .opt, .multi-opt, .tab, .quick-chip, .chip-opt, .choice, .p-roles label {
+.btn, .granula-cta-btn, .tab, .quick-chip {
   clip-path: polygon(0 0, calc(100% - var(--cut-sm)) 0, 100% var(--cut-sm), 100% 100%, 0 100%);
 }
 
@@ -159,7 +159,7 @@ textarea, input[type="email"], input[type="text"], input[type="number"], input:n
   width: 100%; font: inherit; font-size: 16px; min-height: 52px; padding: 12px 14px; border: 2px solid var(--g-kobalt); border-radius: 0;
   background: #fff; color: var(--ink); transition: box-shadow .15s ease;
 }
-textarea:focus, input[type="email"]:focus, input[type="text"]:focus, input[type="number"]:focus { outline: none; box-shadow: 4px 4px 0 var(--g-oranz); }
+textarea:focus, input[type="email"]:focus, input[type="text"]:focus, input[type="number"]:focus { outline: none; box-shadow: 0 0 0 3px rgba(255,105,0,.45); }
 textarea::placeholder, input::placeholder { color: #7A859C; }
 textarea { min-height: 180px; resize: vertical; }
 .checkbox, .vet-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
@@ -346,6 +346,7 @@ textarea { min-height: 180px; resize: vertical; }
 .gauge svg { width: 100%; height: auto; display: block; overflow: visible; }
 .gauge-sm { width: 150px; }
 .g-zone { fill: none; stroke-width: 4; }
+.gauge-live .g-zone { display: none; }
 .z-cervena { stroke: var(--cervena); } .z-oranzova { stroke: var(--oranzova); } .z-zlta { stroke: var(--zlta); } .z-zelena { stroke: var(--zelena); }
 .g-track { fill: none; stroke: var(--line-c); stroke-width: 14; }
 .g-fill { fill: none; stroke: var(--g-kobalt); stroke-width: 14; }
