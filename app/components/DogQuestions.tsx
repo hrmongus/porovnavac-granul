@@ -166,7 +166,7 @@ export default function DogQuestions({ value, onChange, onDone, onBack }: {
             </div>
             {selectedBreed && !breedOpen && (
               <div className="selected-row">
-                <span className="tick on" aria-hidden="true"><IconCheck size={14} /></span>
+                <span className="sel-check" aria-hidden="true"><IconCheck size={14} /></span>
                 <span><b>{selectedBreed.name}</b> <span className="hint">· {selectedBreed.range} kg</span></span>
                 <button type="button" className="linklike" onClick={() => { setBreedQ(''); set({ breed: '', breedSet: false }); setBreedOpen(true); }}>Zmeniť</button>
               </div>

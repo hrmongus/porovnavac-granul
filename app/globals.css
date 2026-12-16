@@ -491,7 +491,7 @@ input[type="text"], input[type="email"], textarea { border-radius: 12px; min-hei
 .unit-input span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; font-weight: 500; pointer-events: none; }
 .selected-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--g-kobalt-tint); border: 1.5px solid var(--g-kobalt); animation: pop .25s var(--ease); }
 .selected-row > span:nth-child(2) { flex: 1; }
-.selected-row .tick, .selected-row .tick.on { position: relative; top: auto; right: auto; transform: none; flex: none; align-self: center; }
+.sel-check { width: 24px; height: 24px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--g-kobalt); color: #fff; }
 .breed-list { max-height: 300px; }
 
 .q-nav { border-top: 0; padding-top: 4px; margin-top: 22px; }
