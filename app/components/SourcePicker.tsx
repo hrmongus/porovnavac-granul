@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import ProductImage from './ProductImage';
 import { IconCamera, IconSearch, IconText } from './Icons';
 import { displayName, nameWithoutBrand } from '@/lib/product-name';
-import { normalizeSearch, searchCatalog } from '@/lib/search';
+import { catalogSearchText, searchCatalog } from '@/lib/search';
 import { api } from '@/lib/base-path';
 
 export type Source =
@@ -48,7 +48,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
   useEffect(() => {
     let alive = true;
     fetch(api('/api/produkty')).then((r) => r.json())
-      .then((j: { items: Hit[] }) => { if (alive) setCatalog(j.items.map((h) => ({ ...h, search: normalizeSearch(`${h.brand} ${h.name}`) }))); })
+      .then((j: { items: Hit[] }) => { if (alive) setCatalog(j.items.map((h) => ({ ...h, search: catalogSearchText(h.brand, h.name) }))); })
       .catch(() => {});
     return () => { alive = false; };
   }, []);

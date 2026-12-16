@@ -2,7 +2,13 @@
 
 /** Text na vyhľadávanie: malé písmená, bez diakritiky a interpunkcie. */
 export function normalizeSearch(s: string): string {
-  return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/** Text na vyhľadávanie krmiva. Pro Plan je značka Puriny, takže sa nájde aj pod „Purina“. */
+export function catalogSearchText(brand: string, name: string): string {
+  const alias = /^pro plan/i.test(brand) && !/purina/i.test(name) ? ' purina' : '';
+  return normalizeSearch(`${brand} ${name}${alias}`);
 }
 
 /** Ako dobre sedí značka + názov s hľadaným textom (bez ohľadu na značku). */

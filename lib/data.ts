@@ -1,7 +1,7 @@
 // Načítanie verejných dát zo Supabase (zložky, aliasy, skóre trhu). Čítanie cez publishable key (RLS).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AliasMap, DbIngredient } from './scoring/analyze';
-import { normalizeSearch } from './search';
+import { catalogSearchText } from './search';
 import { VET_COLUMN, withVetColumn } from './vet';
 
 export function publicClient(): SupabaseClient {
@@ -59,7 +59,7 @@ export async function loadReferenceData(sb: SupabaseClient = publicClient()): Pr
   const marketMeatMedian = meats.length ? Math.round(meats.length % 2 ? meats[(meats.length - 1) / 2] : (meats[meats.length / 2 - 1] + meats[meats.length / 2]) / 2) : null;
   const catalog = rows.map((r) => {
     const brand = r.brands?.name ?? '';
-    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url, vet: r[VET_COLUMN] === true };
+    return { id: r.id, brand, name: r.name, search: catalogSearchText(brand, r.name), image_url: r.image_url, vet: r[VET_COLUMN] === true };
   });
   const data = { aliases, ingredients, marketScores, marketMeatMedian, catalog };
   cache = { at: Date.now(), data };
@@ -83,7 +83,7 @@ export async function loadCatalog(sb: SupabaseClient = publicClient()): Promise<
   const rows = await withVetColumn((vet) => fetchAll<ProductRow>(sb, 'products', `id, name, image_url, brands(name)${vet}`));
   const items = rows.map((r) => {
     const brand = r.brands?.name ?? '';
-    return { id: r.id, brand, name: r.name, search: normalizeSearch(`${brand} ${r.name}`), image_url: r.image_url, vet: r[VET_COLUMN] === true };
+    return { id: r.id, brand, name: r.name, search: catalogSearchText(brand, r.name), image_url: r.image_url, vet: r[VET_COLUMN] === true };
   });
   catalogCache = { at: Date.now(), items };
   return items;
