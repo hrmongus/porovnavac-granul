@@ -216,6 +216,10 @@ textarea { min-height: 180px; resize: vertical; }
 .prose th, .prose td { border: var(--line); padding: 7px 9px; text-align: left; }
 .prose th { background: var(--soft); font-size: 12px; font-weight: 600; }
 .prose li + li { margin-top: 4px; }
+/* farebný štvorček v tabuľke metodiky (namiesto emoji) */
+.prose .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 1.5px solid #111; }
+.sw-zelena { background: var(--zelena); } .sw-zlta { background: var(--zlta); } .sw-oranzova { background: var(--oranzova); }
+.sw-cervena { background: var(--cervena); } .sw-seda { background: var(--seda); }
 
 /* ---------- Výber krmiva ---------- */
 .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }

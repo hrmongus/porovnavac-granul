@@ -7,11 +7,11 @@ Rovnaké pravidlá platia pre všetky krmivá vrátane Granuly.
 
 | Farba | Skóre | Význam |
 |---|---|---|
-| 🟢 zelená | 90–100 | Kvalitná surovina so známym pôvodom |
-| 🟡 žltá | 70–89 | Dobrá surovina s výhradou |
-| 🟠 oranžová | 50–69 | Slabšia surovina alebo chýba pôvod |
-| 🔴 červená | 0–49 | Neuvedený pôvod, umelá prísada alebo spracovaná náhrada mäsa (múčka, strukoviny) |
-| ⚪ šedá | – | Zložku zatiaľ nepoznáme; nehodnotí sa a doplníme ju |
+| <span class="sw sw-zelena" aria-hidden="true"></span>zelená | 90–100 | Kvalitná surovina so známym pôvodom |
+| <span class="sw sw-zlta" aria-hidden="true"></span>žltá | 70–89 | Dobrá surovina s výhradou |
+| <span class="sw sw-oranzova" aria-hidden="true"></span>oranžová | 50–69 | Slabšia surovina alebo chýba pôvod |
+| <span class="sw sw-cervena" aria-hidden="true"></span>červená | 0–49 | Neuvedený pôvod, umelá prísada alebo spracovaná náhrada mäsa (múčka, strukoviny) |
+| <span class="sw sw-seda" aria-hidden="true"></span>šedá | – | Zložku zatiaľ nepoznáme; nehodnotí sa a doplníme ju |
 
 Pri každom pravidle uvádzame dôvod, a kde sa opiera o výskum alebo úradný zdroj, aj zdroj. Pravidlá sú rovnaké pre všetky krmivá vrátane našich.
 
@@ -19,18 +19,18 @@ Pri každom pravidle uvádzame dôvod, a kde sa opiera o výskum alebo úradný 
 
 Hlavné princípy:
 - **Pôvod musí byť uvedený.** „Hovädzí tuk“ je lepší ako „živočíšny tuk“, „lososový olej“ lepší ako „oleje a tuky“. Pri živočíšnych zložkách chýbajúci pôvod znižuje hodnotenie viac ako pri rastlinných.
-- **Mäso a vnútornosti:** pomenované mäso (čerstvé aj sušené) 🟢 100, pomenované vnútornosti 🟢 97.
-- **Kuracie o stupeň nižšie** – mäso a vnútornosti 🟡 78, kurací tuk a vývar 🟠 58. Dôvod: kuracie väčšinou pochádza z intenzívneho chovu. Alergiu tu nezohľadňujeme, lebo kuracie nie je najčastejší alergén (v prehľade Mueller a kol. 2016 ho malo 15 % psov s potvrdenou potravinovou alergiou, hovädzie 34 %); alergén psa sa kontroluje v skóre pre konkrétneho psa (kapitola 3). Hydina bez uvedenia druhu je ešte o kúsok nižšie (mäso 70, tuk 50).
-- **Mäsová múčka 🔴 30** (bez druhu zvieraťa 25, kuracia 25). Sú to pomleté vedľajšie produkty z bitúnkov; z obalu sa nedá zistiť, z ktorých častí zvieraťa sú, a bielkoviny sú horšie stráviteľné ako z mäsa: stráviteľnosť aminokyselín bola pri múčkach asi 79–85 %, pri surových živočíšnych surovinách asi 90–96 % (Cramer a kol. 2007; podobne Johnson a kol. 1998).
-- **Sušené bielkoviny / proteín zo zvierat 🔴 30** (napr. „sušené hydinové bielkoviny“, „morčací proteín“) – hodnotia sa **rovnako ako múčka**. Podľa katalógu krmív EÚ (nariadenie 68/2013, položka 9.4.1 „spracované živočíšne bielkoviny“) ide o rovnakú kategóriu suroviny – zahriatu, vysušenú a pomletú. Výrobcovia ju sami označujú za ekvivalent múčky (Royal Canin: „dehydrated poultry protein = chicken meal“).
-- **Hydrolyzované bielkoviny 🔴 30** (bez druhu zvieraťa 20) – vysoko spracované, vyrábajú sa z vedľajších živočíšnych produktov (položka 9.6.1) a používajú sa najmä na chuť.
-- **Hmyz** – s uvedeným druhom (napr. larvy čiernej vojakovej muchy) 🟢 100, bez uvedenia druhu 🟠 58.
-- **Strukoviny a rastlinné bielkoviny 🔴 30** – hrach, šošovica, cícer, fazuľa, sója, múka zo strukovín, hrachový, zemiakový či ryžový proteín. Lacný zdroj rastlinnej bielkoviny, ktorý často nahrádza časť mäsa; bez uvedenia zdroja 🔴 25. Hodnotenie stojí na tom, že nahrádzajú mäso, nie na vplyve na zdravie: americký úrad FDA skúmal súvislosť krmív so strukovinami s ochorením srdca (DCM), príčinnú súvislosť však nepreukázal.
-- **Tuky a oleje** – pomenované živočíšne tuky a rybie oleje 🟢 92 (okrem kuracieho), ľan a konope 🟢 92, ostatné rastlinné oleje (repkový, olivový, kokosový…) 🟡 78, slnečnicový olej 🟠 58, „rastlinné oleje“ bez druhu 🔴 40. Dôvod poradia je pomer mastných kyselín: ľan a konope majú veľa omega-3, slnečnicový olej takmer žiadne (asi 63 g omega-6 a 0,1 g omega-3 na 100 g).
-- **Ryža 🟢 92** (biela aj hnedá) – zdroj sacharidov, ktorý hodnotíme vyššie ako ostatné obilniny. Dôvod: patrí medzi najmenej častých pôvodcov potravinovej alergie u psov (2 % psov s potvrdenou alergiou, Mueller a kol. 2016), pšenica 13 %. Ostatné obilniny ostávajú 🟡/🟠, pšenica a kukurica 🟠.
-- **Kvalitné doplnkové suroviny 🟢 92** – batáty, vláknina (repná dužina, psyllium, karob), íly a humínové látky, konkrétne minerály, bylinky, yucca, riasy, kvasnice, lecitín, vývary z pomenovaného zvieraťa.
-- **Prírodné arómy 🔴 30** – nie je uvedené, z čoho sú.
-- **Nešpecifikované zdroje** („živočíšne vedľajšie produkty“, „oleje a tuky“, „obilniny“) a **umelé prísady** (farbivá, BHA/BHT, cukor) sú 🔴.
+- **Mäso a vnútornosti:** pomenované mäso (čerstvé aj sušené) 100, pomenované vnútornosti 97.
+- **Kuracie o stupeň nižšie** – mäso a vnútornosti 78, kurací tuk a vývar 58. Dôvod: kuracie väčšinou pochádza z intenzívneho chovu. Alergiu tu nezohľadňujeme, lebo kuracie nie je najčastejší alergén (v prehľade Mueller a kol. 2016 ho malo 15 % psov s potvrdenou potravinovou alergiou, hovädzie 34 %); alergén psa sa kontroluje v skóre pre konkrétneho psa (kapitola 3). Hydina bez uvedenia druhu je ešte o kúsok nižšie (mäso 70, tuk 50).
+- **Mäsová múčka 30** (bez druhu zvieraťa 25, kuracia 25). Sú to pomleté vedľajšie produkty z bitúnkov; z obalu sa nedá zistiť, z ktorých častí zvieraťa sú, a bielkoviny sú horšie stráviteľné ako z mäsa: stráviteľnosť aminokyselín bola pri múčkach asi 79–85 %, pri surových živočíšnych surovinách asi 90–96 % (Cramer a kol. 2007; podobne Johnson a kol. 1998).
+- **Sušené bielkoviny / proteín zo zvierat 30** (napr. „sušené hydinové bielkoviny“, „morčací proteín“) – hodnotia sa **rovnako ako múčka**. Podľa katalógu krmív EÚ (nariadenie 68/2013, položka 9.4.1 „spracované živočíšne bielkoviny“) ide o rovnakú kategóriu suroviny – zahriatu, vysušenú a pomletú. Výrobcovia ju sami označujú za ekvivalent múčky (Royal Canin: „dehydrated poultry protein = chicken meal“).
+- **Hydrolyzované bielkoviny 30** (bez druhu zvieraťa 20) – vysoko spracované, vyrábajú sa z vedľajších živočíšnych produktov (položka 9.6.1) a používajú sa najmä na chuť.
+- **Hmyz** – s uvedeným druhom (napr. larvy čiernej vojakovej muchy) 100, bez uvedenia druhu 58.
+- **Strukoviny a rastlinné bielkoviny 30** – hrach, šošovica, cícer, fazuľa, sója, múka zo strukovín, hrachový, zemiakový či ryžový proteín. Lacný zdroj rastlinnej bielkoviny, ktorý často nahrádza časť mäsa; bez uvedenia zdroja 25. Hodnotenie stojí na tom, že nahrádzajú mäso, nie na vplyve na zdravie: americký úrad FDA skúmal súvislosť krmív so strukovinami s ochorením srdca (DCM), príčinnú súvislosť však nepreukázal.
+- **Tuky a oleje** – pomenované živočíšne tuky a rybie oleje 92 (okrem kuracieho), ľan a konope 92, ostatné rastlinné oleje (repkový, olivový, kokosový…) 78, slnečnicový olej 58, „rastlinné oleje“ bez druhu 40. Dôvod poradia je pomer mastných kyselín: ľan a konope majú veľa omega-3, slnečnicový olej takmer žiadne (asi 63 g omega-6 a 0,1 g omega-3 na 100 g).
+- **Ryža 92** (biela aj hnedá) – zdroj sacharidov, ktorý hodnotíme vyššie ako ostatné obilniny. Dôvod: patrí medzi najmenej častých pôvodcov potravinovej alergie u psov (2 % psov s potvrdenou alergiou, Mueller a kol. 2016), pšenica 13 %. Ostatné obilniny ostávajú žlté až oranžové, pšenica a kukurica oranžové.
+- **Kvalitné doplnkové suroviny 92** – batáty, vláknina (repná dužina, psyllium, karob), íly a humínové látky, konkrétne minerály, bylinky, yucca, riasy, kvasnice, lecitín, vývary z pomenovaného zvieraťa.
+- **Prírodné arómy 30** – nie je uvedené, z čoho sú.
+- **Nešpecifikované zdroje** („živočíšne vedľajšie produkty“, „oleje a tuky“, „obilniny“) a **umelé prísady** (farbivá, BHA/BHT, cukor) sú červené (0–49).
 
 Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data/zlozky_hodnotenie_v1.csv`).
 
