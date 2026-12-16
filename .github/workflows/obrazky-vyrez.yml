@@ -1,0 +1,55 @@
+# Stiahne fotky balení z e-shopov, vyreže obal (rembg) a výsledok zašifrovaný nahrá ako prerelease.
+# Beží len na vetve obrazky-vyrez, pri zmene tohto súboru alebo skriptu.
+name: Obrázky – výrez obalov
+on:
+  push:
+    branches: [obrazky-vyrez]
+    paths:
+      - '.github/workflows/obrazky-vyrez.yml'
+      - 'scripts/obrazky/**'
+permissions:
+  contents: write
+jobs:
+  vyrez:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q rembg onnxruntime pillow requests
+      - run: python scripts/obrazky/vyrez.py ${{ matrix.shard }} 4 out
+      - name: Zabaliť a zašifrovať
+        run: |
+          cd out && zip -qr ../shard-${{ matrix.shard }}.zip . && cd ..
+          openssl rand -hex 32 > kluc.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in shard-${{ matrix.shard }}.zip -out shard-${{ matrix.shard }}.zip.enc -pass file:kluc.txt
+          openssl pkeyutl -encrypt -pubin -inkey scripts/obrazky/kluc.pub.pem -in kluc.txt -out shard-${{ matrix.shard }}.kluc.enc
+          rm kluc.txt shard-${{ matrix.shard }}.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.*
+          retention-days: 3
+  release:
+    needs: vyrez
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+          merge-multiple: true
+      - name: Prerelease so zašifrovanými výsledkami
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "obrazky-vyrez-${{ github.run_number }}" art/* \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
+            --title "Výrez obalov ${{ github.run_number }} (zašifrované, interné)" \
+            --notes "Zašifrované pracovné súbory pre výrez fotiek obalov. Nie je to vydanie aplikácie."
