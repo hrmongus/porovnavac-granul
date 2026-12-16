@@ -154,7 +154,7 @@ export default async function HomeSections() {
               <a className="h-doc" href={d.href} target="_blank" rel="noopener noreferrer">
                 <span className="h-sheet" aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="h-sheet-img" src={d.img} alt="" loading="lazy" width={720} height={857} />
+                  <img className="h-sheet-img" src={d.img} alt="" loading="lazy" width={640} height={762} />
                   <span className="h-sheet-kind">{d.kind}</span>
                 </span>
                 <span className="h-doc-meta">
