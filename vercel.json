@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
   "crons": [
-    { "path": "/porovnavac/api/cron/tyzdenny-prehlad", "schedule": "0 6 * * 1" }
+    { "path": "/api/cron/tyzdenny-prehlad", "schedule": "0 6 * * 1" }
   ]
 }
