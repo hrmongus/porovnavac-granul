@@ -22,6 +22,7 @@ const SOURCES = [
     who: 'Kealy a kol.',
     use: 'Štíhlejšie kŕmené psy žili v mediáne o 1,8 roka dlhšie.',
     href: 'https://pubmed.ncbi.nlm.nih.gov/11991408/',
+    img: '/zdroje/kealy-2002.jpg',
   },
   {
     kind: 'Štúdia', org: 'BMC Veterinary Research', year: '2016',
@@ -29,6 +30,7 @@ const SOURCES = [
     who: 'Mueller, Olivry, Prélaud',
     use: 'Najčastejšie zdroje potravinovej alergie u psov.',
     href: 'https://bmcvetres.biomedcentral.com/articles/10.1186/s12917-016-0633-8',
+    img: '/zdroje/mueller-2016.jpg',
   },
   {
     kind: 'Štúdia', org: 'Journal of Animal Science', year: '2007',
@@ -36,6 +38,7 @@ const SOURCES = [
     who: 'Cramer a kol.',
     use: 'Stráviteľnosť bielkovín z múčok a zo surového mäsa.',
     href: 'https://experts.illinois.edu/en/publications/protein-quality-of-various-raw-and-rendered-by-product-meals-comm/',
+    img: '/zdroje/cramer-2007.jpg',
   },
   {
     kind: 'Predpis EÚ', org: 'Európska komisia', year: '2013',
@@ -43,6 +46,7 @@ const SOURCES = [
     who: 'Úradný vestník EÚ',
     use: 'Čo presne znamenajú názvy surovín na obale.',
     href: 'https://eur-lex.europa.eu/eli/reg/2013/68/2022-07-24/eng',
+    img: '/zdroje/eu-68-2013.jpg',
   },
   {
     kind: 'Kódex', org: 'FEDIAF', year: '2019',
@@ -50,6 +54,7 @@ const SOURCES = [
     who: 'Európska federácia výrobcov krmív',
     use: 'Pravidlá, ako výrobcovia uvádzajú zloženie.',
     href: 'https://europeanpetfood.org/wp-content/uploads/2022/02/FEDIAF_labeling_code_2019_onlineOctober2019.pdf',
+    img: '/zdroje/fediaf-2019.jpg',
   },
   {
     kind: 'Úrad', org: 'U.S. FDA', year: '2024',
@@ -57,6 +62,7 @@ const SOURCES = [
     who: 'Food and Drug Administration',
     use: 'Stav vyšetrovania krmív so strukovinami.',
     href: 'https://www.fda.gov/animal-veterinary/animal-health-literacy/questions-answers-fdas-work-potential-causes-non-hereditary-dcm-dogs',
+    img: '/zdroje/fda-dcm-2024.jpg',
   },
 ];
 
@@ -147,9 +153,8 @@ export default async function HomeSections() {
             <li key={d.href}>
               <a className="h-doc" href={d.href} target="_blank" rel="noopener noreferrer">
                 <span className="h-sheet" aria-hidden="true">
-                  <span className="h-sheet-head"><span>{d.org}</span><span>{d.year}</span></span>
-                  <span className="h-sheet-title">{d.title}</span>
-                  <span className="h-sheet-lines"><i /><i /><i /><i /><i /></span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="h-sheet-img" src={d.img} alt="" loading="lazy" width={720} height={857} />
                   <span className="h-sheet-kind">{d.kind}</span>
                 </span>
                 <span className="h-doc-meta">

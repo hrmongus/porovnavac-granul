@@ -531,19 +531,16 @@ textarea { min-height: 180px; resize: vertical; }
 .h-docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .h-doc { display: flex; flex-direction: column; gap: 10px; height: 100%; text-decoration: none; color: var(--ink); font-weight: 400; }
 .h-sheet {
-  position: relative; display: flex; flex-direction: column; gap: 8px; aspect-ratio: 210 / 250; padding: 12px 12px 10px; background: #fff;
+  position: relative; display: flex; flex-direction: column; gap: 8px; aspect-ratio: 210 / 250; padding: 0; overflow: hidden; background: #fff;
   box-shadow: inset 0 0 0 1px var(--line-c); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
   transition: box-shadow .15s ease, transform .15s var(--ease);
 }
-.h-sheet::after { content: ''; position: absolute; top: 0; right: 0; width: 18px; height: 18px; background: linear-gradient(225deg, transparent 50%, var(--line-c) 50%); }
-.h-sheet-head { display: flex; justify-content: space-between; gap: 6px; padding: 0 14px 6px 0; border-bottom: var(--rule); font-family: var(--cond); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--g-kobalt); }
-.h-sheet-head span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.h-sheet-title { font-family: Georgia, 'Times New Roman', serif; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.h-sheet-lines { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
-.h-sheet-lines i { display: block; height: 4px; background: var(--surface-2); }
-.h-sheet-lines i:nth-child(3) { width: 85%; } .h-sheet-lines i:nth-child(5) { width: 60%; }
-.h-sheet-kind { align-self: flex-start; padding: 2px 7px; background: var(--g-kobalt); color: #fff; font-family: var(--cond); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.h-doc:hover .h-sheet { box-shadow: inset 0 0 0 2px var(--g-kobalt); transform: translateY(-2px); }
+.h-sheet::after { content: ''; position: absolute; top: 0; right: 0; width: 18px; height: 18px; background: linear-gradient(225deg, transparent 50%, var(--line-c) 50%); z-index: 2; }
+.h-sheet::before { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--line-c); z-index: 1; pointer-events: none; }
+.h-sheet-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.h-sheet-kind { position: absolute; left: 10px; bottom: 10px; z-index: 2; align-self: flex-start; padding: 2px 7px; background: var(--g-kobalt); color: #fff; font-family: var(--cond); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.h-doc:hover .h-sheet { transform: translateY(-2px); }
+.h-doc:hover .h-sheet::before { box-shadow: inset 0 0 0 2px var(--g-kobalt); }
 .h-doc-meta { display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; }
 .h-doc-who { font-weight: 600; }
 .h-doc-use { color: var(--muted); line-height: 1.4; }
