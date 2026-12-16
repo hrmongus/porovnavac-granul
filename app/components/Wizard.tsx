@@ -8,13 +8,13 @@ import Turnstile from './Turnstile';
 import FlowSteps from './FlowSteps';
 import ProductImage from './ProductImage';
 import { IconCheck } from './Icons';
+import Gauge from './Gauge';
 import { api } from '@/lib/base-path';
 
 type Step = 'vyber' | 'pes' | 'pocitam' | 'email';
 interface Created { id: string; itemCount: number; marketCount: number; hasDose: boolean }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const RING = 2 * Math.PI * 52;
 
 function sourceName(s: Source | null): string {
   if (!s) return '';
@@ -150,20 +150,7 @@ export default function Wizard({ intro, below }: { intro?: ReactNode; below?: Re
 
       {step === 'pocitam' && (
         <div className={`card analyzing${finished ? ' finished' : ''}`} role="status" aria-live="polite">
-          <div className="ring-wrap">
-            <svg className="ring" viewBox="0 0 120 120" aria-hidden="true">
-              <circle className="ring-bg" cx="60" cy="60" r="52" />
-              <circle className="ring-fg" cx="60" cy="60" r="52" strokeDasharray={RING} strokeDashoffset={RING * (1 - shownPct / 100)} />
-            </svg>
-            <div className="ring-center">
-              {finished
-                ? <span className="ring-done"><IconCheck size={40} /></span>
-                : source?.kind === 'produkt'
-                  ? <ProductImage url={source.image} brand={source.brand} size={48} />
-                  : <span className="ring-pct">{shownPct}%</span>}
-            </div>
-            <span className="orbit" aria-hidden="true"><i /><i /><i /></span>
-          </div>
+          <Gauge value={shownPct} live unit="%" label={finished ? 'hotovo' : 'vyhodnocujem'} />
           <h2 className="q-title">{finished ? 'Hotovo' : 'Vyhodnocujem zloženie'}</h2>
           <p className="q-lead">{sourceName(source)}</p>
           <ol className="steps">

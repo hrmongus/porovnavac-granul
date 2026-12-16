@@ -9,7 +9,8 @@ export default function Home() {
     <Wizard
       intro={
         <section className="hero" id="zaciatok">
-          <h1>Čo je naozaj v miske tvojho psa?</h1>
+          <p className="eyebrow hero-eyebrow">Zadarmo / bez registrácie</p>
+          <h1>Čo je naozaj v miske <span className="hl">tvojho psa?</span></h1>
           <p className="lead">
             Vyhľadaj krmivo a odpovedz na 7 krátkych otázok. Uvidíš skóre zloženia, či sa krmivo hodí tvojmu psovi a koľko mu dávať denne.
           </p>

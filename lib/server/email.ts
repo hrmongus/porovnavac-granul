@@ -52,7 +52,7 @@ export function buildResultEmail({ dogName, analysisId, leadId, consentGiven, re
   // Analyzér 2.0: ako sedí psovi, dávka, hlavné zistenia, ukazovatele
   const fit = result.fit && typeof result.fit.score === 'number' ? `<div style="border:1.6px solid #000;background:#fff;padding:12px 14px;margin:14px 0">
       <p style="margin:0 0 6px;font-weight:900;text-transform:uppercase">Ako sa hodí${dogName ? ` pre psa ${esc(dogName)}` : ''}: ${result.fit.score}/100 · ${esc(result.fit.title)}</p>
-      ${result.fit.reasons.map((x) => `<div>${x.info ? 'ℹ️' : x.cap !== undefined ? '❌' : '⚠️'} ${esc(x.text)}</div>`).join('')}
+      ${result.fit.reasons.map((x) => `<div><b>${x.info ? 'Info' : x.cap !== undefined ? 'Nehodí sa' : 'Pozor'}:</b> ${esc(x.text)}</div>`).join('')}
       ${result.dose ? `<p style="margin:8px 0 0"><strong>Odporúčaná dávka: cca ${result.dose.grams} g denne</strong> (odhad). Začni touto dávkou a podľa váhy dolaď o ±10 %.</p>` : ''}
       ${result.fit.vetNote ? '<p style="margin:6px 0 0;font-size:12px;color:#3d3d3d">Nie je to veterinárna rada.</p>' : ''}
     </div>` : '';

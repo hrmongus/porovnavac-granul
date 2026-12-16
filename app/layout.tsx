@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Inter, Montserrat } from 'next/font/google';
+import { Barlow, Barlow_Condensed } from 'next/font/google';
 import './globals.css';
 import Logo from './components/Logo';
 
-// Inter pre text (čistý, „klinický“ vzhľad A+), Montserrat pre logo Granula v e-mailoch a výsledku.
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
-const montserrat = Montserrat({
+// Vizuál „Prístroj“: Barlow na text, Barlow Condensed na nadpisy, čísla a štítky.
+const barlow = Barlow({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], variable: '--font-barlow', display: 'swap' });
+const barlowCond = Barlow_Condensed({
   subsets: ['latin', 'latin-ext'],
-  weight: ['900'],
-  style: ['italic'],
-  variable: '--font-montserrat',
+  weight: ['500', '600', '700'],
+  variable: '--font-barlow-cond',
   display: 'swap',
 });
 
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sk" className={`${inter.variable} ${montserrat.variable}`}>
+    <html lang="sk" className={`${barlow.variable} ${barlowCond.variable}`}>
       <body>
         <header className="site-header">
           <div className="wrap">
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <div className="wrap">
             <div className="foot-brand">
-              <Logo small />
+              <Logo small onDark />
               <p>Porovnávač prevádzkuje Granula. Hodnotí iba text zloženia podľa rovnakých pravidiel pre všetky krmivá vrátane našich.</p>
             </div>
             <p className="links">

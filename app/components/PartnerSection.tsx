@@ -57,7 +57,7 @@ export default function PartnerSection() {
         <h2 id="h-partner">Ste predajca alebo výrobca?</h2>
         <p className="h-p">Kontaktujte nás a pridajte porovnávač na svoj e-shop zdarma. Zákazníci si pri nákupe overia zloženie podľa rovnakej verejnej metodiky.</p>
       </div>
-      <button type="button" className="btn kobalt" onClick={open}>Kontaktovať nás</button>
+      <button type="button" className="btn" onClick={open}>Kontaktovať nás</button>
 
       <dialog ref={dlg} className="p-dlg" aria-labelledby="p-title">
         <div className="p-box">

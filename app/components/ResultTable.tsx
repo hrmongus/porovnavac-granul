@@ -7,12 +7,14 @@ import { colorOf } from '@/lib/scoring/rules';
 import { scoreBasis, verdictText } from '@/lib/score-basis';
 import HowWeScore from './HowWeScore';
 import { VET_ITEMS_NOTE, VET_TEXT, VET_TITLE } from '@/lib/vet';
+import Gauge from './Gauge';
+import { IconCross, IconInfo, IconVet, IconWarn } from './Icons';
 
 
 export function ScoreBox({ r }: { r: StoredResult }) {
   if (r.score === null) {
     return (
-      <div className="card shadow">
+      <div className="card">
         <p className="verdict">Skóre sa nedalo vypočítať</p>
         <p>Žiadnu zo zložiek zatiaľ nepoznáme. Doplníme ich do databázy.</p>
       </div>
@@ -20,13 +22,12 @@ export function ScoreBox({ r }: { r: StoredResult }) {
   }
   const color = colorOf(r.score);
   return (
-    <div className="card shadow score-box">
-      <div className={`score-num c-${color}`}>
-        {r.score}<small>zo 100 · {COLOR_NAME[color]}</small>
-      </div>
-      <div>
-        <p className="verdict">{r.score}/100 · {verdictText(r.score)}</p>
-        <p className="hint">Skóre podľa našej metodiky.</p>
+    <div className="card panel score-box">
+      <Gauge value={r.score} label="skóre zloženia zo 100" />
+      <div className="score-text">
+        <p className="eyebrow">Skóre zloženia</p>
+        <p className="verdict">{verdictText(r.score)}</p>
+        <p className="score-color"><span className={`sem c-${color}`} aria-hidden="true" />{COLOR_NAME[color]} pásmo · podľa našej metodiky</p>
         <ul className="basis">{scoreBasis(r).map((t, i) => <li key={i}>{t}</li>)}</ul>
         {r.product && (
           <div className="product-line">
@@ -40,7 +41,6 @@ export function ScoreBox({ r }: { r: StoredResult }) {
   );
 }
 
-const FIT_ICON = { vyborne: '✅', vyhrady: '⚠️', 'skor-nie': '⚠️', nie: '❌' } as const;
 const FIT_COLOR = { vyborne: 'zelena', vyhrady: 'zlta', 'skor-nie': 'oranzova', nie: 'cervena' } as const;
 
 export function FitBox({ r, female }: { r: StoredResult; female: boolean }) {
@@ -49,13 +49,18 @@ export function FitBox({ r, female }: { r: StoredResult; female: boolean }) {
   return (
     <div className={`card fit fit-${f.level}`}>
       <h3>Ako sa hodí pre tvojho psa</h3>
-      <div className="score-box">
-        <div className={`score-num small c-${FIT_COLOR[f.level]}`}>{f.score}<small>zo 100</small></div>
-        <p className="fit-title"><span aria-hidden="true">{FIT_ICON[f.level]}</span> {f.title}</p>
+      <div className="score-box fit-head">
+        <Gauge value={f.score} label="zo 100" size="sm" />
+        <p className="fit-title"><span className={`sem c-${FIT_COLOR[f.level]}`} aria-hidden="true" />{f.title}</p>
       </div>
       {f.reasons.length > 0 && (
         <ul className="reasons">
-          {f.reasons.map((x, i) => <li key={i}>{x.info ? 'ℹ️' : x.cap !== undefined ? '❌' : '⚠️'} {x.text}{!x.info && x.cap === undefined && <span className="hint"> (−{x.points})</span>}</li>)}
+          {f.reasons.map((x, i) => (
+            <li key={i} className={x.info ? 'r-info' : x.cap !== undefined ? 'r-no' : 'r-warn'}>
+              {x.info ? <IconInfo size={18} /> : x.cap !== undefined ? <IconCross size={18} /> : <IconWarn size={18} />}
+              <span>{x.text}{!x.info && x.cap === undefined && <span className="hint"> (−{x.points})</span>}</span>
+            </li>
+          ))}
         </ul>
       )}
       {f.score >= 100 && <p>Tieto granule sa tvojmu psovi hodia na 100 %.</p>}
@@ -111,8 +116,8 @@ export function Indicators({ r }: { r: StoredResult }) {
 /** Veterinárna diéta: výrazné upozornenie namiesto skóre a vhodnosti. */
 export function VetNotice({ r }: { r: StoredResult }) {
   return (
-    <div className="card shadow vet-notice" role="note">
-      <p className="vet-label">{VET_TITLE}</p>
+    <div className="card panel vet-notice" role="note">
+      <p className="vet-label"><IconVet size={16} />{VET_TITLE}</p>
       <p className="verdict">Toto krmivo nehodnotíme ani neporovnávame</p>
       <p>{VET_TEXT}</p>
       {r.product && (
@@ -149,7 +154,7 @@ export function IngredientList({ r }: { r: StoredResult }) {
 
 export function Legend() {
   return (
-    <div className="card" style={{ marginTop: 16 }}>
+    <div className="card legend-card">
       <h3>Legenda</h3>
       <ul className="legend">
         {COLOR_LEGEND.map((l) => (
@@ -229,7 +234,7 @@ export function GranulaFooter({ r, url }: { r: StoredResult; url: string }) {
       <p className="own own-inv">Náš produkt</p>
       <h2 id="granula-cta-title">Granula: granule vyskladané na mieru pre každého psa</h2>
       <p>Zložíme krmivo presne pre tvojho psa podľa veku, váhy, aktivity aj citlivostí.</p>
-      <a className="granula-cta-btn" href={url}>Pozri, čo by sme vybrali pre tvojho psa →</a>
+      <a className="granula-cta-btn" href={url}>Pozri, čo by sme vybrali pre tvojho psa</a>
     </section>
   );
 }
