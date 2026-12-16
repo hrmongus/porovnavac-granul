@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Turnstile, { turnstileEnabled } from './Turnstile';
 import { CONSENT_MARKETING_TEXT, RESULT_ONLY_TEXT } from '@/lib/consent';
 import { api } from '@/lib/base-path';
+import { IconCheck } from './Icons';
 
 /** Okno pred výsledkom: meno a e-mail sú povinné, súhlas s marketingom dobrovoľný a nezaškrtnutý. */
 export default function EmailGate({ analysisId }: { analysisId: string }) {
@@ -38,10 +39,10 @@ export default function EmailGate({ analysisId }: { analysisId: string }) {
   }
 
   return (
-    <form className="card stack" onSubmit={submit} aria-labelledby="gate-title">
-      <p className="eyebrow">Hotovo</p>
+    <form className="card gate stack" onSubmit={submit} aria-labelledby="gate-title">
+      <span className="gate-badge" aria-hidden="true"><IconCheck size={26} /></span>
       <h2 className="q-title" id="gate-title">Výsledok je pripravený</h2>
-      <p className="q-lead">Napíš meno a e-mail. Výsledok sa ti hneď zobrazí a kópiu pošleme aj na e-mail.</p>
+      <p className="q-lead">Kam ti ho máme poslať? Po zadaní mena a e-mailu sa výsledok hneď zobrazí a kópiu nájdeš aj v schránke.</p>
       <div>
         <label htmlFor="gate-name">Tvoje meno</label>
         <input id="gate-name" type="text" required minLength={2} maxLength={120} autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} />

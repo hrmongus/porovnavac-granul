@@ -1,12 +1,13 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import ProductImage from './ProductImage';
+import { IconCamera, IconSearch, IconText } from './Icons';
 import { displayName, nameWithoutBrand } from '@/lib/product-name';
 import { normalizeSearch, searchCatalog } from '@/lib/search';
 import { api } from '@/lib/base-path';
 
 export type Source =
-  | { kind: 'produkt'; productId: number; label: string }
+  | { kind: 'produkt'; productId: number; label: string; brand: string; image: string | null }
   | { kind: 'text'; text: string; fromPhoto: boolean; hint: string };
 
 type Mode = 'hladat' | 'foto' | 'text';
@@ -47,6 +48,13 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
       .catch(() => {});
     return () => { alive = false; };
   }, []);
+  // Najčastejšie značky v katalógu ako rýchly výber
+  const brands = useMemo(() => {
+    if (!catalog) return [];
+    const count = new Map<string, number>();
+    for (const h of catalog) count.set(h.brand, (count.get(h.brand) ?? 0) + 1);
+    return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([b]) => b);
+  }, [catalog]);
   const hits: Hit[] | null = useMemo(
     () => (catalog && q.trim().length >= 2 ? searchCatalog(catalog, q) : null), [catalog, q]);
 
@@ -97,18 +105,27 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
   const shownHits = q.trim().length >= 2 ? hits : null;
 
   return (
-    <div className="card stack">
+    <div className="card picker stack">
       <div className="tabs" role="tablist" aria-label="Ako vybrať granule">
-        {([['hladat', 'Vyhľadať'], ['foto', 'Odfotiť'], ['text', 'Vložiť text']] as const).map(([m, label]) => (
-          <button key={m} type="button" role="tab" className="tab" aria-selected={mode === m} onClick={() => setMode(m)}>{label}</button>
+        {([['hladat', 'Vyhľadať', IconSearch], ['foto', 'Odfotiť obal', IconCamera], ['text', 'Vložiť text', IconText]] as const).map(([m, label, Icon]) => (
+          <button key={m} type="button" role="tab" className="tab" aria-selected={mode === m} onClick={() => setMode(m)}><Icon size={16} />{label}</button>
         ))}
       </div>
 
       {mode === 'hladat' && !picked && (
         <div className="stack">
           <div>
-            <label htmlFor="hladat">Značka alebo názov krmiva</label>
-            <input id="hladat" type="text" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Napr. Granula Jahňa s batátmi, Acana Adult…" />
+            <label htmlFor="hladat" className="visually-hidden">Značka alebo názov krmiva</label>
+            <div className="search search-lg">
+              <IconSearch className="search-icon" size={20} />
+              <input id="hladat" type="text" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Napíš značku alebo názov krmiva" />
+            </div>
+            {q.trim().length < 2 && brands.length > 0 && (
+              <div className="quick">
+                <span className="hint">Časté značky:</span>
+                {brands.map((b) => <button key={b} type="button" className="quick-chip" onClick={() => setQ(b)}>{b}</button>)}
+              </div>
+            )}
           </div>
           {shownHits && shownHits.length > 0 && (
             <ul className="hits" role="listbox" aria-label="Návrhy">
@@ -132,9 +149,9 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
 
       {mode === 'hladat' && picked && (
         <div className="stack">
-          <div className="picked-row"><ProductImage url={picked.image_url} brand={picked.brand} size={48} /><p className="picked"><strong>{picked.brand}</strong> {nameWithoutBrand(picked.brand, picked.name)}</p></div>
+          <div className="picked-row"><ProductImage url={picked.image_url} brand={picked.brand} size={48} /><p className="picked"><span className="hint">Vybraté krmivo</span><br /><strong>{picked.brand}</strong> {nameWithoutBrand(picked.brand, picked.name)}</p></div>
           <div className="row">
-            <button type="button" className="btn" onClick={() => onReady({ kind: 'produkt', productId: picked.id, label: displayName(picked.brand, picked.name) })}>Pokračovať</button>
+            <button type="button" className="btn" onClick={() => onReady({ kind: 'produkt', productId: picked.id, label: displayName(picked.brand, picked.name), brand: picked.brand, image: picked.image_url })}>Pokračovať k otázkam</button>
             <button type="button" className="linklike" onClick={() => setPicked(null)}>Vybrať iné</button>
           </div>
         </div>
