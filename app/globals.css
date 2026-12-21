@@ -593,6 +593,14 @@ textarea.p-msg { min-height: 90px; }
 .prose li + li { margin-top: 4px; }
 .prose .sw { display: inline-block; width: 18px; height: 8px; margin-right: 8px; vertical-align: 2px; }
 .prose td:has(.sw), .prose td:nth-child(2) { white-space: nowrap; }
+/* mobil: metodika na celú šírku, menšie odsadenie zoznamov a tabuliek */
+@media (max-width: 600px) {
+  .card.prose { padding: 20px 16px; margin-left: -4px; margin-right: -4px; }
+  .prose h1 { font-size: 34px; }
+  .prose ul, .prose ol { padding-left: 20px; }
+  .prose th, .prose td { padding: 8px 6px; }
+  .prose table { font-size: 13.5px; }
+}
 .sw-zelena { background: var(--zelena); } .sw-zlta { background: var(--zlta); } .sw-oranzova { background: var(--oranzova); }
 .sw-cervena { background: var(--cervena); } .sw-seda { background: var(--seda); }
 .cta { border-top: var(--rule); margin-top: 40px; padding-top: 24px; }

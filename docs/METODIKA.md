@@ -3,7 +3,7 @@
 Platí od 7. 12. 2026, posledná úprava 16. 12. 2026. Porovnávač prevádzkuje Granula (Spark Link, s. r. o.). Hodnotí **iba to, čo je napísané v zložení na obale** – nie značku, cenu ani tvrdenia výrobcu na webe.
 Rovnaké pravidlá platia pre všetky krmivá vrátane Granuly.
 
-## 1. Hodnotenie jednej zložky (0–100)
+## 1. Hodnotenie jednej zložky (0&nbsp;až&nbsp;100)
 
 | Farba | Skóre | Význam |
 |---|---|---|
@@ -36,7 +36,7 @@ Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data
 
 **Stopové množstvo.** Zložka uvedená pod 0,5 %, alebo bez percenta až za prvým minerálom či vitamínom, je v krmive len v stopovom množstve. Ak je dobrá, do skóre sa nezapočíta (pri zložke sa zobrazí „stopové množstvo – na skóre nemá vplyv“). Červená zložka sa započíta vždy, aj v malom množstve.
 
-## 2. Skóre produktu (0–100) – štyri ukazovatele
+## 2. Skóre produktu (0&nbsp;až&nbsp;100) – štyri ukazovatele
 
 | Ukazovateľ | Váha | Čo meria |
 |---|---|---|
@@ -65,7 +65,7 @@ Kompletný zoznam typov zložiek je v tabuľke `ingredients` (a v `supabase/data
 
 Pásmo opisuje výsledok podľa tejto metodiky, nie kvalitu značky. Pri výsledku vždy uvádzame aj fakty zo zloženia, na ktorých skóre stojí.
 
-## 3. Ako sa krmivo hodí pre konkrétneho psa (0–100)
+## 3. Ako sa krmivo hodí pre konkrétneho psa (0&nbsp;až&nbsp;100)
 
 Samostatné skóre podľa odpovedí o psovi. Začína sa na 100 a odpočítava sa za nesúlad: alergén psa v zložení (strop 20), krmivo pre inú životnú fázu (−15 až −30) alebo veľkosť (−10), vysoký tuk pri pankrease (−30/−40) alebo nadváhe (−20), málo bielkovín či tuku pre športového psa (−10/−15), veľa tuku pri malom pohybe (−10), viac druhov mäsa (2 druhy −5, 3 a viac −15; tuky sa nerátajú) alebo pšenica/kukurica/sója v prvých piatich zložkách (−10) pri citlivom trávení alebo zameraní „nesedí mu každé mäso“ (samotná alergia sa sem nepočíta – pri nej sa kontroluje len alergén v zložení), chýbajúca kĺbová výživa pri veľkých plemenách a senioroch (−5).
 85–100 hodí sa výborne, 65–84 s výhradami, 40–64 skôr nie, 0–39 nehodí sa. Rovnaké pravidlá platia aj pre receptúry Granula. Odporúčame len receptúru Granula, ktorá sa psovi hodí na 100 %; ak taká nie je, ponúkame iba odkaz na konfigurátor. Nie je to veterinárna rada.
