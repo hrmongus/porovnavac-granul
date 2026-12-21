@@ -465,6 +465,7 @@ textarea { min-height: 180px; resize: vertical; }
   .cmp-short { display: inline; }
   .compare th, .compare td { padding: 10px 8px; }
   .compare tbody th { width: 44%; }
+  .compare td { white-space: nowrap; }
 }
 .ing-plain .ing { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 13px 4px; }
 .toggle-all { width: auto; }
