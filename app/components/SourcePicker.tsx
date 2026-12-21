@@ -115,7 +115,7 @@ export default function SourcePicker({ onReady, token, consumeToken }: {
             <label htmlFor="hladat" className="visually-hidden">Značka alebo názov krmiva</label>
             <div className="search search-lg">
               <IconSearch className="search-icon" size={20} />
-              <input id="hladat" type="text" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Napíš značku alebo názov krmiva" />
+              <input id="hladat" type="text" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Napíš značku alebo názov" />
             </div>
             {q.trim().length < 2 && catalog && (
               <div className="quick">

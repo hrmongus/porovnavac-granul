@@ -27,7 +27,7 @@ export function ScoreBox({ r }: { r: StoredResult }) {
       <div className="score-text">
         <p className="eyebrow">Skóre zloženia</p>
         <p className="verdict">{verdictText(r.score)}</p>
-        <p className="score-color"><span className={`sem c-${color}`} aria-hidden="true" />{COLOR_NAME[color]} pásmo · podľa našej metodiky</p>
+        <p className="score-color"><span className={`sem c-${color}`} aria-hidden="true" />{BAND_NAME[color]} pásmo · podľa našej metodiky</p>
         <ul className="basis">{scoreBasis(r).map((t, i) => <li key={i}>{t}</li>)}</ul>
         {r.product && (
           <div className="product-line">
@@ -40,6 +40,8 @@ export function ScoreBox({ r }: { r: StoredResult }) {
     </div>
   );
 }
+
+const BAND_NAME = { zelena: 'Zelené', zlta: 'Žlté', oranzova: 'Oranžové', cervena: 'Červené', seda: 'Šedé' } as const;
 
 const FIT_COLOR = { vyborne: 'zelena', vyhrady: 'zlta', 'skor-nie': 'oranzova', nie: 'cervena' } as const;
 
@@ -202,7 +204,7 @@ export function GranulaBlock({ r, female, orderUrl }: { r: StoredResult; female:
           </div>
         </div>
         <table className="compare">
-          <thead><tr><th></th><th>{r.product ? displayName(r.product.brand, r.product.name) : 'Tvoje granule'}</th><th>Granula {g.name}</th></tr></thead>
+          <thead><tr><th></th><th><span className="cmp-long">{r.product ? displayName(r.product.brand, r.product.name) : 'Tvoje granule'}</span><span className="cmp-short">Tvoje krmivo</span></th><th><span className="cmp-long">Granula {g.name}</span><span className="cmp-short">Granula</span></th></tr></thead>
           <tbody>
             <tr><th>Skóre zloženia</th><td>{r.score ?? '–'}/100</td><td>{g.score ?? '–'}/100</td></tr>
             <tr><th>Hodí sa pre tvojho psa</th><td>{r.fit?.score ?? '–'}/100</td><td>{g.fit?.score ?? '–'}/100</td></tr>

@@ -450,6 +450,22 @@ textarea { min-height: 180px; resize: vertical; }
   .ing .sem { width: 18px; }
   .ing .expl { padding-left: 14px; }
 }
+/* mobil: skóre zložky vpravo hore pri názve, nie na samostatnom riadku */
+@media (max-width: 480px) {
+  .ing-toggle { grid-template-columns: 24px 14px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 12px 2px; }
+  .ing .pos { font-size: 17px; padding-top: 2px; }
+  .ing .sem { width: 14px; margin-top: 8px; }
+  .ing-side { grid-column: auto; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 8px; padding-top: 2px; }
+  .ing-score { font-size: 13px; }
+  .ing .raw { font-size: 15px; }
+}
+.cmp-short { display: none; }
+@media (max-width: 600px) {
+  .cmp-long { display: none; }
+  .cmp-short { display: inline; }
+  .compare th, .compare td { padding: 10px 8px; }
+  .compare tbody th { width: 44%; }
+}
 .ing-plain .ing { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 13px 4px; }
 .toggle-all { width: auto; }
 
